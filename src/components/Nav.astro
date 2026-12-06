@@ -1,7 +1,8 @@
 ---
 import { site } from "../data/site";
+import { withBase, stripBase } from "../lib/paths";
 
-const pathname = Astro.url.pathname;
+const pathname = stripBase(Astro.url.pathname);
 const isActive = (href: string) =>
   href === "/"
     ? pathname === "/"
@@ -27,13 +28,14 @@ const linkClass = (href: string, mobile = false) => {
     class="container-page flex h-16 items-center justify-between"
     aria-label="Primary"
   >
-    <a href="/" class="group flex items-center gap-2.5">
+    <a href={withBase("/")} class="group flex items-center gap-2.5">
+      {/* Logo: public/logo.png (made from src/assets/brand/logo-original.webp) */}
       <img
-        src="/favicon.svg"
+        src={withBase("/logo.png?v=3")}
         alt=""
-        width="32"
-        height="32"
-        class="h-8 w-8 rounded-lg"
+        width="40"
+        height="40"
+        class="h-10 w-10"
       />
       <span
         class="font-serif text-lg font-semibold text-slate-900 group-hover:text-primary-700"
@@ -48,7 +50,7 @@ const linkClass = (href: string, mobile = false) => {
         site.nav.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={withBase(item.href)}
               aria-current={isActive(item.href) ? "page" : undefined}
               class:list={[
                 "rounded-md px-3 py-2 text-sm font-medium transition-colors",
@@ -107,7 +109,7 @@ const linkClass = (href: string, mobile = false) => {
         site.nav.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={withBase(item.href)}
               aria-current={isActive(item.href) ? "page" : undefined}
               class:list={[
                 "block rounded-md px-3 py-2 text-base font-medium transition-colors",

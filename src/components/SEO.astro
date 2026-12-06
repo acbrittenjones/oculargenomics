@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { withBase } from "../lib/paths";
 
 interface Props {
   title?: string;
@@ -17,7 +18,7 @@ const {
 const pageTitle = title ? `${title} · ${site.shortName}` : site.name;
 const base = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, base).href;
-const ogImage = new URL(image, base).href;
+const ogImage = new URL(withBase(image), base).href;
 ---
 
 <meta charset="utf-8" />
@@ -27,14 +28,13 @@ const ogImage = new URL(image, base).href;
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta name="theme-color" content="#155e9c" />
+<meta name="theme-color" content="#000f46" />
 
-<!-- If you change the favicon later, append ?v=2 (then ?v=3 …) to these URLs to
+<!-- If you change the favicon later, bump the ?v=3 on these URLs (to ?v=4 …) to
      force browsers to re-fetch it past their sticky favicon cache. -->
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="icon" href={withBase("/favicon.ico?v=3")} sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-32.png?v=3")} />
+<link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png?v=3")} />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />

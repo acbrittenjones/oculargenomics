@@ -2,35 +2,55 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
-import { getPublications, getAreaCounts, AREA_LABELS, FILTER_GROUPS } from "../lib/content";
+import { getPublications, getTagCounts, RESEARCH_TOPICS, STUDY_TYPES } from "../lib/content";
 
 const pubs = await getPublications();
-const areaCounts = await getAreaCounts();
-const areaChips = FILTER_GROUPS.flatMap((g) => g.slugs);
+const counts = await getTagCounts();
 
 const chip =
   "rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 data-[active]:border-primary-600 data-[active]:bg-primary-600 data-[active]:text-white";
+const rowLabel = "mr-1 w-full text-xs font-semibold tracking-wide text-slate-500 uppercase sm:w-32 sm:shrink-0";
 
-const filters = [
-  { key: "all", label: "All" },
-  { key: "mentee", label: "Mentee-led" },
-  { key: "pi", label: "PI first/senior" },
-  { key: "collaboration", label: "Collaboration" },
-  { key: "openaccess", label: "Open access" },
+// Two filter rows. Topic and Type chips come from each paper's tags
+// (src/data/research.ts). The authorship chips at the end of the Type row are
+// worked out automatically from where the PI sits in the author list (see
+// authorshipMatcher in src/lib/content.ts): PI-led = first author; Mentee-led =
+// last, or second-to-last on 4+ authors; Collaboration = everything else.
+// Open access comes from a PubMed Central id. Their values start with "@" to tell them apart.
+const rowsDef = [
+  {
+    title: "Topic",
+    field: "topics",
+    chips: RESEARCH_TOPICS.map((t) => ({ value: t.slug, label: t.label, count: counts[`topics:${t.slug}`] ?? 0 })),
+  },
+  {
+    title: "Type",
+    field: "studyTypes",
+    chips: [
+      ...STUDY_TYPES.map((t) => ({ value: t.slug, label: t.label, count: counts[`studyTypes:${t.slug}`] ?? 0 })),
+      { value: "@mentee", label: "Mentee-led", count: null },
+      { value: "@pi", label: "PI-led", count: null },
+      { value: "@collaboration", label: "Collaboration", count: null },
+      { value: "@openaccess", label: "Open access", count: null },
+    ],
+  },
 ];
 ---
 
 <BaseLayout
   title="Publications"
-  description="Peer-reviewed publications from the lab. Filter by role or research area, sort by date or citations."
+  description="Peer-reviewed publications from the Ocular Genomics Research Team."
 >
   <PageHeader
     eyebrow="Research output"
     title="Publications"
-    lead="Peer-reviewed work from the lab and its collaborators. Filter by role or by research area, sort by date or citation count; counts are from Google Scholar."
+    lead="Peer-reviewed work from the team and its collaborators. Filter by topic or type, or sort by date or citation count."
   />
   <div class="container-page py-12">
-    <div class="mb-8 space-y-3">
+    {pubs.length === 0 && (
+      <p class="text-slate-600">Publications will be listed here soon.</p>
+    )}
+    <div class:list={["mb-8 space-y-3", pubs.length === 0 && "hidden"]}>
       <button
         type="button"
         id="filters-toggle"
@@ -45,28 +65,20 @@ const filters = [
       </button>
 
       <div id="pub-filters" class="hidden space-y-3 md:block">
-        <div class="flex flex-wrap items-center gap-2">
-          {
-            filters.map((f) => (
-              <button class={chip} data-filter={f.key} data-active={f.key === "all" ? "" : undefined}>
-                {f.label} <span data-count />
-              </button>
-            ))
-          }
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">Area</span>
-        <button class={chip} data-area="all" data-active>All areas</button>
         {
-          areaChips.map((slug) => (
-            <button class={chip} data-area={slug}>
-              {AREA_LABELS[slug]}{" "}
-              <span class="opacity-70">({areaCounts[slug] ?? 0})</span>
-            </button>
+          rowsDef.map((r) => (
+            <div class="flex flex-wrap items-center gap-2" data-row={r.field}>
+              <span class={rowLabel}>{r.title}</span>
+              <button class={chip} data-value="all" data-active>All</button>
+              {r.chips.map((c) => (
+                <button class={chip} data-value={c.value}>
+                  {c.label}{" "}
+                  <span class="opacity-70" data-count>{c.count === null ? "" : `(${c.count})`}</span>
+                </button>
+              ))}
+            </div>
           ))
         }
-        </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
@@ -109,30 +121,35 @@ const filters = [
       filtersPanel?.classList.toggle("hidden");
     });
 
-    const filterBtns = [...document.querySelectorAll<HTMLElement>("[data-filter]")];
-    const areaBtns = [...document.querySelectorAll<HTMLElement>("[data-area]")];
-    const sortBtns = [...document.querySelectorAll<HTMLElement>("[data-sort]")];
-
-    // role filter key -> the li dataset flag it tests ("all" tests nothing)
-    const FLAG: Record<string, string> = {
-      mentee: "mentee",
-      pi: "piSenior",
-      collaboration: "collaboration",
-      openaccess: "openaccess",
+    // Each filter row holds one choice; a paper must match every row's choice.
+    // Authorship values test a true/false flag on the paper; the tag rows test
+    // whether the paper's space-separated tag list contains the value.
+    const ROLE_FLAG: Record<string, string> = {
+      "@mentee": "mentee",
+      "@pi": "piSenior",
+      "@collaboration": "collaboration",
+      "@openaccess": "openaccess",
     };
-    let filter = "all";
-    let area = "all";
-    let sort = "date";
+    const rows = [...document.querySelectorAll<HTMLElement>("[data-row]")];
+    const chosen: Record<string, string> = {};
+    for (const r of rows) chosen[r.dataset.row!] = "all";
 
+    const matches = (li: HTMLElement, row: string, value: string) => {
+      if (value === "all") return true;
+      if (value.startsWith("@")) return li.dataset[ROLE_FLAG[value]] === "true";
+      return (li.dataset[row] ?? "").split(" ").includes(value);
+    };
+
+    const sortBtns = [...document.querySelectorAll<HTMLElement>("[data-sort]")];
+    let sort = "date";
     const num = (li: HTMLElement, k: string) => Number(li.dataset[k] ?? 0);
 
-    function fillCounts() {
-      for (const b of filterBtns) {
-        const f = b.dataset.filter!;
-        const c =
-          f === "all" ? items.length : items.filter((li) => li.dataset[FLAG[f]] === "true").length;
+    // Counts for the automatic authorship chips.
+    function fillRoleCounts() {
+      for (const b of document.querySelectorAll<HTMLElement>('[data-value^="@"]')) {
+        const v = b.dataset.value!;
         const span = b.querySelector("[data-count]");
-        if (span) span.textContent = `(${c})`;
+        if (span) span.textContent = `(${items.filter((li) => matches(li, "", v)).length})`;
       }
     }
 
@@ -150,15 +167,14 @@ const filters = [
       const q = (search?.value ?? "").trim().toLowerCase();
       let n = 0;
       for (const li of items) {
-        const okFilter = filter === "all" || li.dataset[FLAG[filter]] === "true";
-        const okArea = area === "all" || (li.dataset.areas ?? "").split(" ").includes(area);
-        const okSearch = !q || (li.dataset.search ?? "").includes(q);
-        const show = okFilter && okArea && okSearch;
-        li.hidden = !show;
-        if (show) n++;
+        const ok =
+          Object.entries(chosen).every(([row, v]) => matches(li, row, v)) &&
+          (!q || (li.dataset.search ?? "").includes(q));
+        li.hidden = !ok;
+        if (ok) n++;
       }
       if (countEl) countEl.textContent = `${n} of ${items.length}`;
-      if (emptyEl) emptyEl.classList.toggle("hidden", n !== 0);
+      if (emptyEl) emptyEl.classList.toggle("hidden", n !== 0 || items.length === 0);
     }
 
     const setActive = (btns: HTMLElement[], active: HTMLElement) => {
@@ -168,18 +184,21 @@ const filters = [
       }
     };
 
-    for (const b of filterBtns)
-      b.addEventListener("click", () => {
-        filter = b.dataset.filter ?? "all";
-        setActive(filterBtns, b);
-        applyFilter();
-      });
-    for (const b of areaBtns)
-      b.addEventListener("click", () => {
-        area = b.dataset.area ?? "all";
-        setActive(areaBtns, b);
-        applyFilter();
-      });
+    function choose(rowEl: HTMLElement, value: string) {
+      const btns = [...rowEl.querySelectorAll<HTMLElement>("[data-value]")];
+      const btn = btns.find((b) => b.dataset.value === value);
+      if (!btn) return false;
+      chosen[rowEl.dataset.row!] = value;
+      setActive(btns, btn);
+      return true;
+    }
+
+    for (const r of rows)
+      for (const b of r.querySelectorAll<HTMLElement>("[data-value]"))
+        b.addEventListener("click", () => {
+          choose(r, b.dataset.value ?? "all");
+          applyFilter();
+        });
     for (const b of sortBtns)
       b.addEventListener("click", () => {
         sort = b.dataset.sort ?? "date";
@@ -188,19 +207,18 @@ const filters = [
       });
     search?.addEventListener("input", applyFilter);
 
-    // Deep link: /publications#<area-slug> pre-selects that area filter.
-    const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
-    if (hash) {
-      const btn = areaBtns.find((b) => b.dataset.area === hash);
-      if (btn) {
-        area = hash;
-        setActive(areaBtns, btn);
-        filtersPanel?.classList.remove("hidden"); // reveal on mobile so the active chip shows
-        filtersToggle?.setAttribute("aria-expanded", "true");
-      }
+    // Deep link: /publications#<slug> or #<slug>&<slug> pre-selects those
+    // chips (e.g. #genetic-testing&surveys).
+    const wanted = decodeURIComponent(location.hash.replace(/^#/, "")).split("&").filter(Boolean);
+    let linked = false;
+    for (const slug of wanted)
+      for (const r of rows) if (choose(r, slug)) linked = true;
+    if (linked) {
+      filtersPanel?.classList.remove("hidden"); // reveal on mobile so the active chips show
+      filtersToggle?.setAttribute("aria-expanded", "true");
     }
 
-    fillCounts();
+    fillRoleCounts();
     applySort();
     applyFilter();
   </script>

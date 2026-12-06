@@ -1,55 +1,228 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
-import PubList from "../components/PubList.astro";
-import { getResearchGroups } from "../lib/content";
+import ResearchMap from "../components/ResearchMap.astro";
+import ResearchIcon, { type IconKind } from "../components/ResearchIcon.astro";
+import { getDomains, getHeadlineNumbers, getInfrastructure } from "../lib/content";
+import { withBase } from "../lib/paths";
+import { site } from "../data/site";
+import Linkify from "../components/Linkify.astro";
 
-// Data-driven: papers group by their `areas` tags. Each area shows its most
-// recent few with a link to the full, area-filtered Publications list.
-const groups = await getResearchGroups(4);
+// A quick-glance showcase, not a publication list. Everything on this page is
+// content-driven and display only (not linked to the Publications tags):
+//   domains         src/content/domains/*.md         (one file per block)
+//   infrastructure  src/content/infrastructure/*.md  (one file per card)
+//   numbers         src/data/headline-numbers.json
+// A domain with themes shows one section per theme; a domain without themes
+// shows its own methods + key papers directly.
+const domains = (await getDomains()).map((d) => ({
+  ...d,
+  blocks:
+    d.themes.length > 0
+      ? d.themes.map((t, i) => ({ eyebrow: `Theme ${i + 1}`, ...t }))
+      : [{ eyebrow: "", title: "", description: "", methods: d.data.methods, papers: d.papers }],
+}));
+const infrastructure = (await getInfrastructure()).map((c) => ({
+  ...c,
+  // Only numbers that have a value are shown (fill them in src/data/headline-numbers.json).
+  numbers: getHeadlineNumbers(c.id).filter((n) => n.value.trim() !== ""),
+}));
+
+// DRAFT: the intro under the page title. "Centre for Eye Research Australia"
+// links to CERA's website automatically (src/data/org-links.ts).
+const intro =
+  "We are a collaborative inherited retinal disease (IRD) research team at the University of " +
+  "Melbourne and the Centre for Eye Research Australia. We work with ophthalmologists, " +
+  "optometrists, geneticists and allied health professionals, as well as laboratory scientists " +
+  "and people living with IRD. Our research aims to find the genetic causes of inherited eye " +
+  "diseases, better understand how different IRDs progress, and help bring new therapies to " +
+  "people living with IRD.";
+
+// Same icons as the map at the top: database (1st card), case folder (2nd).
+const INFRA_ICONS: IconKind[] = ["registry", "cases"];
+
+const label = "font-sans text-xs font-semibold tracking-wide text-slate-500 uppercase";
+const moreLink =
+  "group inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600";
 ---
 
 <BaseLayout
-  title="Research"
-  description="An overview of the lab's research topics and methods."
+  title="Our research"
+  description="Inherited retinal disease research at the University of Melbourne and the Centre for Eye Research Australia: genomic discovery, disease characterisation and clinical translation, supported by the VENTURE IRD patient registry."
 >
-  <PageHeader
-    eyebrow="What we do"
-    title="Research"
-    lead="A short overview of what the lab studies and how. Explore our work by topic or by approach."
-  />
-  <div class="container-page space-y-16 py-12">
+  <PageHeader eyebrow="What we do" title="Our research">
+    <Linkify text={intro} />
+  </PageHeader>
+
+  <!-- Research map: the three domains + the infrastructure they build on (click to jump) -->
+  <div class="container-page pt-2">
+    <ResearchMap />
+  </div>
+
+  <!-- One block per domain -->
+  <div id="domains" class="container-page scroll-mt-24 space-y-20 py-16">
     {
-      groups.map((group) => (
-        <section>
-          <div class="mb-3 h-1 w-12 rounded-full bg-accent-500"></div>
-          <h2 class="font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{group.title}</h2>
-          <div class="mt-8 space-y-12">
-            {group.areas.map((area) => (
-              <div id={area.slug} class="scroll-mt-24">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-serif text-2xl font-semibold text-slate-900">{area.label}</h3>
-                  {area.total > area.pubs.length && (
+      domains.map((d) => (
+        <section id={d.id} class="scroll-mt-24">
+          <div class="mb-3 h-1 w-12 rounded-full bg-accent-500" />
+          <h2 class="font-serif text-3xl text-slate-900">{d.data.title}</h2>
+          <p class="mt-3 max-w-3xl text-slate-600">{d.data.description}</p>
+
+          <div class="mt-10 space-y-12">
+            {d.blocks.map((t) => (
+              <div class:list={[t.title && "border-l-2 border-primary-100 pl-5 sm:pl-8"]}>
+                {t.title && (
+                  <>
+                    <p class="text-xs font-semibold tracking-wide text-accent-600 uppercase">{t.eyebrow}</p>
+                    <h3 class="mt-1 font-serif text-2xl text-slate-900">{t.title}</h3>
+                    <p class="mt-2 max-w-3xl text-slate-600">{t.description}</p>
+                  </>
+                )}
+
+                {t.methods.length > 0 && (
+                  <>
+                    <h4 class:list={[label, t.title ? "mt-6 mb-3" : "mb-3"]}>Methods &amp; techniques</h4>
+                    <ul class="flex flex-wrap gap-2">
+                      {t.methods.map((m) => (
+                        <li class="rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-primary-700">{m}</li>
+                      ))}
+                    </ul>
+                    {d.data.methodsNote && <p class="mt-2 text-xs text-slate-500 italic">{d.data.methodsNote}</p>}
+                  </>
+                )}
+
+                {t.papers.length > 0 && <h4 class:list={[label, "mt-6 mb-3"]}>Key works</h4>}
+                <div class="grid gap-4 md:grid-cols-3">
+                  {t.papers.map(({ eyebrow, title, takeaway, href, linkText }) => (
                     <a
-                      href={`/publications#${area.slug}`}
-                      class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+                      href={href}
+                      target="_blank"
+                      rel="noopener"
+                      class="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition hover:border-primary-300 hover:shadow-sm"
                     >
-                      All {area.total}
-                      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-                        &rarr;
-                      </span>
+                      <p class="text-xs font-semibold tracking-wide text-accent-600 uppercase">
+                        {eyebrow}
+                      </p>
+                      <p class="mt-2 font-serif text-lg leading-snug text-slate-900 group-hover:text-primary-700">
+                        {title}
+                      </p>
+                      <p class="mt-3 flex-1 text-sm text-slate-600">{takeaway}</p>
+                      <p class="mt-4 text-sm font-medium text-primary-700 group-hover:text-accent-600">
+                        {linkText} <span aria-hidden="true">&nearr;</span>
+                      </p>
                     </a>
-                  )}
-                </div>
-                <p class="mt-2 max-w-3xl text-slate-600">{area.blurb}</p>
-                <div class="mt-4">
-                  <PubList pubs={area.pubs} />
+                  ))}
                 </div>
               </div>
             ))}
           </div>
+
+          <p class="mt-10">
+            <a href={withBase("/publications")} class={moreLink}>
+              All publications
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+            </a>
+          </p>
         </section>
       ))
     }
   </div>
+
+  <!-- Research infrastructure (edit src/content/infrastructure/*.md) -->
+  {
+    infrastructure.length > 0 && (
+      <section id="infrastructure" class="scroll-mt-24 border-t border-slate-200 bg-slate-50">
+        <div class="container-page py-16">
+          <div class="mb-3 h-1 w-12 rounded-full bg-accent-500" />
+          <h2 class="font-serif text-3xl text-slate-900">Research infrastructure</h2>
+          <p class="mt-3 max-w-3xl text-slate-600">
+            {/* DRAFT */}
+            Our research is built on two platforms that we develop with our collaborators, and that
+            industry and research partners can work with.
+          </p>
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            {infrastructure.map((c, i) => (
+              <div id={c.id} class="flex scroll-mt-24 flex-col rounded-xl border border-slate-200 bg-white p-6">
+                <div class="flex items-start gap-4">
+                  <span class="block h-12 w-12 shrink-0">
+                    <ResearchIcon kind={INFRA_ICONS[i % INFRA_ICONS.length]} />
+                  </span>
+                  <div>
+                    <h3 class="font-serif text-xl text-slate-900">{c.data.name}</h3>
+                    {c.data.tagline && <p class="mt-1 text-sm font-medium text-accent-600">{c.data.tagline}</p>}
+                  </div>
+                </div>
+                <p class="mt-4 text-sm text-slate-600">{c.data.description}</p>
+                {c.data.features.length > 0 && (
+                  <ul class="mt-4 space-y-1.5 text-sm text-slate-700">
+                    {c.data.features.map((f) => (
+                      <li class="flex gap-2">
+                        <span class="text-accent-500" aria-hidden="true">&bull;</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {c.data.collaborators && (
+                  <p class="mt-4 text-sm text-slate-600">
+                    <span class="font-medium text-slate-900">Collaborators: </span>
+                    <Linkify text={c.data.collaborators} />
+                  </p>
+                )}
+                {c.numbers.length > 0 && (
+                  <dl class="mt-6 grid grid-cols-3 gap-3 border-t border-slate-200 pt-5">
+                    {c.numbers.map((n) => (
+                      <div class="flex flex-col-reverse">
+                        <dt class="mt-1 text-xs text-slate-500">{n.label}</dt>
+                        <dd class="font-serif text-2xl text-primary-700">{n.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {c.data.href && (
+                  <p class="mt-auto pt-5">
+                    <a href={withBase(c.data.href)} class={moreLink}>
+                      Learn more
+                      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                    </a>
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Work with us: link to the Home page "Partner with us" section -->
+  <section class="border-t border-slate-200">
+    <div class="container-page py-14">
+      <div class="flex flex-col gap-6 rounded-2xl bg-primary-700 px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-2xl text-white">Work with us</h2>
+          <p class="mt-2 text-primary-100">
+            We partner with industry and research groups on inherited retinal disease, from genetic
+            diagnosis and natural history data to clinical trial readiness.
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-3">
+          <a
+            href={withBase("/#partner")}
+            class="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-50"
+          >
+            How we can help
+          </a>
+          {site.email && (
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent("Partnership enquiry")}`}
+              class="rounded-full border border-white/60 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+            >
+              Get in touch
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

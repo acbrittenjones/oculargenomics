@@ -1,14 +1,16 @@
-import { defineCollection, reference } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "zod";
+import { TOPIC_SLUGS, STUDY_TYPE_SLUGS } from "./data/research";
+import { ICON_KINDS } from "./data/icons";
+import { TEAM_GROUP_NAMES } from "./data/team";
 
 /*
   Content collections for the lab site (Astro 6 Content Layer API).
 
-  Content lives in src/content/<collection>/*.md so a CMS (Sveltia/Decap) can
-  layer on later with no schema change.
-  Safety defaults fail closed: figures default to rightsConfirmed:false and are
-  filtered out of every figure query, so a half-filled record can never leak.
+  Content lives in src/content/<collection>/*.md — one Markdown file per
+  person, publication or study. The rules below say which fields each file
+  needs; `npm run build` fails with a clear message if a file breaks them.
 */
 
 // People — bio lives in the markdown body (use render()).
@@ -18,16 +20,19 @@ const people = defineCollection({
     z.object({
       name: z.string(),
       status: z.enum(["current", "alumni"]),
-      group: z.enum([
-        "Faculty",
-        "Researchers",
-        "Staff",
-        "Students",
-        "Affiliates",
-        "Alumni",
-      ]),
-      role: z.string(),
+      // One of the group names in src/data/team.ts.
+      group: z.enum(TEAM_GROUP_NAMES),
+      // Shown under the name on the Our research team page, e.g. "Centre for Eye Research Australia".
+      institution: z.string().optional(),
+      // Shown under the institution, e.g. "PhD candidate" or "Co-lead, Clinical laboratory".
+      role: z.string().optional(),
+      // Other author names this person appears under on papers, exactly as
+      // written in author lists (e.g. a previous surname: "Zhang AC").
+      alsoPublishedAs: z.array(z.string()).default([]),
+      // Job title, shown on the profile page (e.g. "Senior Research Fellow").
       title: z.string().optional(),
+      // Profile page lists, e.g. { heading: "Awards", items: ["2023 …", …] }.
+      highlights: z.array(z.object({ heading: z.string(), items: z.array(z.string()) })).default([]),
       headshot: image().optional(),
       links: z
         .object({
@@ -64,63 +69,114 @@ const publications = defineCollection({
     piFirstOrSenior: z.boolean().default(false),
     featured: z.boolean().default(false),
     openAccess: z.boolean().default(false),
-    // Research tags — topic/population AREAS (drive the Research page) plus
-    // cross-cutting facets. One field; a paper may carry several. The vocabulary
-    // is mirrored in src/lib/content.ts — keep the two in sync when you edit it.
-    // ⚙️  CUSTOMIZE: replace these example slugs with your field's topics.
-    areas: z
+    // Tags (several allowed in each). Allowed values: src/data/research.ts.
+    topics: z.array(z.enum(TOPIC_SLUGS)).default([]),
+    studyTypes: z.array(z.enum(STUDY_TYPE_SLUGS)).default([]),
+  }),
+});
+
+// Current studies — one Markdown file per study in src/content/studies/.
+// The optional Markdown body under the frontmatter is shown as extra detail.
+const studies = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/studies" }),
+  schema: z.object({
+    title: z.string(),
+    status: z.enum(["Recruiting", "Active", "Completed"]),
+    summary: z.string(),
+    // Who can take part / how to get involved (optional).
+    participation: z.string().optional(),
+    // Optional link to more info (study website, registry, ethics listing).
+    url: z.url().optional(),
+    order: z.number().default(0),
+  }),
+});
+
+// ---- Display-only content for the Home and Our research pages ---------------
+// These are a standalone summary of the team's work. They are NOT linked to
+// the publication tags (src/data/research.ts) used on the Publications page.
+
+// Research domains — one file per domain in src/content/domains/.
+// A "key work" card is EITHER one of your papers, picked by DOI from
+// src/content/publications/ ...
+//   - doi: "10.1167/iovs.65.5.22"
+//     takeaway: "One sentence on why it matters."
+// ... OR a link to anything else (a study, registry, report, website):
+//   - title: "Universal Rare Gene Study"
+//     url: "https://clinicaltrials.gov/study/NCT05589714"
+//     source: "ClinicalTrials.gov"        # small line above the title
+//     linkText: "View study"              # optional, default "Learn more"
+//     takeaway: "One sentence on why it matters."
+const keyWork = z.union([
+  z.object({ doi: z.string(), takeaway: z.string() }),
+  z.object({
+    title: z.string(),
+    url: z.url(),
+    source: z.string().optional(),
+    linkText: z.string().optional(),
+    takeaway: z.string(),
+  }),
+]);
+const domains = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/domains" }),
+  schema: z.object({
+    order: z.number().default(0),
+    title: z.string(),
+    // One line, shown under the domain's icon on the Home page.
+    summary: z.string(),
+    // A few sentences, shown at the top of the domain's block on Our research.
+    description: z.string(),
+    methodsNote: z.string().optional(),
+    // EITHER list methods + key works for the whole domain here...
+    methods: z.array(z.string()).default([]),
+    keyWorks: z.array(keyWork).max(3).default([]),
+    // ...OR split the domain into themes, each with its own methods and 1-3
+    // key works (papers by DOI, or links; see keyWork above).
+    themes: z
       .array(
-        z.enum([
-          "topic-one",
-          "topic-two",
-          "topic-three",
-          "methods",
-          "theory",
-          "review",
-          "letter",
-        ]),
+        z.object({
+          title: z.string(),
+          description: z.string(),
+          methods: z.array(z.string()).default([]),
+          keyWorks: z.array(keyWork).min(1).max(3),
+        }),
       )
       .default([]),
   }),
 });
 
-// Figures — gated by rightsConfirmed (hard gate, defaults closed).
-const figures = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/figures" }),
-  schema: ({ image }) =>
-    z.object({
-      image: image(),
-      paper: reference("publications"),
-      caption: z.string(),
-      citation: z.string(),
-      doi: z.string().optional(),
-      pmid: z.string().optional(),
-      journal: z.string().optional(),
-      license: z.enum([
-        "CC-BY",
-        "CC-BY-SA",
-        "CC0",
-        "publisher-permission",
-        "unknown",
-      ]),
-      licenseUrl: z.url().optional(),
-      // Hard gate: only true figures are ever rendered.
-      rightsConfirmed: z.boolean().default(false),
-      order: z.number().default(0),
-    }),
+// Conditions we study — one file per group in src/content/conditions/.
+const conditions = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/conditions" }),
+  schema: ({ image }) => z.object({
+    order: z.number().default(0),
+    label: z.string(),
+    // Line-art picture at the top of the card (see src/components/ResearchIcon.astro).
+    icon: z.enum(ICON_KINDS).optional(),
+    // Optional photo (e.g. a retinal image you have rights to) — replaces the icon.
+    photo: image().optional(),
+    photoAlt: z.string().optional(),
+    description: z.string(),
+    examples: z.array(z.string()).default([]),
+    examplesNote: z.string().optional(),
+  }),
 });
 
-// Gallery — lab-life photos.
-const gallery = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/gallery" }),
-  schema: ({ image }) =>
-    z.object({
-      image: image(),
-      caption: z.string(),
-      date: z.coerce.date(),
-      people: z.array(z.string()).optional(),
-      featured: z.boolean().default(false),
-    }),
+// Research infrastructure cards — one file per card in
+// src/content/infrastructure/. Headline numbers: src/data/headline-numbers.json.
+const infrastructure = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/infrastructure" }),
+  schema: z.object({
+    order: z.number().default(0),
+    name: z.string(),
+    // One line: shown in the map at the top of Our research and under the name.
+    tagline: z.string().optional(),
+    description: z.string(),
+    // Short bullet points: what it offers partners and collaborators.
+    features: z.array(z.string()).default([]),
+    collaborators: z.string().optional(),
+    // Later: a link to its own page (e.g. "/venture"), shown as "Learn more".
+    href: z.string().optional(),
+  }),
 });
 
-export const collections = { people, publications, figures, gallery };
+export const collections = { people, publications, studies, domains, conditions, infrastructure };

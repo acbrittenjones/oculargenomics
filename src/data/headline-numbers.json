@@ -1,0 +1,27 @@
+{
+  "_readme": "Current numbers, keyed by id (the infrastructure card's filename). Shown on the Our research infrastructure cards (and reusable by a future page of its own). Fill in each value, e.g. \"350+\"; a number only shows once its value is filled in, so delete any you don't want.",
+  "venture": [
+    {
+      "value": "",
+      "label": "participants enrolled"
+    },
+    {
+      "value": "",
+      "label": "genes represented"
+    },
+    {
+      "value": "",
+      "label": "participating sites"
+    }
+  ],
+  "genovision": [
+    {
+      "value": "",
+      "label": "unsolved cases"
+    },
+    {
+      "value": "",
+      "label": "new genetic diagnoses"
+    }
+  ]
+}

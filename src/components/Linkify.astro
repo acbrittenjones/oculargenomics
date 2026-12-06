@@ -1,0 +1,31 @@
+---
+/*
+  Shows text with organisation names (src/data/org-links.ts) linked to their
+  websites. Pass `plain` when the text already sits inside a link.
+*/
+import { linkifyParts } from "../data/org-links";
+
+interface Props {
+  text: string;
+  plain?: boolean;
+}
+const { text, plain = false } = Astro.props;
+const parts = plain ? [{ text }] : linkifyParts(text);
+---
+
+{
+  parts.map((p) =>
+    p.href ? (
+      <a
+        href={p.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline decoration-primary-200 underline-offset-2 transition-colors hover:text-primary-700 hover:decoration-primary-500"
+      >
+        {p.text}
+      </a>
+    ) : (
+      p.text
+    ),
+  )
+}

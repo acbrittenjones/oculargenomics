@@ -1,0 +1,78 @@
+---
+/*
+  Home page: the three research domains as line-art icons (ResearchIcon).
+  Each domain is its own link to its block on the Our research page.
+
+    1 Genomic Discovery         DNA helix, a magnifier finding one variant (pink rung)
+    2 Disease Characterisation  an eye, with a chart tracking progression over time
+    3 Clinical Translation      a care plan with ticks + a medical cross badge
+
+  Titles and one-line summaries come from src/content/domains/*.md (icons go
+  by each file's `order`: 1st = DNA, 2nd = eye, 3rd = clipboard).
+*/
+import ResearchIcon, { type IconKind } from "./ResearchIcon.astro";
+import { getDomains } from "../lib/content";
+import { withBase } from "../lib/paths";
+
+const KINDS: IconKind[] = ["discovery", "characterisation", "translation"];
+const pillars = (await getDomains()).map((d, i) => ({
+  title: d.data.title,
+  summary: d.data.summary,
+  href: withBase(`/research#${d.id}`),
+  kind: KINDS[i % KINDS.length],
+}));
+---
+
+<nav
+  class="pillars rounded-2xl border border-slate-200 bg-white px-6 py-8 shadow-sm sm:px-10"
+  aria-label="Our three research domains"
+>
+  <ol class="grid grid-cols-1 gap-y-6 sm:grid-cols-3 sm:gap-x-6">
+    {
+      pillars.map((p, i) => (
+        <li class={`step step-${i + 1} relative`}>
+          <a
+            href={p.href}
+            class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-primary-50/60 sm:flex-col sm:gap-0 sm:text-center"
+          >
+          <div class="icon shrink-0">
+            <ResearchIcon kind={p.kind} />
+          </div>
+          <div class="sm:mt-4">
+            <p class="font-serif text-lg text-slate-900 group-hover:text-primary-700">
+              {p.title}
+            </p>
+            <p class="mt-0.5 text-sm text-slate-600">{p.summary}</p>
+          </div>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .pillars .icon {
+    width: 72px;
+    height: 72px;
+  }
+  @media (min-width: 640px) {
+    .pillars .icon {
+      width: 112px;
+      height: 112px;
+    }
+    /* Chevrons between the pillars. */
+    .pillars .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 58px;
+      right: -14px;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid var(--color-primary-300);
+      border-right: 2px solid var(--color-primary-300);
+      transform: rotate(45deg);
+    }
+  }
+
+</style>

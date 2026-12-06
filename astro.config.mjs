@@ -12,7 +12,10 @@ export default defineConfig({
   //   and put that same host in public/CNAME. Do NOT set `base`.
   // • No custom domain (project page at <user>.github.io/<repo>): instead use
   //   site: 'https://<user>.github.io' and base: '/<repo>', and delete public/CNAME.
-  site: 'https://example.com',
+  site: 'https://acbrittenjones.github.io',
+  // The site is served from https://acbrittenjones.github.io/oculargenomics/,
+  // so every page lives under this sub-folder.
+  base: '/oculargenomics',
 
   vite: {
     plugins: [tailwindcss()]

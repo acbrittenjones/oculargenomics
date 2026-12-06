@@ -1,10 +1,8 @@
-// Site-wide singletons (identity, contact, social, navigation).
-// Kept here rather than in a content collection so layout components can
-// import them directly.
+// Site-wide settings: lab identity, contact details, links and the top menu.
+// Layout components (the menu bar, footer, page <head>) read from this file,
+// so changing a value here changes it everywhere on the site.
 //
-// ⚙️  EDIT THIS FIRST: replace every placeholder below with your lab's details.
-//    (Tip: ask Claude to "fill in src/data/site.ts for my lab" and paste your
-//    name, institution, and a one-line mission.)
+// ✏️  Anything marked PLACEHOLDER is text for you to replace.
 
 export interface NavItem {
   label: string;
@@ -15,14 +13,15 @@ export interface SiteConfig {
   name: string;
   shortName: string;
   pi: string;
+  /** Department / centre / institute (optional — leave "" to hide). */
   institution: string;
   university: string;
   url: string;
   description: string;
+  /** Contact email (optional — leave "" to hide it). */
   email: string;
-  phone: string;
+  /** Postal / street address, one line per entry (optional — [] to hide). */
   address: string[];
-  mapQuery: string;
   social: {
     scholar?: string;
     twitter?: string;
@@ -32,36 +31,41 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: "Example Laboratory",
-  shortName: "Example Lab",
-  pi: "Jane Doe, PhD",
-  institution: "Your Institution",
-  university: "Your University",
-  // Your production URL (used for canonical links + sitemap). Set your domain.
-  url: "https://example.com",
+  name: "Ocular Genomics Research Team",
+  shortName: "Ocular Genomics",
+  pi: "Dr Ceecee Britten-Jones",
+  // Department or centre, shown above the team name on the homepage.
+  institution: "Department of Optometry and Vision Sciences",
+  university: "The University of Melbourne",
+  // The live address of the site (GitHub Pages project site).
+  url: "https://acbrittenjones.github.io/oculargenomics",
+  // The vision statement: shown on the homepage and in search results.
   description:
-    "One or two sentences describing what your lab studies and why it matters. " +
-    "This shows as the homepage lead and the default meta description.",
-  email: "lab@example.edu",
-  phone: "000-000-0000",
+    "Our vision is to grow our understanding of the genetics of inherited eye diseases " +
+    "and use this knowledge to improve clinical care and access to emerging therapies.",
+  // PLACEHOLDER: add a contact email (shown in the Home page Contact section + footer).
+  email: "ac.brittenjones@unimelb.edu.au",
+  // PLACEHOLDER: your address, one line per entry.
   address: [
-    "Example Laboratory",
-    "Your Department",
-    "123 University Way",
-    "City, ST 00000",
+    "Department of Optometry and Vision Sciences, 200 Berkeley Street, Carlton VIC 3053",
+    "The University of Melbourne",
   ],
-  mapQuery: "123 University Way, City, ST 00000",
   social: {
-    scholar: "https://scholar.google.com/citations?user=XXXXXXXX&hl=en",
+    // Uncomment and fill in any you want shown in the footer:
+    // scholar: "https://scholar.google.com/citations?user=XXXXXXXX",
     // twitter: "https://twitter.com/yourhandle",
-    // github: "https://github.com/yourorg",
+    // github: "https://github.com/yourname",
   },
+  // The top menu, in order. To add a page later (e.g. Impact):
+  //   1. create src/pages/impact.astro (copy studies.astro as a starting point)
+  //   2. uncomment the Impact line below.
+  // Write links starting with "/" — the site's base path is added automatically.
   nav: [
-    { label: "People", href: "/people" },
-    { label: "Research", href: "/research" },
+    { label: "Home", href: "/" },
+    { label: "Our research team", href: "/team" },
+    { label: "Our research", href: "/research" },
     { label: "Publications", href: "/publications" },
-    { label: "Figures", href: "/figures" },
-    { label: "Lab Life", href: "/lab-life" },
-    { label: "Contact", href: "/contact" },
+    { label: "Current studies", href: "/studies" },
+    // { label: "Impact", href: "/impact" },
   ],
 };

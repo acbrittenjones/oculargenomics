@@ -3,7 +3,8 @@
 //   Primary source: scripts/data/cv-publications.json — your lab's
 //   current peer-reviewed record, parsed from your CV (have Claude generate this — see CLAUDE.md).
 //   Each record: { title, authors[{name,mentee,coFirstSenior}], journal, year,
-//   doi, pmid, pmcid }.
+//   doi, pmid, pmcid, topics?, studyTypes? } — tag slugs from
+//   src/data/research.ts (optional).
 //
 //   Slug reuse: where a CV paper matches a legacy index.json publication (by DOI,
 //   via scripts/data/pubmed.json), the OLD slug is reused so inbound
@@ -49,8 +50,12 @@ try {
 // JSON.stringify produces a valid YAML double-quoted scalar.
 const y = (s) => JSON.stringify(s);
 // PI surname used to flag first/senior-author papers. Set PI_SURNAME for your lab.
-const PI_SURNAME = (process.env.PI_SURNAME || "doe").toLowerCase();
-const isPI = (name) => new RegExp(`\\b${PI_SURNAME}\\b`, "i").test(name || "");
+const PI_SURNAME = (process.env.PI_SURNAME || "britten-jones").toLowerCase();
+// Exact author strings the PI has also published under (e.g. a previous surname),
+// comma-separated in PI_ALIASES.
+const PI_ALIASES = (process.env.PI_ALIASES || "Zhang AC").split(",").map((s) => s.trim()).filter(Boolean);
+const isPI = (name) =>
+  new RegExp(`\\b${PI_SURNAME}\\b`, "i").test(name || "") || PI_ALIASES.includes((name || "").trim());
 
 // --- legacy slug map (DOI -> old index.json slug) --------------------------
 const legacySlugByDoi = {};
@@ -150,6 +155,8 @@ for (const p of cvPubs) {
     scholarUrl: sch.scholarUrl || null, citations: typeof sch.citations === "number" ? sch.citations : null,
     isMenteePaper, menteeFirstAuthor, piFirstOrSenior, featured,
     openAccess: !!p.pmcid,
+    topics: Array.isArray(p.topics) ? p.topics : [],
+    studyTypes: Array.isArray(p.studyTypes) ? p.studyTypes : [],
   });
 }
 
@@ -162,8 +169,8 @@ const emit = (r) => {
   fm.push(`year: ${r.year}`);
   if (r.journal) fm.push(`journal: ${y(r.journal)}`);
   if (r.doi) fm.push(`doi: ${y(r.doi)}`);
-  if (r.pmid) fm.push(`pmid: ${y(r.pmid)}`);
-  if (r.pmcid) fm.push(`pmcid: ${y(r.pmcid)}`);
+  if (r.pmid) fm.push(`pmid: ${y(String(r.pmid))}`);
+  if (r.pmcid) fm.push(`pmcid: ${y(String(r.pmcid))}`);
   if (r.url) fm.push(`url: ${y(r.url)}`);
   if (r.scholarUrl) fm.push(`scholarUrl: ${y(r.scholarUrl)}`);
   if (r.citations != null) fm.push(`citations: ${r.citations}`);
@@ -172,6 +179,9 @@ const emit = (r) => {
   fm.push(`piFirstOrSenior: ${r.piFirstOrSenior}`);
   fm.push(`featured: ${r.featured}`);
   fm.push(`openAccess: ${r.openAccess}`);
+  // Tags — allowed values are listed in src/data/research.ts.
+  fm.push(`topics: [${r.topics.map(y).join(", ")}]`);
+  fm.push(`studyTypes: [${r.studyTypes.map(y).join(", ")}]`);
   fm.push("---");
   writeFileSync(join(OUT_DIR, `${r.slug}.md`), fm.join("\n") + "\n");
 };

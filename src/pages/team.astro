@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PersonCard from "../components/PersonCard.astro";
+import { getGroupedPeople } from "../lib/content";
+
+// Everyone in src/content/people/, grouped in the order set in
+// src/data/team.ts and sorted by each file's `order` number.
+//  - Groups that share a `section` (e.g. "Team") appear under one heading
+//    with subheadings.
+//  - Groups that share a `row` (e.g. Research team lead + Program co-leads) sit
+//    side by side.
+// Add a person by copying a file there; groups with nobody in them are hidden.
+const groups = await getGroupedPeople();
+type People = (typeof groups)[number]["people"];
+
+type Block = { heading: string; row?: string; subgroups: { heading?: string; people: People }[] };
+const blocks: Block[] = [];
+for (const g of groups) {
+  const last = blocks[blocks.length - 1];
+  if (g.section && last?.heading === g.section) last.subgroups.push({ heading: g.group, people: g.people });
+  else if (g.section) blocks.push({ heading: g.section, subgroups: [{ heading: g.group, people: g.people }] });
+  else blocks.push({ heading: g.group, row: g.row, subgroups: [{ people: g.people }] });
+}
+
+// Neighbouring blocks with the same `row` are shown together.
+const rows: Block[][] = [];
+for (const b of blocks) {
+  const last = rows[rows.length - 1];
+  if (b.row && last && last[0].row === b.row) last.push(b);
+  else rows.push([b]);
+}
+
+const h2 = "mb-8 border-b border-slate-200 pb-2 font-serif text-2xl text-slate-900";
+const grid = "grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5";
+---
+
+<BaseLayout
+  title="Our research team"
+  description="The people of the Ocular Genomics Research Team: team lead, program co-leads, researchers, students and key collaborators."
+>
+  <PageHeader
+    eyebrow="The team"
+    title="Our research team"
+    lead="Our team brings together researchers, research coordinators and students at the University of Melbourne, working with program co-leads and key collaborators across Melbourne's eye research community."
+  />
+  <div class="container-page py-12">
+    {
+      rows.map((row) =>
+        row.length > 1 ? (
+          <div class="mb-14 flex flex-col gap-y-10 md:flex-row md:gap-x-12">
+            {row.map((b) => (
+              <section style={`flex-grow: ${b.subgroups[0].people.length}`} class="md:basis-0">
+                <h2 class={h2}>{b.heading}</h2>
+                <div class="flex flex-wrap justify-center gap-x-6 gap-y-10 md:justify-start">
+                  {b.subgroups[0].people.map((p) => (
+                    <div class="w-40 sm:w-48">
+                      <PersonCard person={p} />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          row.map((b) => (
+            <section class="mb-14">
+              <h2 class={h2}>{b.heading}</h2>
+              <div class="space-y-10">
+                {b.subgroups.map((sg) => (
+                  <div>
+                    {sg.heading && (
+                      <h3 class="mb-6 font-sans text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                        {sg.heading}
+                      </h3>
+                    )}
+                    <div class={grid}>
+                      {sg.people.map((p) => <PersonCard person={p} />)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))
+        ),
+      )
+    }
+  </div>
+</BaseLayout>

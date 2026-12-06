@@ -1,0 +1,132 @@
+---
+import Linkify from "../../components/Linkify.astro";
+/*
+  A team member's profile page: /team/<slug>, where <slug> is their file name
+  in src/content/people/. A page is made for anyone whose file has a written
+  bio below the frontmatter; their name then links here from the team page
+  and the Home page. Photo, title, links and the highlight lists all come from
+  that same file.
+*/
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../components/BaseLayout.astro";
+import PubList from "../../components/PubList.astro";
+import { getPublications, hasProfile, publicationsForPerson, type Person } from "../../lib/content";
+import { withBase } from "../../lib/paths";
+
+export async function getStaticPaths() {
+  const people = await getCollection("people");
+  return people.filter(hasProfile).map((person) => ({ params: { slug: person.id }, props: { person } }));
+}
+
+const { person } = Astro.props as { person: Person };
+const d = person.data;
+const { Content } = await render(person);
+const pubs = publicationsForPerson(person, await getPublications());
+const recent = pubs.slice(0, 5);
+const plainName = d.name.replace(/^(Dr|Prof|Professor|A\/Prof)\.?\s+/i, "");
+const initials = plainName
+  .replace(/\([^)]*\)/g, " ")
+  .split(/\s+/)
+  .filter(Boolean)
+  .filter((_, i, a) => i === 0 || i === a.length - 1)
+  .map((t) => t[0])
+  .join("")
+  .toUpperCase();
+
+const button =
+  "inline-flex items-center gap-2 rounded-full border border-primary-300 bg-white px-4 py-2 text-sm font-medium text-primary-700 transition-colors hover:border-accent-500 hover:text-accent-600";
+const moreLink =
+  "group inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600";
+---
+
+<BaseLayout
+  title={d.name}
+  description={`${d.name}${d.title ? `, ${d.title}` : ""}${d.institution ? `, ${d.institution}` : ""}. ${d.role ?? ""}`.trim()}
+>
+  <section class="bg-gradient-to-b from-primary-50 to-white">
+    <div class="container-page py-10 sm:py-14">
+      <a href={withBase("/team")} class={moreLink}>
+        <span aria-hidden="true">&larr;</span> Our research team
+      </a>
+      <div class="mt-8 grid gap-10 md:grid-cols-[16rem_1fr] md:gap-14">
+        <div>
+          {
+            d.headshot ? (
+              <Image
+                src={d.headshot}
+                alt={d.name}
+                width={512}
+                height={512}
+                class="aspect-square w-48 rounded-2xl object-cover shadow-sm ring-1 ring-slate-200 md:w-full"
+              />
+            ) : (
+              <div class="flex aspect-square w-48 items-center justify-center rounded-2xl bg-primary-100 font-serif text-5xl text-primary-700 md:w-full">
+                {initials}
+              </div>
+            )
+          }
+          <div class="mt-5 flex flex-wrap gap-2">
+            {d.links.email && <a class={button} href={`mailto:${d.links.email}`}>Email</a>}
+            {d.links.orcid && <a class={button} href={d.links.orcid} target="_blank" rel="noopener noreferrer">ORCID</a>}
+            {d.links.scholar && <a class={button} href={d.links.scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a>}
+            {d.links.linkedin && <a class={button} href={d.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+            {d.links.website && <a class={button} href={d.links.website} target="_blank" rel="noopener noreferrer">Website</a>}
+          </div>
+        </div>
+
+        <div>
+          <h1 class="text-4xl leading-tight font-semibold text-slate-900 sm:text-5xl">{d.name}</h1>
+          <p class="mt-3 text-lg text-slate-700">
+            {d.title}
+            {d.title && d.institution && " · "}
+            {d.institution && <Linkify text={d.institution} />}
+          </p>
+          {d.role && <p class="mt-1 text-sm font-semibold tracking-wide text-accent-600 uppercase">{d.role}</p>}
+          <div class="bio prose-content mt-8 max-w-3xl space-y-4 text-slate-700">
+            <Content />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    d.highlights.length > 0 && (
+      <section class="border-t border-slate-200">
+        <div class="container-page grid gap-10 py-14 md:grid-cols-2">
+          {d.highlights.map((h) => (
+            <div>
+              <h2 class="mb-4 font-sans text-xs font-semibold tracking-wide text-slate-500 uppercase">{h.heading}</h2>
+              <ul class="space-y-2 text-slate-700">
+                {h.items.map((item) => (
+                  <li class="flex gap-2">
+                    <span class="text-accent-500" aria-hidden="true">&bull;</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    recent.length > 0 && (
+      <section class="border-t border-slate-200 bg-slate-50">
+        <div class="container-page py-14">
+          <div class="mb-6 flex items-end justify-between gap-4">
+            <h2 class="font-serif text-2xl text-slate-900">Recent publications</h2>
+            <a href={withBase("/publications")} class={moreLink}>
+              All {pubs.length} publications
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <PubList pubs={recent} />
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

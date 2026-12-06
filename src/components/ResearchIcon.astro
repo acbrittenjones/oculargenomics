@@ -1,0 +1,222 @@
+---
+/*
+  Hand-drawn line-art icons (inline SVG, no image files), shared by the Home
+  page card and the Our research map. The icon fills its parent's size.
+
+    discovery         DNA helix, a magnifier finding one variant (pink rung)
+    characterisation  an eye, with a chart tracking progression over time
+    translation       a care plan with ticks + a medical cross badge
+    registry          a stacked database (research infrastructure: registry)
+    cases             a case folder under a magnifier (unsolved case studies)
+    retina            a retina (fundus) with optic disc, vessels and macula
+    syndromic         an eye linked to other parts of the body
+    polygenic         an eye above many small genetic risk bars
+*/
+import type { IconKind } from "../data/icons";
+export type { IconKind };
+interface Props {
+  kind: IconKind;
+}
+const { kind } = Astro.props;
+
+// DNA rungs (y, half-width). The rung at y=66 is the "variant" (drawn in accent).
+const RUNGS: [number, number][] = [[32, 9], [38, 13], [44, 9], [60, 9], [72, 9]];
+---
+
+<span class="ri">
+    {kind === "discovery" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path class="strand" d="M34 8 C34 20 62 24 62 36 C62 48 34 52 34 64 C34 76 62 80 62 92" />
+        <path class="strand" d="M62 8 C62 20 34 24 34 36 C34 48 62 52 62 64 C62 76 34 80 34 92" />
+        {RUNGS.map(([y, w]) => (
+          <line class="rung" x1={48 - w} y1={y} x2={48 + w} y2={y} />
+        ))}
+        <g class="lens">
+          <circle class="glass" cx="48" cy="66" r="15" />
+          <line class="variant" x1="36" y1="66" x2="60" y2="66" />
+          <circle class="variant-dot" cx="36" cy="66" r="2.6" />
+          <circle class="variant-dot" cx="60" cy="66" r="2.6" />
+          <line class="handle" x1="59" y1="77" x2="72" y2="90" />
+        </g>
+      </svg>
+    )}
+    {kind === "characterisation" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path class="eye" d="M14 32 Q50 2 86 32 Q50 62 14 32 Z" />
+        <circle class="iris" cx="50" cy="32" r="11" />
+        <circle class="pupil" cx="50" cy="32" r="4.5" />
+        <path class="axes" d="M16 62 V92 H88" />
+        <path class="trend" d="M22 86 L40 81 L58 72 L80 66" />
+        <circle class="pt" style="--i:0" cx="22" cy="86" r="2.6" />
+        <circle class="pt" style="--i:1" cx="40" cy="81" r="2.6" />
+        <circle class="pt" style="--i:2" cx="58" cy="72" r="2.6" />
+        <circle class="pt" style="--i:3" cx="80" cy="66" r="2.6" />
+      </svg>
+    )}
+    {kind === "translation" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <rect class="board" x="22" y="16" width="48" height="70" rx="4" />
+        <rect class="clip" x="34" y="10" width="24" height="11" rx="3" />
+        <path class="tick" style="--i:0" d="M30 36 l4 4 l7 -8" />
+        <line class="row" x1="46" y1="36" x2="62" y2="36" />
+        <path class="tick" style="--i:1" d="M30 52 l4 4 l7 -8" />
+        <line class="row" x1="46" y1="52" x2="62" y2="52" />
+        <path class="tick" style="--i:2" d="M30 68 l4 4 l7 -8" />
+        <line class="row" x1="46" y1="68" x2="56" y2="68" />
+        <circle class="badge" cx="72" cy="80" r="13" />
+        <path class="cross" d="M72 73 V87 M65 80 H79" />
+      </svg>
+    )}
+    {kind === "registry" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <ellipse class="board" cx="50" cy="22" rx="28" ry="9" />
+        <path class="board" d="M22 22 V78 C22 83 34 87 50 87 C66 87 78 83 78 78 V22" />
+        <path class="row" d="M22 41 C22 46 34 50 50 50 C66 50 78 46 78 41" />
+        <path class="row" d="M22 60 C22 65 34 69 50 69 C66 69 78 65 78 60" />
+        <circle class="pt" style="--i:0" cx="64" cy="35" r="2.6" />
+        <circle class="pt" style="--i:1" cx="64" cy="55" r="2.6" />
+        <circle class="pt" style="--i:2" cx="64" cy="75" r="2.6" />
+      </svg>
+    )}
+    {kind === "cases" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path class="board" d="M12 26 H38 L44 33 H80 V80 H12 Z" />
+        <line class="row" x1="22" y1="48" x2="46" y2="48" />
+        <line class="row" x1="22" y1="58" x2="40" y2="58" />
+        <circle class="glass" cx="64" cy="58" r="15" />
+        <path class="variant" d="M59 53 C59 47 69 47 69 53 C69 57 64 57 64 61" />
+        <circle class="variant-dot" cx="64" cy="66" r="2" />
+        <line class="handle" x1="75" y1="69" x2="88" y2="82" />
+      </svg>
+    )}
+    {kind === "retina" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <circle class="board" cx="50" cy="50" r="38" />
+        <path class="row" d="M66 46 C56 34 42 28 26 30 M66 46 C58 36 52 22 46 14" />
+        <path class="row" d="M66 54 C56 66 42 72 26 70 M66 54 C58 64 52 78 46 86" />
+        <circle class="iris" cx="68" cy="50" r="8" />
+        <circle class="pt" style="--i:0" cx="38" cy="50" r="4.5" />
+      </svg>
+    )}
+    {kind === "syndromic" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <line class="row" x1="50" y1="50" x2="18" y2="18" />
+        <line class="row" x1="50" y1="50" x2="84" y2="22" />
+        <line class="row" x1="50" y1="50" x2="22" y2="84" />
+        <line class="row" x1="50" y1="50" x2="80" y2="82" />
+        <path class="eye" d="M26 50 Q50 30 74 50 Q50 70 26 50 Z" />
+        <circle class="iris" cx="50" cy="50" r="8" />
+        <circle class="pupil" cx="50" cy="50" r="3.5" />
+        <circle class="pt" style="--i:0" cx="18" cy="18" r="5" />
+        <circle class="pt" style="--i:1" cx="84" cy="22" r="5" />
+        <circle class="pt" style="--i:2" cx="80" cy="82" r="5" />
+        <circle class="pt" style="--i:3" cx="22" cy="84" r="5" />
+      </svg>
+    )}
+    {kind === "polygenic" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path class="eye" d="M22 28 Q50 4 78 28 Q50 52 22 28 Z" />
+        <circle class="iris" cx="50" cy="28" r="9" />
+        <circle class="pupil" cx="50" cy="28" r="3.8" />
+        <path class="axes" d="M14 90 H86" />
+        {[[20, 12], [29, 20], [38, 9], [47, 26], [56, 15], [65, 22], [74, 11], [83, 17]].map(([x, h], i) => (
+          <line class:list={[i % 3 === 1 ? "variant" : "row"]} x1={x} y1="86" x2={x} y2={86 - h} />
+        ))}
+      </svg>
+    )}
+</span>
+
+<style>
+  .ri,
+  .ri svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Base line art (blue). */
+  .ri :is(path, line, circle, rect, ellipse) {
+    stroke: var(--color-primary-600);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ri .rung,
+  .ri .row,
+  .ri .axes {
+    stroke: var(--color-primary-300);
+    stroke-width: 2;
+  }
+  .ri .glass {
+    fill: rgb(255 255 255 / 0.85);
+  }
+  .ri .eye,
+  .ri .board {
+    fill: var(--color-primary-50);
+  }
+  .ri .iris,
+  .ri .clip {
+    fill: #fff;
+  }
+  .ri .pupil {
+    fill: var(--color-primary-600);
+  }
+
+  /* Accent (pink) = the finding / the signal / the outcome. */
+  .ri :is(.variant, .trend, .tick) {
+    stroke: var(--color-accent-500);
+  }
+  .ri .variant {
+    stroke-width: 3;
+  }
+  .ri :is(.variant-dot, .pt, .badge) {
+    fill: var(--color-accent-500);
+    stroke: none;
+  }
+  .ri .cross {
+    stroke: #fff;
+    stroke-width: 3;
+  }
+
+  /* Gentle animation (skipped if the visitor prefers reduced motion). */
+  @media (prefers-reduced-motion: no-preference) {
+    .ri .variant-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pl-pulse 2.4s ease-in-out infinite;
+    }
+    .ri .trend {
+      stroke-dasharray: 70;
+      animation: pl-draw 3.2s ease-in-out infinite;
+    }
+    .ri .pt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pl-pulse 3.2s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.3s);
+    }
+    .ri .tick {
+      --len: 18;
+      stroke-dasharray: 18;
+      animation: pl-draw 3.2s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.45s);
+    }
+    .ri .badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pl-pop 3.2s ease-in-out infinite;
+    }
+  }
+  @keyframes pl-pulse {
+    0%, 100% { transform: scale(0.8); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes pl-draw {
+    0% { stroke-dashoffset: var(--len, 70); }
+    45%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes pl-pop {
+    0%, 70%, 100% { transform: scale(1); }
+    78% { transform: scale(1.1); }
+  }
+</style>

@@ -2,35 +2,37 @@
 
 /*
   Brand theme — Tailwind v4, CSS-first (@theme).
-  ⚙️  CUSTOMIZE your palette here. Example: an ocean-blue primary + a
-  magenta-pink accent, with serif (Newsreader) headings and Inter body.
-  Light-first; dark-mode tokens are stubbed below but unused by default.
+  Colours follow the University of Melbourne palette:
+    primary = UoM navy   #000F46 (primary-700: buttons, links, headings accents)
+    accent  = PMS 682    #73234B (accent-600: eyebrows, highlights)
+  Each colour is a scale from light (50) to dark (950); change the 700 / 600
+  values to re-brand, then adjust the neighbouring shades to match.
 */
 @theme {
-  /* ---- Ocean-blue primary (brand) ---- */
-  --color-primary-50: #eef6fc;
-  --color-primary-100: #d6e9f7;
-  --color-primary-200: #aed3ef;
-  --color-primary-300: #79b5e2;
-  --color-primary-400: #4090d1;
-  --color-primary-500: #1f73b8;
-  --color-primary-600: #155e9c;
-  --color-primary-700: #124d80;
-  --color-primary-800: #103f68;
-  --color-primary-900: #0d3252;
-  --color-primary-950: #08213a;
+  /* ---- UoM navy primary (brand) ---- */
+  --color-primary-50: #eef1f8;
+  --color-primary-100: #d9dfee;
+  --color-primary-200: #b3bfdc;
+  --color-primary-300: #8496c2;
+  --color-primary-400: #4f66a0;
+  --color-primary-500: #23397a;
+  --color-primary-600: #0f2560;
+  --color-primary-700: #000f46;
+  --color-primary-800: #000c38;
+  --color-primary-900: #00092a;
+  --color-primary-950: #00061c;
 
-  /* ---- Brain-motif pink / magenta accent ---- */
-  --color-accent-50: #fdeff8;
-  --color-accent-100: #fbdcef;
-  --color-accent-200: #f6b9df;
-  --color-accent-300: #ef8bc8;
-  --color-accent-400: #e65bad;
-  --color-accent-500: #d6409f;
-  --color-accent-600: #b92d85;
-  --color-accent-700: #97226b;
-  --color-accent-800: #7c1f59;
-  --color-accent-900: #681d4b;
+  /* ---- PMS 682 plum accent ---- */
+  --color-accent-50: #fbf1f5;
+  --color-accent-100: #f5dde8;
+  --color-accent-200: #ebbbd1;
+  --color-accent-300: #d98fb0;
+  --color-accent-400: #b95a86;
+  --color-accent-500: #93356a;
+  --color-accent-600: #73234b;
+  --color-accent-700: #5e1c3d;
+  --color-accent-800: #4a1630;
+  --color-accent-900: #3a1126;
 
   /* ---- Typography (loaded via @fontsource-variable in BaseLayout) ---- */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,

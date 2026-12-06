@@ -1,1 +1,4843 @@
-[]
+[
+  {
+    "title": "Genetics and eye health: research advances and implications for primary eyecare",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Knight LS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gocuk SA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Truong P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cichello E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Amarasekera SS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Nguyen BN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical and Experimental Optometry",
+    "year": 2026,
+    "doi": "10.1080/08164622.2025.2580576",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 0,
+    "topics": [
+      "inherited-retinal-disease",
+      "genetic-testing",
+      "healthcare"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "Diagnostic genetic testing indications and findings in type II, IX and XI collagenopathies",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Dawkins RCH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bucknor B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ting YL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Journal of Medical Genetics",
+    "year": 2026,
+    "doi": "10.1136/jmg-2025-111366",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 1,
+    "topics": [
+      "genetic-epidemiology",
+      "genetic-testing"
+    ],
+    "studyTypes": [
+      "genomic-research",
+      "registry-epidemiological"
+    ]
+  },
+  {
+    "title": "Diurnal variations to proinflammatory markers in individuals with diabetes compared to healthy controls: protocol for a systematic review and meta-analysis",
+    "authors": [
+      {
+        "name": "Reid AG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wu CY",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Nguyen THO",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Symons RCA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "BMJ Open",
+    "year": 2026,
+    "doi": "10.1136/bmjopen-2025-109299",
+    "pmid": "42236094",
+    "pmcid": "PMC13239369",
+    "_confidence": "confirmed",
+    "_orcidIndex": 2,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "“Getting to diagnosis was an absolute nightmare”: survey insights about the lived experience of spinal CSF leak in Australia and Aotearoa New Zealand",
+    "authors": [
+      {
+        "name": "Knight LSW",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Smith RL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "John SE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Grayden DB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bui BV",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Nguyen BN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Journal of Neurology",
+    "year": 2026,
+    "doi": "10.1007/s00415-026-13840-y",
+    "pmid": "42062596",
+    "pmcid": "PMC13132889",
+    "_confidence": "confirmed",
+    "_orcidIndex": 3,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Validation and Comparative Analysis of a Contemporary Non-Contact Corneal Aesthesiometer",
+    "authors": [
+      {
+        "name": "Xue AL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhuang D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jennings CJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Muntz A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Misra SL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Journal of Clinical Medicine",
+    "year": 2026,
+    "doi": "10.3390/jcm15083145",
+    "pmid": "42074947",
+    "pmcid": "PMC13117072",
+    "_confidence": "confirmed",
+    "_orcidIndex": 4,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "Real-World Engagement with Free Genotyping by Patients with Inherited Retinal Disease in a Single Private Retinal Centre in Australia",
+    "authors": [
+      {
+        "name": "Fry LE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gocuk SA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Seminars in Ophthalmology",
+    "year": 2026,
+    "doi": "10.1080/08820538.2025.2524057",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 5,
+    "topics": [
+      "inherited-retinal-disease",
+      "genetic-testing"
+    ],
+    "studyTypes": [
+      "registry-epidemiological"
+    ]
+  },
+  {
+    "title": "Inherited Retinal Disease or Age‐Related Macular Degeneration: Predictive Value of Genetic Testing in Macular Disease With Atypical Atrophy",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen FK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kolic M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hermawan J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hickey DG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Guymer RH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Abbott CJ",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical & Experimental Ophthalmology",
+    "year": 2026,
+    "doi": "10.1111/ceo.70008",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 6,
+    "topics": [
+      "inherited-retinal-disease",
+      "clinical-characterisation",
+      "genetic-testing"
+    ],
+    "studyTypes": [
+      "clinical-studies"
+    ]
+  },
+  {
+    "title": "Inherited retinal disease in global Indigenous populations: A scoping review",
+    "authors": [
+      {
+        "name": "Tovey Crutchfield EC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vincent AL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Anjou MD",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Taylor HR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tatipata S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tsosie KS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Carvalho LS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Survey of Ophthalmology",
+    "year": 2026,
+    "doi": "10.1016/j.survophthal.2025.06.005",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 7,
+    "topics": [
+      "inherited-retinal-disease",
+      "genetic-epidemiology"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Applications of Fundus-Tracked Perimetry in the Assessment of Visual Sensitivity",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Dagelet J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Methods in Molecular Biology",
+    "year": 2026,
+    "doi": "10.1007/978-1-0716-5198-8_15",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 8,
+    "topics": [
+      "outcome-measures"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "De novo and inherited dominant variants in U4 and U6 snRNA genes cause retinitis pigmentosa",
+    "authors": [
+      {
+        "name": "Quinodoz M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rodenburg K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cvackova Z",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kaminska K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "de Bruijn SE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Iglesias-Romero AB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Boonen EGM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ullah M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zomer N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Folcher M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bijon J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Holtes LK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tsang SH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Corradi Z",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Freund KB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Shliaga S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Panneman DM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hitti-Malin RJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ali M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "AlTalbishi A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Andréasson S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ansari G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Arno G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Astuti GDN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayuso C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayyagari R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Banfi S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Banin E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Barakat TS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Barboni MTS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bauwens M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ben-Yosef T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bernard V",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Birch DG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Biswas P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Blanco-Kelly F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bocquet B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Boon CJF",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Branham K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bremond-Gignac D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bujakowska KM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Burin des Roziers C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cadena EL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Calzetti G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cancellieri F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cattaneo L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chadderton N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Charbel Issa P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Coutinho-Santos L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Daiger SP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Baere E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Bruyne M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "de la Cerda B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Roach JN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Zaeytijd J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Derks R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Dhaenens CM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Dudakova L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Duncan JL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Farrar GJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Feltgen N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Fenner BJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Fernández-Caballero L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ferraz Sallum JM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gana S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Garanto A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gardner JC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gilissen C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gonzàlez-Duarte R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Goto K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Griffiths-Jones S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Haack TB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Haer-Wigman L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hardcastle AJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hayashi T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Héon E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hoefsloot LH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hoischen A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Holtan JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hoyng CB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ibanez MBB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Inglehearn CF",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Iwata T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jensson BO",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jones K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kalatzis V",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kamakari S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Karali M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kellner U",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Klaver CCW",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Knézy K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Koenekoop RK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kohl S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kominami T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kühlewein L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lamey TM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Leibu R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Leroy BP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Liskova P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lopez I",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "López-Rodríguez VRDJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mahieu Q",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mahroo OA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Manes G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mansard L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Martín-Gutiérrez MP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Martins N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mauring L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McKibbin M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McLaren TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Meunier I",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Michaelides M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Millán JM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mizobuchi K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mukherjee R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Nagy ZZ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Neveling K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ołdak M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Oorsprong M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pan Y",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Papachristou A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Percesepe A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pfau M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pierce EA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Place E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ramesar R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ramond F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rasquin FA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rice GI",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Roberts L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rodríguez-Hidalgo M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ruiz-Ederra J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sabir AH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sajiki AF",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sánchez-Barbero AI",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sarma AS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sangermano R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Santos CM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Scarpato M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Scholl HPN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sharon D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Signorini SG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Simonelli F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sousa AB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Stefaniotou M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Stefansson K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Stingl K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Suga A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sulem P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sullivan LS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Szabó V",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Szaflik JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Taurina G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Thiadens AAHJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Toomes C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tran VH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tsilimbaris MK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tsoka P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vaclavik V",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vajter M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Valeina S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Valente EM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Valentine C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Valero R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Valleix S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "van Aerschot J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "van den Born LI",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Van Heetvelde M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Verhoeven VJM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vincent AL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Webster AR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Whelan L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wissinger B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Yioti GG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Yoshitake K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zenteno JC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zeuli R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zuleger T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Landau C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jacob AI",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lin S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cremers FPM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lee W",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ellingford JM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Stanek D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Roosing S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rivolta C",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Nature Genetics",
+    "year": 2026,
+    "doi": "10.1038/s41588-025-02451-4",
+    "pmid": "41513982",
+    "pmcid": "PMC12807869",
+    "_confidence": "confirmed",
+    "_orcidIndex": 9,
+    "topics": [
+      "inherited-retinal-disease",
+      "genomic-discovery"
+    ],
+    "studyTypes": [
+      "genomic-research"
+    ]
+  },
+  {
+    "title": "Factors impacting experience of genetic testing among adults with inherited retinal diseases",
+    "authors": [
+      {
+        "name": "Melhuish E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Schultz J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Journal of Genetic Counseling",
+    "year": 2025,
+    "doi": "10.1002/jgc4.70130",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 10,
+    "topics": [
+      "inherited-retinal-disease",
+      "genetic-testing",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "qualitative-mixed"
+    ]
+  },
+  {
+    "title": "Cone contrast sensitivity testing in X‐linked retinal diseases: Insights into genotype, sex and disease severity",
+    "authors": [
+      {
+        "name": "Gocuk SA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jolly JK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Ophthalmic and Physiological Optics",
+    "year": 2025,
+    "doi": "10.1111/opo.70024",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 11,
+    "topics": [
+      "inherited-retinal-disease",
+      "clinical-characterisation",
+      "outcome-measures"
+    ],
+    "studyTypes": [
+      "clinical-studies"
+    ]
+  },
+  {
+    "title": "Omega-3 fatty acid supplementation for distal symmetrical peripheral neuropathy in adults with diabetes mellitus",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Linstrom TA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Makrai E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Singh S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Busija L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "MacIsaac RJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Roberts LJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Cochrane Database of Systematic Reviews",
+    "year": 2025,
+    "doi": "10.1002/14651858.cd014623.pub2",
+    "pmid": "40990181",
+    "pmcid": "PMC12458980",
+    "_confidence": "confirmed",
+    "_orcidIndex": 12,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Panel-Based Genetic Testing in a Consecutive Series of Individuals with Inherited Retinal Diseases in Australia: Identifying Predictors of a Diagnosis",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hickey DG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Genes",
+    "year": 2025,
+    "doi": "10.3390/genes16080888",
+    "pmid": "40869936",
+    "pmcid": "PMC12385882",
+    "_confidence": "confirmed",
+    "_orcidIndex": 13,
+    "topics": [
+      "inherited-retinal-disease",
+      "genetic-epidemiology",
+      "clinical-characterisation",
+      "genetic-testing"
+    ],
+    "studyTypes": [
+      "clinical-studies",
+      "registry-epidemiological"
+    ]
+  },
+  {
+    "title": "Forty-year odyssey to Refsum disease diagnosis: impact of diagnostic delay on effective treatment",
+    "authors": [
+      {
+        "name": "Truong P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Metha AB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Deen N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hickey DG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Huq A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical and Experimental Optometry",
+    "year": 2025,
+    "doi": "10.1080/08164622.2024.2401509",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 14,
+    "topics": [
+      "inherited-retinal-disease",
+      "clinical-characterisation"
+    ],
+    "studyTypes": [
+      "case-reports"
+    ]
+  },
+  {
+    "title": "Cochrane reviews’ authorship has become more gender-diverse but remains geographically concentrated: a meta-research study",
+    "authors": [
+      {
+        "name": "Sofi-Mahmudi A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Stojanova J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vounzoulaki E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tomlinson E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pizarro AB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Khademioore S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ngeh E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sharifan A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mrema LE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Castiello de Obeso S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Welch VA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mbuagbaw L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tugwell P",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Journal of Clinical Epidemiology",
+    "year": 2025,
+    "doi": "10.1016/j.jclinepi.2025.111719",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 15,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Retrospective audit reviewing accuracy of clinical diagnosis of geographic atrophy in a single centre private tertiary retinal practice in Australia",
+    "authors": [
+      {
+        "name": "Markakis D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Guymer RH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hall AJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kerr NM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ng W",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Skalicky S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Scientific Reports",
+    "year": 2025,
+    "doi": "10.1038/s41598-025-90516-z",
+    "pmid": "40074767",
+    "pmcid": "PMC11903886",
+    "_confidence": "confirmed",
+    "_orcidIndex": 16,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "registry-epidemiological"
+    ]
+  },
+  {
+    "title": "Longitudinal Assessment of Structural and Functional Changes in Rod-cone Dystrophy: A 10-year Follow-up Study",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Luu CD",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jolly JK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Abbott CJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Allen PJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lamey T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McLaren T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Thompson JA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Roach J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Ophthalmology Science",
+    "year": 2025,
+    "doi": "10.1016/j.xops.2024.100649",
+    "pmid": "39811267",
+    "pmcid": "PMC11731193",
+    "_confidence": "confirmed",
+    "_orcidIndex": 17,
+    "topics": [
+      "inherited-retinal-disease",
+      "clinical-characterisation",
+      "outcome-measures"
+    ],
+    "studyTypes": [
+      "clinical-studies"
+    ]
+  },
+  {
+    "title": "Physiological and pathological changes to the eye and vision during and after pregnancy",
+    "authors": [
+      {
+        "name": "Nguyen BN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bui BV",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Walker LE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Titter P",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical and Experimental Optometry",
+    "year": 2025,
+    "doi": "10.1080/08164622.2024.2410031",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 18,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "Navigating a hidden disability: Lived experiences and challenges of adults with early stage inherited retinal diseases",
+    "authors": [
+      {
+        "name": "Bakir M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Robertson EG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen RT",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Nguyen BN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McFadyen B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Makrai E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Boyd L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Boyd R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Karandrews S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Disability and Health Journal",
+    "year": 2025,
+    "doi": "10.1016/j.dhjo.2025.101820",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 20,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "qualitative-mixed"
+    ]
+  },
+  {
+    "title": "Retinal Gene Therapy: Perceptions of Ophthalmologists in Australia and New Zealand",
+    "authors": [
+      {
+        "name": "Britton JOT",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vincent AL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hill LJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical & Experimental Ophthalmology",
+    "year": 2025,
+    "doi": "10.1111/ceo.14537",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 21,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives",
+      "healthcare"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Stargardt's Connected Research Network Inaugural Meeting: Landscape Review and Horizon Scanning of Stargardt Disease",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Al-Khuzaei S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rizzi M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Crossland MD",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rozanowska MB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mendes BS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "de Guimaraes TAC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Daich Varela M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sumodhee D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Woof WA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Khan S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Girach A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downes SM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cheetham ME",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Piccolo D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Brandão ML",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Scholl HPN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Skilton A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tailor B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Michaelides M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pontikos N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "on behalf of Stargardt's Connected",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Translational Vision Science & Technology",
+    "year": 2025,
+    "doi": "10.1167/tvst.14.9.26",
+    "pmid": "40960229",
+    "pmcid": "PMC12449819",
+    "_confidence": "confirmed",
+    "_orcidIndex": 22,
+    "topics": [
+      "inherited-retinal-disease",
+      "healthcare"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "Tear neuropeptide Y as a non-invasive marker of peripheral microvascular complications in type 1 diabetes",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wu M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Roberts LJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "MacIsaac RJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jiao H",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chinnery HR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "The Ocular Surface",
+    "year": 2024,
+    "doi": "10.1016/j.jtos.2024.08.011",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 23,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "clinical-studies"
+    ]
+  },
+  {
+    "title": "Epidemiology and Risk Factors of Dry Eye Disease: Considerations for Clinical Management",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wang MTM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Samuels I",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jennings C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Stapleton F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Medicina",
+    "year": 2024,
+    "doi": "10.3390/medicina60091458",
+    "pmid": "39336499",
+    "pmcid": "PMC11433936",
+    "_confidence": "confirmed",
+    "_orcidIndex": 24,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "EQ‐5D‐5L health utility scores in Australian adults with inherited retinal diseases: A cross‐sectional survey",
+    "authors": [
+      {
+        "name": "McGuinness MB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Schofield D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen FK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Grigg JR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Qi Z",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kraindler J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Shrestha R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Acta Ophthalmologica",
+    "year": 2024,
+    "doi": "10.1111/aos.16634",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 25,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Adaptive optics imaging in inherited retinal diseases: A scoping review of the clinical literature",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Thai L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Flanagan JPM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bedggood PA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Metha AB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Survey of Ophthalmology",
+    "year": 2024,
+    "doi": "10.1016/j.survophthal.2023.09.006",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 28,
+    "topics": [
+      "inherited-retinal-disease",
+      "outcome-measures"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "A multinational survey of potential participant perspectives on ocular gene therapy",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McGuinness MB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen FK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Grigg JR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Gene Therapy",
+    "year": 2024,
+    "doi": "10.1038/s41434-024-00450-4",
+    "pmid": "38565634",
+    "pmcid": "PMC11090820",
+    "_confidence": "confirmed",
+    "_orcidIndex": 29,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Clinician Awareness of Stickler Syndromes Among Australian Allied Health Care Professionals",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Graydon K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Boyce J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Braden R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Dawkins R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cham K",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Journal of Multidisciplinary Healthcare",
+    "year": 2024,
+    "doi": "10.2147/jmdh.s454428",
+    "pmid": "38680875",
+    "pmcid": "PMC11049161",
+    "_confidence": "confirmed",
+    "_orcidIndex": 30,
+    "topics": [
+      "perspectives"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Genetic testing and gene therapy in retinal diseases: Knowledge and perceptions of optometrists in Australia and New Zealand",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vincent AL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hill LJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical Genetics",
+    "year": 2024,
+    "doi": "10.1111/cge.14415",
+    "pmid": "37553298",
+    "pmcid": "PMC10952375",
+    "_confidence": "confirmed",
+    "_orcidIndex": 32,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives",
+      "healthcare"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Patient experiences and perceived value of genetic testing in inherited retinal diseases: a cross-sectional survey",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Schultz J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kearns LS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Huq AJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ruddle JB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mackey DA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hewitt AW",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Scientific Reports",
+    "year": 2024,
+    "doi": "10.1038/s41598-024-56121-2",
+    "pmid": "38443430",
+    "pmcid": "PMC10914714",
+    "_confidence": "confirmed",
+    "_orcidIndex": 34,
+    "topics": [
+      "inherited-retinal-disease",
+      "genetic-testing",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Practice Patterns and Challenges in Managing Inherited Retinal Diseases Across Asia-Pacific: A Survey from the APIED Network",
+    "authors": [
+      {
+        "name": "Wong WM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tham YC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Grigg J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Simunovic MP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen FK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jin ZB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Shen RJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sui R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Yang L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhao C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen H",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Li S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ding X",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bhende M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Raman R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sen P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Poornachandra B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chia V",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Manurung F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sasongko MB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ikeda H",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Fujinami K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Woo SJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kim SJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bastion MLC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kamalden AT",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lott PP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Fong K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Shunmugam M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lim A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Thapa R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ibañez BMB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Koh A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Holder GE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Su X",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chan CM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Fenner BJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Laude A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ngo WK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen TC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wang NK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kang EYC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Surawatsatien N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pisuchpen P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sujirakul T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wongchaisuwat N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Apivatthakakul A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kumaramanickavel G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Leroy B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Michaelides M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pontikos N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cheng CY",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pang CP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen LJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chan HW",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Asia-Pacific Journal of Ophthalmology",
+    "year": 2024,
+    "doi": "10.1016/j.apjo.2024.100098",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 35,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Retinal Dystrophies Associated With Peripherin-2: Genetic Spectrum and Novel Clinical Observations in 241 Patients",
+    "authors": [
+      {
+        "name": "Heath Jeffery RC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Thompson JA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lo J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chelva ES",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Armstrong S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pulido JS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Procopio R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vincent AL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Bianco L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Battaglia Parodi M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ziccardi L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Antonelli G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Barbano L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Marques JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Geada S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Carvalho AL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tang WC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chan CM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Boon CJF",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hensman J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen TC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lin CY",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen PL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Vincent A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tumber A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Heon E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Grigg JR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jamieson RV",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cornish EE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Nash BM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Borooah S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ruddle JB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Sharma A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Porter RG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lamey TM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McLaren TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McLenachan S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Roshandel D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen FK",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Investigative Ophthalmology & Visual Science",
+    "year": 2024,
+    "doi": "10.1167/iovs.65.5.22",
+    "pmid": "38743414",
+    "pmcid": "PMC11098050",
+    "_confidence": "confirmed",
+    "_orcidIndex": 36,
+    "topics": [
+      "inherited-retinal-disease",
+      "clinical-characterisation"
+    ],
+    "studyTypes": [
+      "clinical-studies"
+    ]
+  },
+  {
+    "title": "The Problem With Dry Eye Trials",
+    "authors": [
+      {
+        "name": "Galor A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Margolis TP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "JAMA Ophthalmology",
+    "year": 2024,
+    "doi": "10.1001/jamaophthalmol.2023.5991",
+    "pmid": "38127363",
+    "pmcid": "PMC13432175",
+    "_confidence": "confirmed",
+    "_orcidIndex": 37,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "Characterising the diagnosis of genetic maculopathies in a real-world private tertiary retinal practice in Australia: protocol for a retrospective clinical audit",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Markakis D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Guymer RH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lin ML",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Skalicky S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Annals of Medicine",
+    "year": 2023,
+    "doi": "10.1080/07853890.2023.2250538",
+    "pmid": "37634060",
+    "pmcid": "PMC10461509",
+    "_confidence": "confirmed",
+    "_orcidIndex": 38,
+    "topics": [
+      "inherited-retinal-disease"
+    ],
+    "studyTypes": [
+      "registry-epidemiological",
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "Electronic Cigarette Smoking and the Eyes",
+    "authors": [
+      {
+        "name": "Wang MTM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "JAMA Ophthalmology",
+    "year": 2023,
+    "doi": "10.1001/jamaophthalmol.2023.4020",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 39,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "Association between systemic omega-3 polyunsaturated fatty acid levels, and corneal nerve structure and function",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Anderson AJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Eye",
+    "year": 2023,
+    "doi": "10.1038/s41433-022-02259-0",
+    "pmid": "36163491",
+    "pmcid": "PMC10275886",
+    "_confidence": "confirmed",
+    "_orcidIndex": 40,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "clinical-studies"
+    ]
+  },
+  {
+    "title": "Improving population‐level refractive error monitoring via mixture distributions",
+    "authors": [
+      {
+        "name": "Fricke TR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Keay L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Resnikoff S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tahhan N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Koumbo O",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Paudel P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kweon S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Li JCH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lee L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wagner P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Weng R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Beranger B",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Olivier J",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Ophthalmic and Physiological Optics",
+    "year": 2023,
+    "doi": "10.1111/opo.13105",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 41,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "registry-epidemiological"
+    ]
+  },
+  {
+    "title": "Survey of perspectives of people with inherited retinal diseases on ocular gene therapy in Australia",
+    "authors": [
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McGuinness MB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen FK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Grigg JR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jamieson RV",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Roach J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "O’Hare F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Martin KR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Gene Therapy",
+    "year": 2023,
+    "doi": "10.1038/s41434-022-00364-z",
+    "pmid": "36183012",
+    "pmcid": "PMC10113139",
+    "_confidence": "confirmed",
+    "_orcidIndex": 42,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "TFOS Lifestyle - Evidence quality report: Advancing the evaluation and synthesis of research evidence",
+    "authors": [
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hogg RE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jalbert I",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Li T",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lingham G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Liu SH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Qureshi R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Saldanha IJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Singh S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "The Ocular Surface",
+    "year": 2023,
+    "doi": "10.1016/j.jtos.2023.04.009",
+    "pmid": "37054912",
+    "pmcid": "PMC11246749",
+    "_confidence": "confirmed",
+    "_orcidIndex": 43,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "TFOS Lifestyle: Impact of lifestyle challenges on the ocular surface",
+    "authors": [
+      {
+        "name": "Galor A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Feng Y",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ferrari G",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Goldblum D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gupta PK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Merayo-Lloves J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Na KS",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Naroo SA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Nichols KK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rocha EM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tong L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wang MTM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "The Ocular Surface",
+    "year": 2023,
+    "doi": "10.1016/j.jtos.2023.04.008",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 44,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "Omega-3 polyunsaturated fatty acids and corneal nerve health: Current evidence and future directions",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "The Ocular Surface",
+    "year": 2023,
+    "doi": "10.1016/j.jtos.2022.10.006",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 45,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "The Diagnostic Yield of Next Generation Sequencing in Inherited Retinal Diseases: A Systematic Review and Meta-analysis",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gocuk SA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Goh KL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Huq A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "American Journal of Ophthalmology",
+    "year": 2022,
+    "doi": "10.1016/j.ajo.2022.12.027",
+    "pmid": "36592879",
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 47,
+    "topics": [
+      "inherited-retinal-disease",
+      "genetic-epidemiology",
+      "genetic-testing"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Assessment of photoreceptor function with ultrafast retinal densitometry",
+    "authors": [
+      {
+        "name": "Bedggood P",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Metha A",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Biomedical Optics Express",
+    "year": 2022,
+    "doi": "10.1364/boe.472174",
+    "pmid": "36425640",
+    "pmcid": "PMC9664880",
+    "_confidence": "confirmed",
+    "_orcidIndex": 48,
+    "topics": [
+      "outcome-measures"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "Victorian evolution of inherited retinal diseases natural history registry (VENTURE study): Rationale, methodology and initial participant characteristics",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "O'Hare F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "the VENTURE Study Consortium",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical & Experimental Ophthalmology",
+    "year": 2022,
+    "doi": "10.1111/ceo.14110",
+    "pmid": "35621151",
+    "pmcid": "PMC9796389",
+    "_confidence": "confirmed",
+    "_orcidIndex": 49,
+    "topics": [
+      "inherited-retinal-disease"
+    ],
+    "studyTypes": [
+      "registry-epidemiological",
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "The association of neutrophil–lymphocyte ratio and platelet–lymphocyte ratio with retinal vein occlusion: a systematic review and meta‐analysis",
+    "authors": [
+      {
+        "name": "Liu Z",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Perry LA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Penny-Dimri JC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Raveendran D",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hu ML",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Arslan J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "O’Hare F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Acta Ophthalmologica",
+    "year": 2022,
+    "doi": "10.1111/aos.14955",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 50,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Genetic Testing of Inherited Retinal Disease in Australian Private Tertiary Ophthalmology Practice",
+    "authors": [
+      {
+        "name": "Gocuk S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jiao Y",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kerr NM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Lim L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Skalicky S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Stawell R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical Ophthalmology",
+    "year": 2022,
+    "doi": "10.2147/opth.s353787",
+    "pmid": "35444405",
+    "pmcid": "PMC9013913",
+    "_confidence": "confirmed",
+    "_orcidIndex": 51,
+    "topics": [
+      "inherited-retinal-disease",
+      "genetic-testing"
+    ],
+    "studyTypes": [
+      "registry-epidemiological"
+    ]
+  },
+  {
+    "title": "Quantifying corneal immune cells from human in vivo confocal microscopy images: Can manual quantification be improved with observer training?",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rajan R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Experimental Eye Research",
+    "year": 2022,
+    "doi": "10.1016/j.exer.2022.108950",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 52,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "Measurement Properties of the Attitudes to Gene Therapy for the Eye (AGT-Eye) Instrument for People With Inherited Retinal Diseases",
+    "authors": [
+      {
+        "name": "McGuinness MB",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Finger RP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen FK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Grigg J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Translational Vision Science & Technology",
+    "year": 2022,
+    "doi": "10.1167/tvst.11.2.14",
+    "pmid": "35133402",
+    "pmcid": "PMC8842718",
+    "_confidence": "confirmed",
+    "_orcidIndex": 53,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "The safety and efficacy of gene therapy treatment for monogenic retinal and optic nerve diseases: A systematic review",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jin R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Gocuk SA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Cichello E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "O’Hare F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hickey DG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Genetics in Medicine",
+    "year": 2021,
+    "doi": "10.1016/j.gim.2021.10.013",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 54,
+    "topics": [
+      "inherited-retinal-disease",
+      "clinical-trials"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Perspectives of people with inherited retinal diseases on ocular gene therapy in Australia: protocol for a national survey",
+    "authors": [
+      {
+        "name": "Mack HG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chen FK",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Grigg J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jamieson R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Roach J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "O’Hare F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "McGuinness M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Tindill N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton L",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "BMJ Open",
+    "year": 2021,
+    "doi": "10.1136/bmjopen-2020-048361",
+    "pmid": "34158306",
+    "pmcid": "PMC8220456",
+    "_confidence": "confirmed",
+    "_orcidIndex": 55,
+    "topics": [
+      "inherited-retinal-disease",
+      "perspectives"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "An optometrist’s guide to the top candidate inherited retinal diseases for gene therapy",
+    "authors": [
+      {
+        "name": "O’Hare F",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Edwards TL",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hu ML",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Hickey DG",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wang JH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Liu Z",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ayton LN",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Clinical and Experimental Optometry",
+    "year": 2021,
+    "doi": "10.1080/08164622.2021.1878851",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 56,
+    "topics": [
+      "inherited-retinal-disease"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "Investigating the Neuroprotective Effect of Oral Omega-3 Fatty Acid Supplementation in Type 1 Diabetes (nPROOFS1): A Randomized Placebo-Controlled Trial",
+    "authors": [
+      {
+        "name": "Britten-Jones AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kamel JT",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Roberts LJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Braat S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "MacIsaac RJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Diabetes",
+    "year": 2021,
+    "doi": "10.2337/db21-0136",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 57,
+    "topics": [
+      "clinical-trials"
+    ],
+    "studyTypes": [
+      "clinical-studies"
+    ]
+  },
+  {
+    "title": "Safety and efficacy of UV application for superficial infections in humans: A systematic review and meta-analysis",
+    "authors": [
+      {
+        "name": "Marasini S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Dean SJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Swift S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "The Ocular Surface",
+    "year": 2021,
+    "doi": "10.1016/j.jtos.2021.03.002",
+    "pmid": "33812086",
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 58,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Identification of presumed corneal neuromas and microneuromas using laser-scanning in vivo confocal microscopy: a systematic review",
+    "authors": [
+      {
+        "name": "Chinnery HR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Rajan R",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Jiao H",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wu M",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Silva MEH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Makrai E",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Stepp MA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Di Girolamo N",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "British Journal of Ophthalmology",
+    "year": 2021,
+    "doi": "10.1136/bjophthalmol-2020-318156",
+    "pmid": "33568390",
+    "pmcid": "PMC8353004",
+    "_confidence": "confirmed",
+    "_orcidIndex": 59,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Ocular Demodex : a systematic review of the clinical literature",
+    "authors": [
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Muntz A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Wang MTM",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Ophthalmic and Physiological Optics",
+    "year": 2020,
+    "doi": "10.1111/opo.12691",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 61,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Omega-3 Fatty Acids and Eye Health: Opinions and Self-Reported Practice Behaviors of Optometrists in Australia and New Zealand",
+    "authors": [
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Singh S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Nutrients",
+    "year": 2020,
+    "doi": "10.3390/nu12041179",
+    "pmid": "32331489",
+    "pmcid": "PMC7230711",
+    "_confidence": "confirmed",
+    "_orcidIndex": 62,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "surveys"
+    ]
+  },
+  {
+    "title": "Intense pulsed light (IPL) therapy for the treatment of meibomian gland dysfunction",
+    "authors": [
+      {
+        "name": "Cote S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Ahmadzai V",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Maleken A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Li C",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Oppedisano J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Nair K",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Busija L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Cochrane Database of Systematic Reviews",
+    "year": 2020,
+    "doi": "10.1002/14651858.cd013559",
+    "pmid": "32182637",
+    "pmcid": "PMC7077992",
+    "_confidence": "confirmed",
+    "_orcidIndex": 63,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Corneal Epithelial “Neuromas”: A Case of Mistaken Identity?",
+    "authors": [
+      {
+        "name": "Stepp MA",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Pal-Ghosh S",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chinnery HR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Machet J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Di Girolamo N",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Cornea",
+    "year": 2020,
+    "doi": "10.1097/ico.0000000000002294",
+    "pmid": "32118667",
+    "pmcid": "PMC7279054",
+    "_confidence": "confirmed",
+    "_orcidIndex": 64,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "reviews-perspectives"
+    ]
+  },
+  {
+    "title": "Omega-3 polyunsaturated fatty acid oral supplements for improving peripheral nerve health: a systematic review and meta-analysis",
+    "authors": [
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "De Silva MEH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "MacIsaac RJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Roberts L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kamel J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Busija L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Nutrition Reviews",
+    "year": 2019,
+    "doi": "10.1093/nutrit/nuz054",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 65,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "systematic-reviews"
+    ]
+  },
+  {
+    "title": "Corneal Epithelial Dendritic Cell Response as a Putative Marker of Neuro-inflammation in Small Fiber Neuropathy",
+    "authors": [
+      {
+        "name": "Kamel JT",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Ocular Immunology and Inflammation",
+    "year": 2019,
+    "doi": "10.1080/09273948.2019.1643028",
+    "pmid": null,
+    "pmcid": null,
+    "_confidence": "confirmed",
+    "_orcidIndex": 66,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "case-reports"
+    ]
+  },
+  {
+    "title": "Preliminary Validation of a Food Frequency Questionnaire to Assess Long-Chain Omega-3 Fatty Acid Intake in Eye Care Practice",
+    "authors": [
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu11040817",
+    "pmid": "30978959",
+    "pmcid": "PMC6521311",
+    "_confidence": "confirmed",
+    "_orcidIndex": 67,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "Omega-3 polyunsaturated fatty acid supplementation for improving peripheral nerve health: protocol for a systematic review",
+    "authors": [
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "MacIsaac RJ",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Roberts L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Kamel J",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Craig JP",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Busija L",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "BMJ Open",
+    "year": 2018,
+    "doi": "10.1136/bmjopen-2017-020804",
+    "pmid": "29581208",
+    "pmcid": "PMC5875591",
+    "_confidence": "confirmed",
+    "_orcidIndex": 69,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  },
+  {
+    "title": "Laser scanning in vivo confocal microscopy (IVCM) for evaluating human corneal sub-basal nerve plexus parameters: protocol for a systematic review",
+    "authors": [
+      {
+        "name": "De Silva MEH",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Zhang AC",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Karahalios A",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Chinnery HR",
+        "mentee": false,
+        "coFirstSenior": false
+      },
+      {
+        "name": "Downie LE",
+        "mentee": false,
+        "coFirstSenior": false
+      }
+    ],
+    "journal": "BMJ Open",
+    "year": 2017,
+    "doi": "10.1136/bmjopen-2017-018646",
+    "pmid": "29101151",
+    "pmcid": "PMC5695406",
+    "_confidence": "confirmed",
+    "_orcidIndex": 70,
+    "topics": [
+      "other"
+    ],
+    "studyTypes": [
+      "methods-protocols"
+    ]
+  }
+]
