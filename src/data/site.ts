@@ -43,9 +43,9 @@ export const site: SiteConfig = {
   description:
     "Our vision is to grow our understanding of the genetics of inherited eye diseases " +
     "and use this knowledge to improve clinical care and access to emerging therapies.",
-  // PLACEHOLDER: add a contact email (shown in the Home page Contact section + footer).
+  // Contact email (shown in the Home page Contact section + footer).
   email: "ac.brittenjones@unimelb.edu.au",
-  // PLACEHOLDER: your address, one line per entry.
+  // Your address, one line per entry.
   address: [
     "Department of Optometry and Vision Sciences, 200 Berkeley Street, Carlton VIC 3053",
     "The University of Melbourne",
@@ -62,7 +62,7 @@ export const site: SiteConfig = {
   // Write links starting with "/" — the site's base path is added automatically.
   nav: [
     { label: "Home", href: "/" },
-    { label: "Our research team", href: "/team" },
+    { label: "Our team", href: "/team" },
     { label: "Our research", href: "/research" },
     { label: "Publications", href: "/publications" },
     { label: "Current studies", href: "/studies" },

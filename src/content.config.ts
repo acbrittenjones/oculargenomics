@@ -22,7 +22,7 @@ const people = defineCollection({
       status: z.enum(["current", "alumni"]),
       // One of the group names in src/data/team.ts.
       group: z.enum(TEAM_GROUP_NAMES),
-      // Shown under the name on the Our research team page, e.g. "Centre for Eye Research Australia".
+      // Shown under the name on the Our team page, e.g. "Centre for Eye Research Australia".
       institution: z.string().optional(),
       // Shown under the institution, e.g. "PhD candidate" or "Co-lead, Clinical laboratory".
       role: z.string().optional(),
@@ -85,8 +85,13 @@ const studies = defineCollection({
     summary: z.string(),
     // Who can take part / how to get involved (optional).
     participation: z.string().optional(),
+    // Where the study runs, e.g. "Centre for Eye Research Australia" (optional;
+    // CERA links to its website automatically).
+    where: z.string().optional(),
     // Optional link to more info (study website, registry, ethics listing).
     url: z.url().optional(),
+    // Text for that link (default "More about this study").
+    urlText: z.string().optional(),
     order: z.number().default(0),
   }),
 });
@@ -96,7 +101,7 @@ const studies = defineCollection({
 // the publication tags (src/data/research.ts) used on the Publications page.
 
 // Research domains — one file per domain in src/content/domains/.
-// A "key work" card is EITHER one of your papers, picked by DOI from
+// A "key study" card is EITHER one of your papers, picked by DOI from
 // src/content/publications/ ...
 //   - doi: "10.1167/iovs.65.5.22"
 //     takeaway: "One sentence on why it matters."
@@ -106,7 +111,7 @@ const studies = defineCollection({
 //     source: "ClinicalTrials.gov"        # small line above the title
 //     linkText: "View study"              # optional, default "Learn more"
 //     takeaway: "One sentence on why it matters."
-const keyWork = z.union([
+const keyStudy = z.union([
   z.object({ doi: z.string(), takeaway: z.string() }),
   z.object({
     title: z.string(),
@@ -126,18 +131,18 @@ const domains = defineCollection({
     // A few sentences, shown at the top of the domain's block on Our research.
     description: z.string(),
     methodsNote: z.string().optional(),
-    // EITHER list methods + key works for the whole domain here...
+    // EITHER list methods + key studies for the whole domain here...
     methods: z.array(z.string()).default([]),
-    keyWorks: z.array(keyWork).max(3).default([]),
+    keyStudies: z.array(keyStudy).max(3).default([]),
     // ...OR split the domain into themes, each with its own methods and 1-3
-    // key works (papers by DOI, or links; see keyWork above).
+    // key studies (papers by DOI, or links; see keyStudy above).
     themes: z
       .array(
         z.object({
           title: z.string(),
           description: z.string(),
           methods: z.array(z.string()).default([]),
-          keyWorks: z.array(keyWork).min(1).max(3),
+          keyStudies: z.array(keyStudy).min(1).max(3),
         }),
       )
       .default([]),

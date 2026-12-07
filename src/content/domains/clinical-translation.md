@@ -14,7 +14,7 @@ themes:
       - "Natural history registries"
       - "Systematic reviews"
       - "Surveys"
-    keyWorks:
+    keyStudies:
       - doi: "10.1111/ceo.14110"
         takeaway: "Rationale, methods and first participants of the VENTURE natural history registry for inherited retinal diseases."
       - doi: "10.1016/j.gim.2021.10.013"
@@ -26,7 +26,7 @@ themes:
     methods:
       - "Surveys"
       - "Qualitative interviews"
-    keyWorks:
+    keyStudies:
       - doi: "10.1016/j.dhjo.2025.101820"
         takeaway: "Lived experiences and challenges of adults with early-stage inherited retinal disease."
       - doi: "10.1111/ceo.14537"
@@ -38,7 +38,7 @@ themes:
     methods:
       - "Real-world clinical data"
       - "Health economic analysis"
-    keyWorks:
+    keyStudies:
       - doi: "10.1080/08820538.2025.2524057"
         takeaway: "How patients with inherited retinal disease engage with free genetic testing in real-world care."
       - doi: "10.1111/ceo.70008"

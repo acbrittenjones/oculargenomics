@@ -14,7 +14,7 @@ import Linkify from "../components/Linkify.astro";
 //   infrastructure  src/content/infrastructure/*.md  (one file per card)
 //   numbers         src/data/headline-numbers.json
 // A domain with themes shows one section per theme; a domain without themes
-// shows its own methods + key papers directly.
+// shows its own methods + key studies directly.
 const domains = (await getDomains()).map((d) => ({
   ...d,
   blocks:
@@ -28,15 +28,17 @@ const infrastructure = (await getInfrastructure()).map((c) => ({
   numbers: getHeadlineNumbers(c.id).filter((n) => n.value.trim() !== ""),
 }));
 
-// DRAFT: the intro under the page title. "Centre for Eye Research Australia"
-// links to CERA's website automatically (src/data/org-links.ts).
-const intro =
+// DRAFT: the intro under the page title, one entry per paragraph.
+// "Centre for Eye Research Australia" links to CERA's website automatically
+// (src/data/org-links.ts).
+const intro = [
   "We are a collaborative inherited retinal disease (IRD) research team at the University of " +
-  "Melbourne and the Centre for Eye Research Australia. We work with ophthalmologists, " +
-  "optometrists, geneticists and allied health professionals, as well as laboratory scientists " +
-  "and people living with IRD. Our research aims to find the genetic causes of inherited eye " +
-  "diseases, better understand how different IRDs progress, and help bring new therapies to " +
-  "people living with IRD.";
+    "Melbourne and the Centre for Eye Research Australia. We work with ophthalmologists, " +
+    "optometrists, geneticists and allied health professionals, as well as laboratory scientists " +
+    "and people living with IRD.",
+  "Our research aims to find the genetic causes of inherited eye diseases, better understand " +
+    "how different IRDs progress, and help bring new therapies to people living with IRD.",
+];
 
 // Same icons as the map at the top: database (1st card), case folder (2nd).
 const INFRA_ICONS: IconKind[] = ["registry", "cases"];
@@ -51,7 +53,11 @@ const moreLink =
   description="Inherited retinal disease research at the University of Melbourne and the Centre for Eye Research Australia: genomic discovery, disease characterisation and clinical translation, supported by the VENTURE IRD patient registry."
 >
   <PageHeader eyebrow="What we do" title="Our research">
-    <Linkify text={intro} />
+    {intro.map((para, i) => (
+      <span class:list={["block", i > 0 && "mt-4"]}>
+        <Linkify text={para} />
+      </span>
+    ))}
   </PageHeader>
 
   <!-- Research map: the three domains + the infrastructure they build on (click to jump) -->
@@ -91,7 +97,7 @@ const moreLink =
                   </>
                 )}
 
-                {t.papers.length > 0 && <h4 class:list={[label, "mt-6 mb-3"]}>Key works</h4>}
+                {t.papers.length > 0 && <h4 class:list={[label, "mt-6 mb-3"]}>Key studies</h4>}
                 <div class="grid gap-4 md:grid-cols-3">
                   {t.papers.map(({ eyebrow, title, takeaway, href, linkText }) => (
                     <a

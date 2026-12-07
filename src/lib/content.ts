@@ -33,20 +33,20 @@ export async function getDomains() {
     const pub = byDoi.get(key);
     if (!pub)
       throw new Error(
-        `Key work DOI "${doi}" in ${where} doesn't match any paper in src/content/publications/.`,
+        `Key study DOI "${doi}" in ${where} doesn't match any paper in src/content/publications/.`,
       );
     if (used.has(key))
       throw new Error(
-        `Key work DOI "${doi}" is used twice (in ${used.get(key)} and ${where}). Each key work can appear only once.`,
+        `Key study DOI "${doi}" is used twice (in ${used.get(key)} and ${where}). Each key study can appear only once.`,
       );
     used.set(key, where);
     return pub;
   };
-  type KeyWork =
+  type KeyStudy =
     | { doi: string; takeaway: string }
     | { title: string; url: string; source?: string; linkText?: string; takeaway: string };
-  // Every key work becomes the same card shape: eyebrow, title, takeaway, link.
-  const toCard = (where: string) => (w: KeyWork) => {
+  // Every key study becomes the same card shape: eyebrow, title, takeaway, link.
+  const toCard = (where: string) => (w: KeyStudy) => {
     if ("doi" in w) {
       const pub = lookup(w.doi, where);
       return {
@@ -67,11 +67,11 @@ export async function getDomains() {
   };
   return domains.sort(byOrderField).map((d) => ({
     ...d,
-    // Domain-wide methods + key papers (for a domain without themes).
-    papers: d.data.keyWorks.map(toCard(`src/content/domains/${d.id}.md`)),
+    // Domain-wide methods + key studies (for a domain without themes).
+    papers: d.data.keyStudies.map(toCard(`src/content/domains/${d.id}.md`)),
     themes: d.data.themes.map((t) => ({
       ...t,
-      papers: t.keyWorks.map(toCard(`src/content/domains/${d.id}.md ("${t.title}")`)),
+      papers: t.keyStudies.map(toCard(`src/content/domains/${d.id}.md ("${t.title}")`)),
     })),
   }));
 }
@@ -116,7 +116,7 @@ export async function getTagCounts() {
 const byOrder = (a: Person, b: Person) => a.data.order - b.data.order;
 
 /**
- * Our research team page: people grouped in the order of src/data/team.ts (empty
+ * Our team page: people grouped in the order of src/data/team.ts (empty
  * groups left out). Each entry carries its group's optional shared `section`.
  */
 export async function getGroupedPeople() {

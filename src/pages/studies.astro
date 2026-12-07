@@ -1,67 +1,124 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import Linkify from "../components/Linkify.astro";
 import { render } from "astro:content";
 import { getStudies } from "../lib/content";
+import { withBase } from "../lib/paths";
+import { site } from "../data/site";
 
+// Current studies: written for patients and families first, and for
+// collaborators who want to see what the team is running now.
 // Each study is a Markdown file in src/content/studies/ — add, edit or delete
-// files there and this page updates automatically.
+// files there and this page updates automatically. Studies are grouped by
+// status (Recruiting, then Active, then Completed), then by `order`.
+const STATUSES = [
+  { status: "Recruiting", heading: "Recruiting now", badge: "bg-emerald-100 text-emerald-800" },
+  { status: "Active", heading: "Ongoing studies", badge: "bg-primary-100 text-primary-700" },
+  { status: "Completed", heading: "Completed studies", badge: "bg-slate-200 text-slate-600" },
+] as const;
+
 const studies = await Promise.all(
   (await getStudies()).map(async (s) => ({ ...s, Content: (await render(s)).Content })),
 );
+const groups = STATUSES.map((g) => ({ ...g, studies: studies.filter((s) => s.data.status === g.status) })).filter(
+  (g) => g.studies.length > 0,
+);
 
-const statusClass: Record<string, string> = {
-  Recruiting: "bg-emerald-100 text-emerald-800",
-  Active: "bg-primary-100 text-primary-700",
-  Completed: "bg-slate-200 text-slate-600",
-};
+// DRAFT: the intro under the page title.
+const intro =
+  "We run research studies with people living with inherited retinal diseases and their " +
+  "families. Taking part helps us find the genetic causes of these conditions, understand " +
+  "how they change over time, and prepare for new treatments.";
+
+const label = "font-sans text-xs font-semibold tracking-wide text-slate-500 uppercase";
 ---
 
 <BaseLayout
   title="Current studies"
-  description="Research studies currently running in the Ocular Genomics Research Team."
+  description="Inherited retinal disease studies run by the Ocular Genomics Research Team, including studies recruiting now, and how to take part."
 >
-  <PageHeader
-    eyebrow="Get involved"
-    title="Current studies"
-    lead="PLACEHOLDER: a sentence introducing the team's current studies and how people can take part."
-  />
-  <div class="container-page py-12">
+  <PageHeader eyebrow="Get involved" title="Current studies" lead={intro} />
+
+  <div class="container-page space-y-14 py-12">
     {
-      studies.length === 0 ? (
+      groups.length === 0 ? (
         <p class="text-slate-600">Details of current studies are coming soon.</p>
       ) : (
-        <div class="grid gap-6 md:grid-cols-2">
-          {studies.map(({ data, Content }) => (
-            <article class="rounded-xl border border-slate-200 p-6">
-              <span class:list={["rounded-full px-2.5 py-0.5 text-xs font-medium", statusClass[data.status]]}>
-                {data.status}
-              </span>
-              <h2 class="mt-3 font-serif text-2xl text-slate-900">{data.title}</h2>
-              <p class="mt-2 text-slate-600">{data.summary}</p>
-              <div class="prose mt-2 text-slate-600">
-                <Content />
-              </div>
-              {data.participation && (
-                <p class="mt-4 text-sm text-slate-700">
-                  <span class="font-semibold">Taking part: </span>
-                  {data.participation}
-                </p>
-              )}
-              {data.url && (
-                <a
-                  href={data.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mt-4 inline-block text-sm font-medium text-primary-700 hover:underline"
-                >
-                  More about this study &rarr;
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
+        groups.map((g) => (
+          <section>
+            <h2 class={label}>{g.heading}</h2>
+            <div class="mt-4 grid gap-6 md:grid-cols-2">
+              {g.studies.map(({ id, data, Content }) => (
+                <article id={id} class="flex scroll-mt-24 flex-col rounded-xl border border-slate-200 bg-white p-6">
+                  <span class:list={["self-start rounded-full px-2.5 py-0.5 text-xs font-medium", g.badge]}>
+                    {data.status}
+                  </span>
+                  <h3 class="mt-3 font-serif text-2xl text-slate-900">{data.title}</h3>
+                  <p class="mt-2 text-slate-600">{data.summary}</p>
+                  <div class="prose mt-2 text-slate-600">
+                    <Content />
+                  </div>
+                  {(data.participation || data.where) && (
+                    <dl class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700">
+                      {data.participation && (
+                        <div>
+                          <dt class="inline font-semibold text-slate-900">Who can take part: </dt>
+                          <dd class="inline">{data.participation}</dd>
+                        </div>
+                      )}
+                      {data.where && (
+                        <div>
+                          <dt class="inline font-semibold text-slate-900">Where: </dt>
+                          <dd class="inline">
+                            <Linkify text={data.where} />
+                          </dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
+                  {data.url && (
+                    <a
+                      href={data.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-auto pt-4 text-sm font-medium text-primary-700 hover:text-accent-600 hover:underline"
+                    >
+                      {data.urlText ?? "More about this study"} <span aria-hidden="true">&nearr;</span>
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
       )
     }
+
+    <!-- Taking part: contact box -->
+    {
+      site.email && (
+        <section class="rounded-2xl bg-primary-50 px-6 py-8 sm:px-10">
+          <h2 class="font-serif text-2xl text-slate-900">Interested in taking part?</h2>
+          <p class="mt-2 max-w-2xl text-slate-600">
+            {/* DRAFT */}
+            Get in touch to find out whether a study may be right for you or your family. Taking part
+            is voluntary, and we are happy to answer any questions first.
+          </p>
+          <a
+            href={`mailto:${site.email}?subject=${encodeURIComponent("Study enquiry")}`}
+            class="mt-5 inline-flex items-center gap-2 rounded-full bg-primary-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-800"
+          >
+            Contact the study team <span aria-hidden="true">&rarr;</span>
+          </a>
+        </section>
+      )
+    }
+
+    <p class="text-sm text-slate-600">
+      Researchers and clinicians: see
+      <a href={withBase("/research")} class="font-medium text-primary-700 hover:underline">Our research</a>
+      for our wider program, research infrastructure and key publications.
+    </p>
   </div>
 </BaseLayout>

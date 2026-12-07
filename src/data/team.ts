@@ -1,4 +1,4 @@
-// ✏️  The groups on the Our research team page, in display order — the ONE place to
+// ✏️  The groups on the Our team page, in display order — the ONE place to
 // edit them. Each person's file in src/content/people/ sets `group:` to one of
 // these names exactly. Groups with nobody in them are hidden.
 //
