@@ -1,8 +1,6 @@
 ---
 import { site } from "../data/site";
 
-const affiliation = [site.institution, site.university].filter(Boolean).join(" · ");
-
 const year = new Date().getFullYear();
 
 const socialLinks = [
@@ -21,9 +19,10 @@ const linkClass =
   >
     <div>
       <p class="font-serif text-lg text-slate-900">{site.name}</p>
-      <p class="mt-2 text-sm text-slate-600">
-        {affiliation}
-      </p>
+      <!-- Address lines come from `address` in src/data/site.ts -->
+      <address class="mt-2 text-sm text-slate-600 not-italic">
+        {site.address.map((line) => <span class="block">{line}</span>)}
+      </address>
       <p class="mt-1 text-sm text-slate-600">
         Research team lead: {site.pi}
       </p>
@@ -72,7 +71,14 @@ const linkClass =
       class="container-page flex flex-col gap-1 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between"
     >
       <p>© {year} {site.name}.</p>
-      <p>Built with Astro &amp; Tailwind CSS.</p>
+      <!-- Acknowledgement of the template this site is adapted from -->
+      <p>
+        Adapted from
+        <a href="https://github.com/bchcohenlab/lab-website-template" class={linkClass} target="_blank" rel="noopener noreferrer"
+          >bchcohenlab/lab-website-template</a
+        >. Built with Astro, Tailwind CSS &amp;
+        <a href="https://claude.com/claude-code" class={linkClass} target="_blank" rel="noopener noreferrer">Claude</a>.
+      </p>
     </div>
   </div>
 </footer>

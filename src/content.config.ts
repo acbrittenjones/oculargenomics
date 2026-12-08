@@ -1,3 +1,4 @@
+import type { SchemaContext } from "astro:content";
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "zod";
@@ -29,8 +30,10 @@ const people = defineCollection({
       // Other author names this person appears under on papers, exactly as
       // written in author lists (e.g. a previous surname: "Zhang AC").
       alsoPublishedAs: z.array(z.string()).default([]),
-      // Job title, shown on the profile page (e.g. "Senior Research Fellow").
-      title: z.string().optional(),
+      // Job title(s), shown on the team card, Home page and profile page.
+      // One title: title: "Senior Research Fellow"
+      // Several (one line each on the team card): title: ["Optometrist", "Head, Clinic"]
+      title: z.union([z.string(), z.array(z.string())]).optional(),
       // Profile page lists, e.g. { heading: "Awards", items: ["2023 …", …] }.
       highlights: z.array(z.object({ heading: z.string(), items: z.array(z.string()) })).default([]),
       headshot: image().optional(),
@@ -80,18 +83,28 @@ const publications = defineCollection({
 const studies = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/studies" }),
   schema: z.object({
+    // "clinical" = Clinical studies section; "student" = Student projects section.
+    type: z.enum(["clinical", "student"]).default("clinical"),
     title: z.string(),
-    status: z.enum(["Recruiting", "Active", "Completed"]),
+    // Clinical studies: Recruiting or Active (ongoing).
+    // Student projects: Open (projects for future students).
+    // Completed studies are not shown.
+    status: z.enum(["Recruiting", "Active", "Open", "Completed"]),
     summary: z.string(),
     // Who can take part / how to get involved (optional).
     participation: z.string().optional(),
     // Where the study runs, e.g. "Centre for Eye Research Australia" (optional;
     // CERA links to its website automatically).
     where: z.string().optional(),
+    // Student projects only: degree level and supervisors.
+    level: z.string().optional(),
+    supervisors: z.array(z.string()).default([]),
     // Optional link to more info (study website, registry, ethics listing).
     url: z.url().optional(),
     // Text for that link (default "More about this study").
     urlText: z.string().optional(),
+    // true = keep it off the website until it is ready.
+    draft: z.boolean().default(false),
     order: z.number().default(0),
   }),
 });
@@ -121,9 +134,26 @@ const keyStudy = z.union([
     takeaway: z.string(),
   }),
 ]);
+// A featured figure for a domain or theme on Our research. Only shown on the
+// live site once rightsConfirmed is true: use figures you have the right to
+// reuse (e.g. CC BY open access, with credit) and patient images only with
+// consent for publication. (In the local preview unconfirmed ones still show,
+// marked "Preview only".)
+const featuredFigure = (image: SchemaContext["image"]) =>
+  z.object({
+    image: image(),
+    alt: z.string(),
+    caption: z.string(),
+    // Where it is from, e.g. "Britten-Jones et al., Genes 2025 (CC BY 4.0)".
+    credit: z.string().optional(),
+    // Link to the paper or source.
+    url: z.url().optional(),
+    rightsConfirmed: z.boolean().default(false),
+  });
+
 const domains = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/domains" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     order: z.number().default(0),
     title: z.string(),
     // One line, shown under the domain's icon on the Home page.
@@ -131,6 +161,9 @@ const domains = defineCollection({
     // A few sentences, shown at the top of the domain's block on Our research.
     description: z.string(),
     methodsNote: z.string().optional(),
+    // Optional featured figure, shown large beside the description on Our
+    // research (click to enlarge). See featuredFigure above.
+    figure: featuredFigure(image).optional(),
     // EITHER list methods + key studies for the whole domain here...
     methods: z.array(z.string()).default([]),
     keyStudies: z.array(keyStudy).max(3).default([]),
@@ -143,6 +176,8 @@ const domains = defineCollection({
           description: z.string(),
           methods: z.array(z.string()).default([]),
           keyStudies: z.array(keyStudy).min(1).max(3),
+          // Optional featured figure beside this theme (see featuredFigure).
+          figure: featuredFigure(image).optional(),
         }),
       )
       .default([]),

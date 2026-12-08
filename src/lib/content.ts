@@ -204,7 +204,7 @@ export function publicationsForPerson(person: Person, pubs: Publication[]) {
 }
 
 // Everyone in src/content/people/ counts as a "mentee" for the publication
-// badges EXCEPT members of the lead groups (Research team lead, Program co-leads, Key institutional collaborators;
+// badges EXCEPT members of the lead groups (Research team lead, Clinical programme co-leads, Key institutional collaborators;
 // see LEAD_GROUPS in src/data/team.ts) and anyone listed here by slug
 // (= their markdown filename without ".md").
 // The PI's slug (filename of src/content/people/c-britten-jones.md).
@@ -262,4 +262,10 @@ export function featuredSorter(people: Person[]) {
     const diff = Number(menteeLed(b)) - Number(menteeLed(a));
     return diff || b.data.year - a.data.year;
   };
+}
+
+/** A person's job titles as a list (their `title` can be one string or a list). */
+export function titleLines(person: Person): string[] {
+  const t = person.data.title;
+  return t === undefined ? [] : Array.isArray(t) ? t : [t];
 }

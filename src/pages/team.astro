@@ -2,13 +2,16 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PersonCard from "../components/PersonCard.astro";
+import { Image } from "astro:assets";
 import { getGroupedPeople } from "../lib/content";
+// Team photo: replace the file to update it, or delete these lines to remove it.
+import teamPhoto from "../assets/team/team-photo.jpg";
 
 // Everyone in src/content/people/, grouped in the order set in
 // src/data/team.ts and sorted by each file's `order` number.
 //  - Groups that share a `section` (e.g. "Team") appear under one heading
 //    with subheadings.
-//  - Groups that share a `row` (e.g. Research team lead + Program co-leads) sit
+//  - Groups that share a `row` (e.g. Research team lead + Clinical programme co-leads) sit
 //    side by side.
 // Add a person by copying a file there; groups with nobody in them are hidden.
 const groups = await getGroupedPeople();
@@ -37,12 +40,12 @@ const grid = "grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg
 
 <BaseLayout
   title="Our team"
-  description="The people of the Ocular Genomics Research Team: team lead, program co-leads, researchers, students and key collaborators."
+  description="The people of the Ocular Genomics Research Team: team lead, clinical programme co-leads, researchers, students and key collaborators."
 >
   <PageHeader
     eyebrow="The team"
     title="Our team"
-    lead="Our team brings together researchers, research coordinators and students at the University of Melbourne, working with program co-leads and key collaborators across Melbourne's eye research community."
+    lead="Our team brings together researchers, research coordinators and students at the University of Melbourne, working with clinical programme co-leads and key collaborators across Melbourne's eye research community."
   />
   <div class="container-page py-12">
     {
@@ -85,5 +88,15 @@ const grid = "grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg
         ),
       )
     }
+  </div>
+  <!-- Team photo, at the end of the page -->
+  <div class="container-page pb-16">
+    <Image
+      src={teamPhoto}
+      alt="The Ocular Genomics Research Team in Melbourne"
+      widths={[640, 960]}
+      sizes="(min-width: 768px) 672px, 100vw"
+      class="mx-auto w-full max-w-2xl rounded-2xl shadow-sm"
+    />
   </div>
 </BaseLayout>

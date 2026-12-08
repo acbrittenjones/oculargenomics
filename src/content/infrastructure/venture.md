@@ -9,8 +9,8 @@
 # filename); a number shows once you fill in its value.
 order: 1
 name: "VENTURE (IRD patient registry)"
-tagline: "Collaborative IRD patient registry to support research and future clinical trials."
-description: "Our team's national natural history registry for people with inherited retinal diseases, tracking how these conditions present and progress over time."
+tagline: "Our IRD registry, collecting genetic and clinical information from people living with IRD to learn more about these conditions and support access to clinical trials."
+description: "Our national registry collects genetic and clinical information from people living with inherited retinal diseases, to learn how these conditions present and progress over time and to support access to clinical trials."
 features:
   - "Natural history data on how inherited retinal diseases present and progress"
   - "Evidence to inform clinical trial design, endpoints and feasibility"

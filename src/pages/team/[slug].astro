@@ -11,7 +11,7 @@ import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../components/BaseLayout.astro";
 import PubList from "../../components/PubList.astro";
-import { getPublications, hasProfile, publicationsForPerson, type Person } from "../../lib/content";
+import { getPublications, hasProfile, publicationsForPerson, type Person, titleLines } from "../../lib/content";
 import { withBase } from "../../lib/paths";
 
 export async function getStaticPaths() {
@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 
 const { person } = Astro.props as { person: Person };
 const d = person.data;
+const titleText = titleLines(person).join(", ");
 const { Content } = await render(person);
 const pubs = publicationsForPerson(person, await getPublications());
 const recent = pubs.slice(0, 5);
@@ -42,7 +43,7 @@ const moreLink =
 
 <BaseLayout
   title={d.name}
-  description={`${d.name}${d.title ? `, ${d.title}` : ""}${d.institution ? `, ${d.institution}` : ""}. ${d.role ?? ""}`.trim()}
+  description={`${d.name}${titleText ? `, ${titleText}` : ""}${d.institution ? `, ${d.institution}` : ""}. ${d.role ?? ""}`.trim()}
 >
   <section class="bg-gradient-to-b from-primary-50 to-white">
     <div class="container-page py-10 sm:py-14">
@@ -78,8 +79,8 @@ const moreLink =
         <div>
           <h1 class="text-4xl leading-tight font-semibold text-slate-900 sm:text-5xl">{d.name}</h1>
           <p class="mt-3 text-lg text-slate-700">
-            {d.title}
-            {d.title && d.institution && " · "}
+            {titleText}
+            {titleText && d.institution && " · "}
             {d.institution && <Linkify text={d.institution} />}
           </p>
           {d.role && <p class="mt-1 text-sm font-semibold tracking-wide text-accent-600 uppercase">{d.role}</p>}

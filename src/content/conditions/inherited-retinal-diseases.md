@@ -13,5 +13,5 @@ description: "Genetic conditions that affect the light-sensing cells of the reti
 examples:
   - "Retinitis pigmentosa"
   - "Stargardt disease"
-  - "PRPH2-associated retinal dystrophies"
+  - "Leber congenital amaurosis"
 ---

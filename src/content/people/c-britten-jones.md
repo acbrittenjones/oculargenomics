@@ -4,8 +4,8 @@ status: current
 group: "Research team lead"
 institution: "The University of Melbourne"
 role: "Research team lead"
-# Job title, shown on your profile page.
-title: "Senior Research Fellow"
+# Job title, shown on your team card, the Home page and your profile page.
+title: ["Senior Research Fellow", "Optometrist", "NHMRC EL1 Fellow"]
 # Exactly how author lists write your name (current + previous surname):
 alsoPublishedAs: ["Britten-Jones AC", "Zhang AC"]
 headshot: ../../assets/people/c-britten-jones.jpg

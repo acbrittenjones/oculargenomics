@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { Person } from "../lib/content";
-import { profileHref } from "../lib/content";
+import { profileHref, titleLines } from "../lib/content";
 import Linkify from "./Linkify.astro";
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 }
 const { person } = Astro.props;
 const { name, role, institution, headshot, links } = person.data;
+const titles = titleLines(person);
 // Links to their profile page when their file has a bio (see hasProfile).
 const href = profileHref(person);
 const Wrap = href ? "a" : "div";
@@ -69,6 +70,10 @@ const badges = [
     >
       {name}
     </h3>
+    {/* Each title on its own line, for easy reading. */}
+    {titles.map((part) => (
+      <p class="text-sm leading-snug text-slate-700"><Linkify text={part} plain={!!href} /></p>
+    ))}
     {institution && <p class="text-sm text-slate-700"><Linkify text={institution} plain={!!href} /></p>}
     {role && <p class="text-sm text-slate-500">{role}</p>}
     {href && <p class="mt-1 text-xs font-medium text-primary-700 group-hover:text-accent-600">View profile &rarr;</p>}

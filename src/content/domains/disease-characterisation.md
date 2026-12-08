@@ -8,6 +8,18 @@ order: 2
 title: "Disease Characterisation"
 summary: "Understanding how inherited eye diseases present and progress, using clinical studies and patient registries."
 description: "We study who is affected by inherited eye diseases, which genes are involved, and how vision and the retina change over time. Through long-term patient follow-up, registry data and evidence reviews, we build the natural history knowledge that clinical care and trials depend on."
+# Featured figure (optional): shown large beside the description on Our
+# research; click to enlarge. Put the image in src/assets/figures/, then
+# uncomment and fill in. It only appears once rightsConfirmed is true: use
+# figures you have the right to reuse (e.g. CC BY open access, with credit),
+# and patient images only with consent for publication.
+# figure:
+#   image: ../../assets/figures/disease-characterisation.png
+#   alt: "What the image shows, for screen readers"
+#   caption: "One or two sentences explaining what the figure shows."
+#   credit: "Britten-Jones et al., Journal 2025 (CC BY 4.0)"
+#   url: "https://doi.org/..."
+#   rightsConfirmed: false
 themes:
   - title: "Genetic epidemiology"
     description: "How common different inherited eye diseases are, what affects their diagnosis, and which genes and conditions differentially affect different populations."
@@ -15,6 +27,15 @@ themes:
       - "Meta-analysis"
       - "Population databases"
       - "Variant analysis"
+    # Featured figure beside this theme (see genomic-discovery.md for the
+    # fields). Licence: CC BY (confirmed by the research team lead).
+    figure:
+      image: ../../assets/figures/genetic-epidemiology.jpg
+      alt: "World map shaded by the number of inherited retinal disease cases reported in Indigenous Peoples in each country."
+      caption: "The number of inherited retinal disease (IRD) cases reported in Indigenous Peoples worldwide."
+      credit: "Tovey Crutchfield et al., Survey of Ophthalmology 2026 (CC BY)"
+      url: "https://doi.org/10.1016/j.survophthal.2025.06.005"
+      rightsConfirmed: true
     keyStudies:
       - doi: "10.1016/j.ajo.2022.12.027"
         takeaway: "Systematic review and meta-analysis of how often next-generation sequencing finds a genetic diagnosis in inherited retinal disease."
@@ -28,6 +49,15 @@ themes:
       - "Longitudinal clinical studies"
       - "Retinal imaging and visual function testing"
       - "Adaptive optics"
+    # Featured figure beside this theme. Licence: CC BY (confirmed by the
+    # research team lead).
+    figure:
+      image: ../../assets/figures/outcome-measures.jpg
+      alt: "Six scatter plots comparing the better and worse eye for visual acuity, Goldmann visual field area and ellipsoid zone width, at baseline and for change over time."
+      caption: "Intereye symmetry in participants with rod-cone dystrophy."
+      credit: "Britten-Jones et al., Ophthalmology Science 2025 (CC BY)"
+      url: "https://doi.org/10.1016/j.xops.2024.100649"
+      rightsConfirmed: true
     keyStudies:
       - doi: "10.1016/j.xops.2024.100649"
         takeaway: "Ten-year follow-up of structural and functional change in rod-cone dystrophy."
@@ -40,6 +70,14 @@ themes:
     methods:
       - "Genotype-phenotype studies"
       - "Natural history studies"
+    # Featured figure beside this theme (CC BY, confirmed).
+    figure:
+      image: ../../assets/figures/disease-specific.jpg
+      alt: "Paired autofluorescence and colour ultra-widefield retinal images from eight people: four with a confirmed genetic cause (PRPH2, ABCA4, MT-TL1) and four suspected IRD cases without a genetic cause identified."
+      caption: "Ultra-widefield fundus images from genetically confirmed and suspected inherited retinal disease (IRD) cases initially diagnosed as AMD."
+      credit: "Britten-Jones et al., Clinical & Experimental Ophthalmology 2026 (CC BY)"
+      url: "https://doi.org/10.1111/ceo.70008"
+      rightsConfirmed: true
     keyStudies:
       - title: "Foundation Fighting Blindness Universal Rare Gene Study"
         url: "https://clinicaltrials.gov/study/NCT05589714"

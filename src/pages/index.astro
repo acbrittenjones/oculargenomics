@@ -6,7 +6,7 @@ import PubList from "../components/PubList.astro";
 import ResearchIcon from "../components/ResearchIcon.astro";
 import { Image } from "astro:assets";
 import { site } from "../data/site";
-import { getConditions, getGroupedPeople, getPublications, PI_SLUG, profileHref } from "../lib/content";
+import { getConditions, getGroupedPeople, getPublications, PI_SLUG, profileHref, titleLines } from "../lib/content";
 import { withBase } from "../lib/paths";
 import { HOME_GROUPS } from "../data/team";
 import { partner } from "../data/partner";
@@ -20,7 +20,7 @@ const recent = (await getPublications()).slice(0, 3);
 const conditions = await getConditions();
 
 // Leadership strip: the groups marked `home: true` in src/data/team.ts
-// (Research team lead + Program co-leads), current members only.
+// (Research team lead + Clinical programme co-leads), current members only.
 const team = (await getGroupedPeople())
   .filter((g) => HOME_GROUPS.has(g.group))
   .flatMap((g) => g.people.filter((p) => p.data.status === "current"));
@@ -198,6 +198,7 @@ const moreLink =
                   ) : (
                     <span class="block font-medium text-slate-900">{p.data.name}</span>
                   )}
+                  {titleLines(p).length > 0 && <span class="block text-sm text-slate-600"><Linkify text={titleLines(p).join(" · ")} /></span>}
                   {p.data.role && <span class="block text-sm text-slate-600">{p.data.role}</span>}
                   {p.data.institution && <span class="block text-sm text-slate-500"><Linkify text={p.data.institution} /></span>}
                 </span>

@@ -20,7 +20,7 @@ export interface TeamGroup {
 
 export const TEAM_GROUPS = [
   { name: "Research team lead", row: "leadership", home: true, lead: true },
-  { name: "Program co-leads", row: "leadership", home: true, lead: true },
+  { name: "Clinical programme co-leads", row: "leadership", home: true, lead: true },
   { name: "Research coordinators", section: "Team" },
   { name: "PhD candidates", section: "Team" },
   { name: "Masters students", section: "Team" },

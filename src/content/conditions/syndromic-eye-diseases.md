@@ -8,8 +8,9 @@ label: "Syndromic conditions affecting the eye"
 # photo: ../../assets/conditions/syndromic-eye-diseases.jpg
 # photoAlt: "Describe the image"
 icon: syndromic
-description: "Genetic conditions that affect the eye alongside other parts of the body, where an eye finding can be the first clue to the diagnosis."
+description: "Genetic conditions that affect the eye alongside other parts of the body, where ocular finding can be the first clue to the diagnosis."
 examples:
-  - "Stickler syndrome and other collagenopathies"
+  - "Usher syndrome"
+  - "Stickler syndrome"
   - "Refsum disease"
 ---

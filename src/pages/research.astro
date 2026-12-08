@@ -2,6 +2,7 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ResearchMap from "../components/ResearchMap.astro";
+import DomainFigure from "../components/DomainFigure.astro";
 import ResearchIcon, { type IconKind } from "../components/ResearchIcon.astro";
 import { getDomains, getHeadlineNumbers, getInfrastructure } from "../lib/content";
 import { withBase } from "../lib/paths";
@@ -15,12 +16,17 @@ import Linkify from "../components/Linkify.astro";
 //   numbers         src/data/headline-numbers.json
 // A domain with themes shows one section per theme; a domain without themes
 // shows its own methods + key studies directly.
+const showFigure = <F extends { rightsConfirmed: boolean }>(f?: F) =>
+  f && (f.rightsConfirmed || import.meta.env.DEV) ? f : undefined;
 const domains = (await getDomains()).map((d) => ({
   ...d,
+  // The featured figure only goes live once its rights are confirmed. In the
+  // local preview (npm run dev) unconfirmed figures still show, marked as such.
+  figure: showFigure(d.data.figure),
   blocks:
     d.themes.length > 0
-      ? d.themes.map((t, i) => ({ eyebrow: `Theme ${i + 1}`, ...t }))
-      : [{ eyebrow: "", title: "", description: "", methods: d.data.methods, papers: d.papers }],
+      ? d.themes.map((t, i) => ({ eyebrow: `Theme ${i + 1}`, ...t, figure: showFigure(t.figure) }))
+      : [{ eyebrow: "", title: "", description: "", methods: d.data.methods, papers: d.papers, figure: undefined }],
 }));
 const infrastructure = (await getInfrastructure()).map((c) => ({
   ...c,
@@ -33,12 +39,19 @@ const infrastructure = (await getInfrastructure()).map((c) => ({
 // (src/data/org-links.ts).
 const intro = [
   "We are a collaborative inherited retinal disease (IRD) research team at the University of " +
-    "Melbourne and the Centre for Eye Research Australia. We work with ophthalmologists, " +
-    "optometrists, geneticists and allied health professionals, as well as laboratory scientists " +
+    "Melbourne and the Centre for Eye Research Australia.",
+  "We work with ophthalmologists, optometrists, geneticists and allied health professionals, as well as laboratory scientists " +
     "and people living with IRD.",
-  "Our research aims to find the genetic causes of inherited eye diseases, better understand " +
-    "how different IRDs progress, and help bring new therapies to people living with IRD.",
 ];
+
+// DRAFT: the two short lines in the map below the intro. The first introduces
+// the three research domains, the second the research infrastructure.
+const mapText = {
+  domains:
+    "Our research aims to find the genetic causes of inherited eye diseases, better understand " +
+    "how different IRDs progress, and help bring new therapies to people living with IRD.",
+  infrastructure: "Our projects are supported by key research infrastructure that we co-lead.",
+};
 
 // Same icons as the map at the top: database (1st card), case folder (2nd).
 const INFRA_ICONS: IconKind[] = ["registry", "cases"];
@@ -62,7 +75,7 @@ const moreLink =
 
   <!-- Research map: the three domains + the infrastructure they build on (click to jump) -->
   <div class="container-page pt-2">
-    <ResearchMap />
+    <ResearchMap domainsText={mapText.domains} infrastructureText={mapText.infrastructure} />
   </div>
 
   <!-- One block per domain -->
@@ -71,21 +84,48 @@ const moreLink =
       domains.map((d) => (
         <section id={d.id} class="scroll-mt-24">
           <div class="mb-3 h-1 w-12 rounded-full bg-accent-500" />
-          <h2 class="font-serif text-3xl text-slate-900">{d.data.title}</h2>
-          <p class="mt-3 max-w-3xl text-slate-600">{d.data.description}</p>
+          {d.figure ? (
+            <div class="grid items-start gap-8 md:grid-cols-2 md:gap-12">
+              <div>
+                <h2 class="font-serif text-3xl text-primary-800">{d.data.title}</h2>
+                <p class="mt-3 text-slate-600">{d.data.description}</p>
+                {/* A domain without themes: its methods sit here, beside the figure. */}
+                {d.themes.length === 0 && d.data.methods.length > 0 && (
+                  <>
+                    <h4 class:list={[label, "mt-8 mb-3"]}>Methods &amp; techniques</h4>
+                    <ul class="flex flex-wrap gap-2">
+                      {d.data.methods.map((m) => (
+                        <li class="rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-primary-700">{m}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+              <div>
+                <DomainFigure id={d.id} figure={d.figure} />
+              </div>
+            </div>
+          ) : (
+            <>
+              <h2 class="font-serif text-3xl text-primary-800">{d.data.title}</h2>
+              <p class="mt-3 max-w-3xl text-slate-600">{d.data.description}</p>
+            </>
+          )}
 
           <div class="mt-10 space-y-12">
             {d.blocks.map((t) => (
               <div class:list={[t.title && "border-l-2 border-primary-100 pl-5 sm:pl-8"]}>
+                <div class:list={[t.figure && "grid items-start gap-8 md:grid-cols-2 md:gap-12"]}>
+                <div>
                 {t.title && (
                   <>
                     <p class="text-xs font-semibold tracking-wide text-accent-600 uppercase">{t.eyebrow}</p>
-                    <h3 class="mt-1 font-serif text-2xl text-slate-900">{t.title}</h3>
+                    <h3 class="mt-1 font-serif text-2xl text-primary-700">{t.title}</h3>
                     <p class="mt-2 max-w-3xl text-slate-600">{t.description}</p>
                   </>
                 )}
 
-                {t.methods.length > 0 && (
+                {t.methods.length > 0 && !(d.figure && !t.title) && (
                   <>
                     <h4 class:list={[label, t.title ? "mt-6 mb-3" : "mb-3"]}>Methods &amp; techniques</h4>
                     <ul class="flex flex-wrap gap-2">
@@ -96,6 +136,14 @@ const moreLink =
                     {d.data.methodsNote && <p class="mt-2 text-xs text-slate-500 italic">{d.data.methodsNote}</p>}
                   </>
                 )}
+
+                </div>
+                {t.figure && (
+                  <div>
+                    <DomainFigure id={`${d.id}-${t.title}`.toLowerCase().replace(/[^a-z0-9]+/g, "-")} figure={t.figure} />
+                  </div>
+                )}
+                </div>
 
                 {t.papers.length > 0 && <h4 class:list={[label, "mt-6 mb-3"]}>Key studies</h4>}
                 <div class="grid gap-4 md:grid-cols-3">
@@ -140,7 +188,7 @@ const moreLink =
       <section id="infrastructure" class="scroll-mt-24 border-t border-slate-200 bg-slate-50">
         <div class="container-page py-16">
           <div class="mb-3 h-1 w-12 rounded-full bg-accent-500" />
-          <h2 class="font-serif text-3xl text-slate-900">Research infrastructure</h2>
+          <h2 class="font-serif text-3xl text-primary-800">Research infrastructure</h2>
           <p class="mt-3 max-w-3xl text-slate-600">
             {/* DRAFT */}
             Our research is built on two platforms that we develop with our collaborators, and that
@@ -154,7 +202,7 @@ const moreLink =
                     <ResearchIcon kind={INFRA_ICONS[i % INFRA_ICONS.length]} />
                   </span>
                   <div>
-                    <h3 class="font-serif text-xl text-slate-900">{c.data.name}</h3>
+                    <h3 class="font-serif text-xl text-primary-700">{c.data.name}</h3>
                     {c.data.tagline && <p class="mt-1 text-sm font-medium text-accent-600">{c.data.tagline}</p>}
                   </div>
                 </div>
