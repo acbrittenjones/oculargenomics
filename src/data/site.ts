@@ -49,7 +49,7 @@ export const site: SiteConfig = {
   address: [
     "Department of Optometry and Vision Sciences",
     "200 Berkeley Street, Carlton VIC 3053",
-    "University of Melbourne",
+    "The University of Melbourne",
   ],
   social: {
     // Uncomment and fill in any you want shown in the footer:
