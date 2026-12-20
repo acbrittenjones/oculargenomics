@@ -1,16 +1,19 @@
 ---
 /*
   Our research page: a compact map at the top of the page. The key research
-  infrastructure comes first, then the three research domains side by side as
-  a pathway (discovery -> characterisation -> translation), so the domains
-  lead straight into their blocks below. Every card jumps to its block further down the page.
+  infrastructure comes first (this band is the only place it's described on
+  the page), then the three research domains side by side as a pathway
+  (discovery -> characterisation -> translation), so the domains lead straight
+  into their blocks below. Each domain card jumps to its block further down.
 
   Content: src/content/domains/*.md and src/content/infrastructure/*.md.
   Domain icons go by each file's `order` (DNA / eye / clipboard);
   infrastructure: database (1st) / case folder (2nd).
 */
 import ResearchIcon, { type IconKind } from "./ResearchIcon.astro";
-import { getDomains, getInfrastructure } from "../lib/content";
+import Linkify from "./Linkify.astro";
+import { getDomains, getHeadlineNumbers, getInfrastructure } from "../lib/content";
+import { withBase } from "../lib/paths";
 
 interface Props {
   // Short lines introducing the domains and the infrastructure (set in research.astro).
@@ -30,13 +33,18 @@ const domains = (await getDomains()).map((d, i) => ({
 }));
 
 // Title = the name without its brackets ("VENTURE (IRD patient registry)" ->
-// "VENTURE"); the line under it is the card's `tagline` (what it is).
+// "VENTURE"); the line under it is the card's `tagline` (what it is), then
+// `collaborators`, any numbers filled in src/data/headline-numbers.json, and a
+// "Learn more" link once the file has an `href` (its own page).
 const infrastructure = (await getInfrastructure()).map((c, i) => {
   const m = c.data.name.match(/^(.*?)\s*\((.*)\)\s*$/);
   return {
     id: c.id,
     title: m ? m[1] : c.data.name,
     sub: c.data.tagline ?? (m ? m[2] : ""),
+    collaborators: c.data.collaborators,
+    href: c.data.href,
+    numbers: getHeadlineNumbers(c.id).filter((n) => n.value.trim() !== ""),
     kind: INFRA_ICONS[i % INFRA_ICONS.length],
   };
 });
@@ -47,27 +55,40 @@ const infrastructure = (await getInfrastructure()).map((c, i) => {
   {
     infrastructure.length > 0 && (
       <div class="mb-10 rounded-2xl bg-primary-50/80 p-5 sm:px-6">
-        <h2 class="font-serif text-2xl text-primary-800 sm:text-3xl">
-          <a href="#infrastructure" class="hover:text-accent-600">Key research infrastructure</a>
+        <h2 id="infrastructure" class="scroll-mt-24 font-serif text-2xl text-primary-800 sm:text-3xl">
+          Key research infrastructure
         </h2>
         {infrastructureText && <p class="mt-2 max-w-3xl text-slate-700">{infrastructureText}</p>}
         <ul class="mt-4 grid gap-3 sm:grid-cols-2">
           {infrastructure.map((c) => (
-            <li>
-              <a
-                href={`#${c.id}`}
-                class="group flex h-full items-center gap-3 rounded-xl bg-white px-3 py-2.5 ring-1 ring-primary-100 transition hover:ring-primary-300"
-              >
-                <span class="icon-sm shrink-0">
-                  <ResearchIcon kind={c.kind} />
-                </span>
-                <span class="min-w-0">
-                  <span class="block font-serif text-base leading-tight text-slate-900 group-hover:text-primary-700">
-                    {c.title}
-                  </span>
-                  {c.sub && <span class="mt-0.5 block text-xs text-slate-500">{c.sub}</span>}
-                </span>
-              </a>
+            <li id={c.id} class="flex h-full scroll-mt-24 gap-3 rounded-xl bg-white p-4 ring-1 ring-primary-100">
+              <span class="icon-sm shrink-0">
+                <ResearchIcon kind={c.kind} />
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-serif text-lg leading-tight text-primary-700">{c.title}</h3>
+                {c.sub && <p class="mt-1 text-sm text-slate-600">{c.sub}</p>}
+                {c.collaborators && (
+                  <p class="mt-1 text-sm text-slate-500">
+                    <Linkify text={c.collaborators} />
+                  </p>
+                )}
+                {c.numbers.length > 0 && (
+                  <dl class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                    {c.numbers.map((n) => (
+                      <div class="flex flex-col-reverse">
+                        <dt class="text-xs text-slate-500">{n.label}</dt>
+                        <dd class="font-serif text-xl text-primary-700">{n.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {c.href && (
+                  <a href={withBase(c.href)} class="mt-2 inline-block text-sm font-medium text-primary-700 hover:text-accent-600">
+                    Learn more <span aria-hidden="true">&rarr;</span>
+                  </a>
+                )}
+              </div>
             </li>
           ))}
         </ul>

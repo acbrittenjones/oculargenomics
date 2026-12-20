@@ -43,7 +43,7 @@ export async function getDomains() {
     return pub;
   };
   type KeyStudy =
-    | { doi: string; takeaway: string }
+    | { doi: string; takeaway?: string }
     | { title: string; url: string; source?: string; linkText?: string; takeaway: string };
   // Every key study becomes the same card shape: eyebrow, title, takeaway, link.
   const toCard = (where: string) => (w: KeyStudy) => {

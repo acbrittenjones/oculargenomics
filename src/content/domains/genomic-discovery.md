@@ -42,7 +42,5 @@ keyStudies:
     linkText: "View project"
     takeaway: "Our innovation project with the Advanced Genomics Collaboration, in partnership with Illumina, using genomic technologies to improve IRD diagnosis."
   - doi: "10.1038/s41588-025-02451-4"
-    takeaway: "Identified dominant variants in the U4 and U6 snRNA genes as a new cause of retinitis pigmentosa."
   - doi: "10.3390/genes16080888"
-    takeaway: "Panel-based genetic testing in a consecutive Australian series, identifying who is most likely to receive a diagnosis."
 ---

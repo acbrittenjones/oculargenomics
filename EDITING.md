@@ -31,6 +31,7 @@ In VS Code, press **Cmd + Shift + F** (search all files) and search for:
 | Our team: people, roles, bios | `src/content/people/*.md` (one per person) |
 | Our team: group names and order | `src/data/team.ts` |
 | Current studies | `src/content/studies/*.md` (one per study) |
+| Current studies: student projects | `src/content/studies/*.md` with `type: student` (copy `open-project-template.md`) |
 | Organisations that link to their website (e.g. CERA) | `src/data/org-links.ts` |
 | Publication tags and filters | `src/data/research.ts` |
 

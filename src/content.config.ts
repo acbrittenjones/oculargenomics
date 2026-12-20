@@ -90,12 +90,17 @@ const studies = defineCollection({
     // Student projects: Open (projects for future students).
     // Completed studies are not shown.
     status: z.enum(["Recruiting", "Active", "Open", "Completed"]),
-    summary: z.string(),
-    // Who can take part / how to get involved (optional).
+    // A plain-language line about the study (optional).
+    summary: z.string().optional(),
+    // The card's details, each optional:
+    //   participation  "Who may be eligible"
+    //   involved       "What is involved"
+    //   where          "Location or format" (CERA links to its website)
+    //   howToJoin      "How to take part" (email addresses become links)
     participation: z.string().optional(),
-    // Where the study runs, e.g. "Centre for Eye Research Australia" (optional;
-    // CERA links to its website automatically).
+    involved: z.string().optional(),
     where: z.string().optional(),
+    howToJoin: z.string().optional(),
     // Student projects only: degree level and supervisors.
     level: z.string().optional(),
     supervisors: z.array(z.string()).default([]),
@@ -115,9 +120,9 @@ const studies = defineCollection({
 
 // Research domains — one file per domain in src/content/domains/.
 // A "key study" card is EITHER one of your papers, picked by DOI from
-// src/content/publications/ ...
+// src/content/publications/ (the card shows the journal, year and title) ...
 //   - doi: "10.1167/iovs.65.5.22"
-//     takeaway: "One sentence on why it matters."
+//     takeaway: "Optional: one sentence on why it matters."
 // ... OR a link to anything else (a study, registry, report, website):
 //   - title: "Universal Rare Gene Study"
 //     url: "https://clinicaltrials.gov/study/NCT05589714"
@@ -125,7 +130,7 @@ const studies = defineCollection({
 //     linkText: "View study"              # optional, default "Learn more"
 //     takeaway: "One sentence on why it matters."
 const keyStudy = z.union([
-  z.object({ doi: z.string(), takeaway: z.string() }),
+  z.object({ doi: z.string(), takeaway: z.string().optional() }),
   z.object({
     title: z.string(),
     url: z.url(),
