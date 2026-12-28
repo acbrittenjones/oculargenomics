@@ -2,7 +2,7 @@
   "_readme": "Google Scholar metrics for the profile page. Filled in automatically every week by scripts/refresh-citations.mjs (see SETUP.md, step 5). Don't edit by hand.",
   "authorId": "efxuwI0AAAAJ",
   "updated": "2026-12-28",
-  "citations": 1772,
+  "citations": 1773,
   "hIndex": 23,
   "i10Index": 35,
   "citationsByYear": [
