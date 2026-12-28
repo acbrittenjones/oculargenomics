@@ -1,6 +1,9 @@
 // Refresh per-paper Google Scholar citation counts (and per-paper Scholar links)
 // for the publications collection, via SerpAPI's Google Scholar Author API.
 //
+// Also saves the profile's total citations, h-index, i10-index and citations per year to
+// src/data/scholar-metrics.json, shown on that person's profile page.
+//
 // Runs on a weekly schedule (.github/workflows/refresh-citations.yml): it patches
 // `citations:` and `scholarUrl:` in src/content/publications/*.md in place, the
 // workflow commits any changes, rebuilds, and redeploys. Decoupled from the
@@ -13,7 +16,8 @@
 //
 //   Env:
 //     SERPAPI_KEY        SerpAPI api key (required for a live run)
-//     SCHOLAR_AUTHOR_ID  Scholar profile id (required — your Google Scholar profile id)
+//     SCHOLAR_AUTHOR_ID  Scholar profile id (optional: defaults to the `scholar:`
+//                        link in src/content/people/)
 //     SERPAPI_FIXTURE    optional path to a JSON file (array of articles, or a
 //                        full SerpAPI response) — used instead of the network,
 //                        for testing.
@@ -27,7 +31,18 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const PUBS = join(ROOT, "src/content/publications");
-const AUTHOR_ID = process.env.SCHOLAR_AUTHOR_ID || "";
+const PEOPLE = join(ROOT, "src/content/people");
+const METRICS = join(ROOT, "src/data/scholar-metrics.json");
+// The profile id: SCHOLAR_AUTHOR_ID if set, otherwise the first `scholar:` link
+// in src/content/people/ (commented-out lines don't count).
+const AUTHOR_ID = process.env.SCHOLAR_AUTHOR_ID || scholarIdFromPeople();
+function scholarIdFromPeople() {
+  for (const f of readdirSync(PEOPLE).filter((f) => f.endsWith(".md")).sort()) {
+    const m = /^\s+scholar:.*[?&]user=([\w-]+)/m.exec(readFileSync(join(PEOPLE, f), "utf8"));
+    if (m) return m[1];
+  }
+  return "";
+}
 const KEY = process.env.SERPAPI_KEY;
 const FIXTURE = process.env.SERPAPI_FIXTURE;
 
@@ -46,9 +61,13 @@ const norm = (s) =>
     .normalize("NFKD")
     .replace(/[^a-z0-9]/g, "");
 
+// The profile's overall totals ("Cited by" table), from the first response.
+let citedBy;
+
 async function getArticles() {
   if (FIXTURE) {
     const data = JSON.parse(readFileSync(FIXTURE, "utf8"));
+    citedBy = data.cited_by;
     return Array.isArray(data) ? data : data.articles || [];
   }
   const articles = [];
@@ -60,6 +79,7 @@ async function getArticles() {
     if (!r.ok) throw new Error(`SerpAPI HTTP ${r.status}`);
     const j = await r.json();
     if (j.error) throw new Error(`SerpAPI: ${j.error}`);
+    citedBy ??= j.cited_by;
     const batch = j.articles || [];
     articles.push(...batch);
     if (batch.length < 100) break;
@@ -76,7 +96,7 @@ function setField(text, key, valueLiteral, anchorRe) {
 
 if ((!KEY || !AUTHOR_ID) && !FIXTURE) {
   console.log(
-    "Set SERPAPI_KEY and SCHOLAR_AUTHOR_ID to enable the weekly citation refresh — skipping.",
+    "Set SERPAPI_KEY and a Google Scholar profile id to enable the weekly citation refresh — skipping.",
   );
   process.exit(0);
 }
@@ -87,6 +107,29 @@ try {
 } catch (e) {
   console.log(`Citation refresh failed (${e.message}) — keeping existing values.`);
   process.exit(0);
+}
+
+// Overall metrics for the profile page. Only written when complete and changed.
+{
+  const total = (key) => citedBy?.table?.find((row) => row[key])?.[key]?.all;
+  const next = {
+    authorId: AUTHOR_ID,
+    citations: total("citations"),
+    hIndex: total("h_index"),
+    i10Index: total("i10_index"),
+    // The "Cited by" bar chart on the Scholar profile.
+    citationsByYear: (citedBy?.graph ?? [])
+      .map((g) => ({ year: Number(g.year), citations: Number(g.citations) }))
+      .filter((g) => Number.isFinite(g.year) && Number.isFinite(g.citations)),
+  };
+  const current = JSON.parse(readFileSync(METRICS, "utf8"));
+  if (![next.citations, next.hIndex, next.i10Index].every(Number.isFinite)) {
+    console.log("No complete profile metrics in the response — keeping existing values.");
+  } else if (Object.keys(next).some((k) => JSON.stringify(next[k]) !== JSON.stringify(current[k]))) {
+    const updated = new Date().toISOString().slice(0, 10);
+    writeFileSync(METRICS, JSON.stringify({ ...current, ...next, updated }, null, 2) + "\n");
+    console.log(`Profile metrics updated: ${JSON.stringify(next)}`);
+  }
 }
 
 const byTitle = new Map();

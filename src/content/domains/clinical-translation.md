@@ -19,7 +19,7 @@ description: "We use genetic knowledge to improve clinical care and access to ne
 #   url: "https://doi.org/..."
 #   rightsConfirmed: false
 themes:
-  - title: "Clinical trial readiness"
+  - title: "Treatment readiness"
     description: "Natural history registries, evidence reviews and participant research to get patients and data ready for gene therapy trials."
     methods:
       - "Patient registries"
@@ -38,8 +38,8 @@ themes:
       - doi: "10.1111/ceo.14110"
       - doi: "10.1016/j.gim.2021.10.013"
       - doi: "10.1038/s41434-024-00450-4"
-  - title: "Patient and clinician perspectives"
-    description: "The lived experience of inherited retinal disease, and how clinicians view and manage it."
+  - title: "Lived experience"
+    description: "How people experience living with inherited retinal disease."
     methods:
       - "Surveys"
       - "Qualitative interviews"
@@ -54,13 +54,11 @@ themes:
       rightsConfirmed: true
     keyStudies:
       - doi: "10.1016/j.dhjo.2025.101820"
-      - doi: "10.1111/ceo.14537"
-      - doi: "10.1111/cge.14415"
   - title: "Genetic testing and healthcare pathways"
-    description: "Who receives genetic testing, what it changes for diagnosis, and the health impact of inherited retinal disease."
+    description: "How genetic testing helps diagnosis, and how clinicians view genetic testing and gene therapy."
     methods:
       - "Real-world clinical data"
-      - "Health economic analysis"
+      - "Clinician surveys"
     # Featured figure beside this theme (see genomic-discovery.md for the
     # fields). Licence: CC BY (confirmed by the research team lead).
     figure:
@@ -71,7 +69,7 @@ themes:
       url: "https://doi.org/10.1080/08164622.2025.2580576"
       rightsConfirmed: true
     keyStudies:
-      - doi: "10.1080/08820538.2025.2524057"
       - doi: "10.1111/ceo.70008"
-      - doi: "10.1111/aos.16634"
+      - doi: "10.1111/ceo.14537"
+      - doi: "10.1111/cge.14415"
 ---

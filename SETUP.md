@@ -61,19 +61,22 @@ publishes on every push to your default branch.
 - Delete `public/CNAME`.
 - In `astro.config.mjs` set `site: 'https://<you>.github.io'` and `base: '/<repo>'`.
 
-## 5. Weekly citation counts (optional)
+## 5. Weekly Google Scholar metrics (optional)
 
-`.github/workflows/refresh-citations.yml` updates per-paper Google Scholar counts every Monday (and
-on demand). It’s a **no-op until you add credentials**, so it’s safe to ignore.
+`.github/workflows/refresh-citations.yml` runs every Monday (and on demand). It updates the total
+citations, h-index, i10-index and citations-per-year graph on your profile page, and the "Cited by" count on each paper. It’s a
+**no-op until you add credentials**, and the metrics stay hidden on the live site until then.
 
-To enable it, in **Settings → Secrets and variables → Actions**:
+Google Scholar has no official API, so this uses [SerpAPI](https://serpapi.com), which reads your
+public Scholar profile. To enable it:
 
-- Add a **secret** named `SERPAPI_KEY` = your SerpAPI private key.
-- Add a **variable** named `SCHOLAR_AUTHOR_ID` = your Google Scholar profile id (the `user=…` value
-  in your Scholar profile URL).
+1. Add your Google Scholar link as `scholar:` in your file in `src/content/people/`.
+2. Create a SerpAPI account and copy your private API key.
+3. In the repo on github.com: **Settings → Secrets and variables → Actions → New repository secret**.
+   Name it `SERPAPI_KEY` and paste the key. Never put the key in a file in the repo.
+4. Push, then run **Actions → Refresh Scholar citations → Run workflow** to test it.
 
-Then run **Actions → Refresh Scholar citations → Run workflow** to test it. It matches your papers
-to your Scholar profile by title and writes `citations:`/`scholarUrl:` into each publication file.
+The job commits the new numbers itself, so click **Fetch / Pull** in GitHub Desktop before you edit.
 
 ## 6. Keep it updated
 

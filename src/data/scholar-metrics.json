@@ -1,0 +1,9 @@
+{
+  "_readme": "Google Scholar metrics for the profile page. Filled in automatically every week by scripts/refresh-citations.mjs (see SETUP.md, step 5). Don't edit by hand.",
+  "authorId": "",
+  "updated": "",
+  "citations": null,
+  "hIndex": null,
+  "i10Index": null,
+  "citationsByYear": []
+}

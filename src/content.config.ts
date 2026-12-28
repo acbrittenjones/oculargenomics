@@ -34,6 +34,19 @@ const people = defineCollection({
       // One title: title: "Senior Research Fellow"
       // Several (one line each on the team card): title: ["Optometrist", "Head, Clinic"]
       title: z.union([z.string(), z.array(z.string())]).optional(),
+      // Career timeline on the profile page, newest first.
+      timeline: z
+        .array(
+          z.object({
+            years: z.string(),
+            title: z.string(),
+            place: z.string().optional(),
+            // Optional line underneath, e.g. the fellowship that came with a position.
+            note: z.string().optional(),
+            type: z.enum(["Position", "Fellowship", "Qualification"]),
+          }),
+        )
+        .default([]),
       // Profile page lists, e.g. { heading: "Awards", items: ["2023 …", …] }.
       highlights: z.array(z.object({ heading: z.string(), items: z.array(z.string()) })).default([]),
       headshot: image().optional(),
@@ -171,8 +184,8 @@ const domains = defineCollection({
     figure: featuredFigure(image).optional(),
     // EITHER list methods + key studies for the whole domain here...
     methods: z.array(z.string()).default([]),
-    keyStudies: z.array(keyStudy).max(3).default([]),
-    // ...OR split the domain into themes, each with its own methods and 1-3
+    keyStudies: z.array(keyStudy).max(6).default([]),
+    // ...OR split the domain into themes, each with its own methods and 1-6
     // key studies (papers by DOI, or links; see keyStudy above).
     themes: z
       .array(
@@ -180,7 +193,7 @@ const domains = defineCollection({
           title: z.string(),
           description: z.string(),
           methods: z.array(z.string()).default([]),
-          keyStudies: z.array(keyStudy).min(1).max(3),
+          keyStudies: z.array(keyStudy).min(1).max(6),
           // Optional featured figure beside this theme (see featuredFigure).
           figure: featuredFigure(image).optional(),
         }),
@@ -213,7 +226,7 @@ const infrastructure = defineCollection({
   schema: z.object({
     order: z.number().default(0),
     name: z.string(),
-    // One line: shown in the map at the top of Our research and under the name.
+    // One line: shown on its card on Our research.
     tagline: z.string().optional(),
     description: z.string(),
     // Short bullet points: what it offers partners and collaborators.

@@ -3,7 +3,7 @@
 # your paper titles. Check each one before publishing.
 # ✏️  One research domain (see genomic-discovery.md for what each field does).
 # This domain is split into themes; each has its own methods (suggestions
-# only: confirm, edit or delete) and 1-3 key studies chosen by DOI.
+# only: confirm, edit or delete) and 1-6 key studies chosen by DOI.
 order: 2
 title: "Disease Characterisation"
 summary: "Understanding how inherited eye diseases present and progress, using clinical studies and patient registries."
@@ -78,6 +78,4 @@ themes:
         source: "ClinicalTrials.gov · NCT05589714"
         linkText: "View study"
         takeaway: "An international Foundation Fighting Blindness study of people with rare inherited retinal diseases, with our team running an Australian site."
-      - doi: "10.1080/07853890.2023.2250538"
-      - doi: "10.1080/08164622.2024.2401509"
 ---

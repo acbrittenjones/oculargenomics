@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import Linkify from "../components/Linkify.astro";
+import { getHeadlineNumbers, getInfrastructure, getPublications } from "../lib/content";
+import { withBase } from "../lib/paths";
+import { site } from "../data/site";
+
+// The VENTURE registry page. Written to stay true without regular updates.
+//   text     src/content/infrastructure/venture.md
+//   numbers  src/data/headline-numbers.json (optional: hidden while blank)
+//   paper    the registry's methods paper, picked by DOI from the publications
+const REGISTRY_PAPER = "10.1111/ceo.14110";
+
+const venture = (await getInfrastructure()).find((c) => c.id === "venture");
+if (!venture) throw new Error("src/pages/venture.astro needs src/content/infrastructure/venture.md");
+const name = venture.data.name.replace(/\s*\(.*\)$/, "");
+const numbers = getHeadlineNumbers("venture").filter((n) => n.value.trim() !== "");
+const paper = (await getPublications()).find((p) => p.data.doi === REGISTRY_PAPER);
+
+const button = "mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors";
+---
+
+<BaseLayout title={`${name}: inherited retinal disease registry`} description={venture.data.description}>
+  <header class="bg-accent-700 text-white">
+    <div class="container-page py-16 sm:py-24">
+      <p class="text-sm font-medium text-accent-200">Inherited retinal disease patient registry</p>
+      <h1 class="mt-2 font-serif text-5xl text-white sm:text-6xl">{name}</h1>
+      <p class="mt-6 max-w-2xl text-lg text-accent-100">{venture.data.description}</p>
+      {numbers.length > 0 && (
+        <dl class="mt-10 flex flex-wrap gap-x-12 gap-y-6">
+          {numbers.map((n) => (
+            <div class="flex flex-col-reverse">
+              <dt class="text-sm text-accent-100">{n.label}</dt>
+              <dd class="font-serif text-5xl text-white">{n.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </header>
+
+  <div class="container-page grid gap-10 py-16 lg:grid-cols-2 lg:gap-16">
+    <section>
+      <h2 class="font-serif text-3xl text-primary-800">What it provides</h2>
+      <ul class="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+        {venture.data.features.map((f) => <li class="py-4 text-lg text-slate-700">{f}</li>)}
+      </ul>
+    </section>
+    <section>
+      {venture.data.collaborators && (
+        <>
+          <h2 class="font-serif text-3xl text-primary-800">Who runs it</h2>
+          <p class="mt-6 text-lg text-slate-700">
+            <Linkify text={venture.data.collaborators} />
+          </p>
+        </>
+      )}
+      {paper && (
+        <>
+          <h2 class="mt-10 font-serif text-3xl text-primary-800">How it works</h2>
+          <p class="mt-6 text-slate-700">
+            The registry's rationale and methods are described in
+            <a href={`https://doi.org/${REGISTRY_PAPER}`} target="_blank" rel="noopener noreferrer" class="font-medium text-primary-700 hover:underline">{paper.data.title}</a>
+            ({paper.data.journal}, {paper.data.year}).
+          </p>
+        </>
+      )}
+    </section>
+  </div>
+
+  <div class="container-page grid gap-6 pb-8 md:grid-cols-2">
+    <section class="rounded-2xl bg-primary-50 px-6 py-8 sm:px-8">
+      <h2 class="font-serif text-2xl text-primary-800">For people living with IRD</h2>
+      <p class="mt-2 text-slate-700">See the current status of the registry and how to get in touch about it.</p>
+      <a href={withBase("/studies#venture")} class={`${button} bg-primary-700 text-white hover:bg-primary-800`}>
+        Current studies <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+    <section class="rounded-2xl bg-primary-50 px-6 py-8 sm:px-8">
+      <h2 class="font-serif text-2xl text-primary-800">For research and industry partners</h2>
+      <p class="mt-2 text-slate-700">Talk to us about working with the registry.</p>
+      <a href={`mailto:${site.email}?subject=${encodeURIComponent("VENTURE registry enquiry")}`} class={`${button} bg-primary-700 text-white hover:bg-primary-800`}>
+        Contact us <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+  </div>
+</BaseLayout>
