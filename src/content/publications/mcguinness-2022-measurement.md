@@ -9,6 +9,8 @@ authors:
   - "Grigg J"
   - "Mack HG"
 year: 2022
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:hqOjcs7Dif8C"
+citations: 12
 journal: "Translational Vision Science & Technology"
 doi: "10.1167/tvst.11.2.14"
 pmid: "35133402"

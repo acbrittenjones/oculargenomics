@@ -9,6 +9,8 @@ authors:
   - "Ayton LN"
   - "Britten-Jones AC"
 year: 2025
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:bEWYMUwI8FkC"
+citations: 1
 journal: "Clinical & Experimental Ophthalmology"
 doi: "10.1111/ceo.14537"
 url: "https://doi.org/10.1111/ceo.14537"

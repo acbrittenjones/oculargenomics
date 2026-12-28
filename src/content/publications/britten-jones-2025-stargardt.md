@@ -25,6 +25,8 @@ authors:
   - "Pontikos N"
   - "on behalf of Stargardt's Connected"
 year: 2025
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:NMxIlDl6LWMC"
+citations: 4
 journal: "Translational Vision Science & Technology"
 doi: "10.1167/tvst.14.9.26"
 pmid: "40960229"

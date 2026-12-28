@@ -13,6 +13,8 @@ authors:
   - "Martin KR"
   - "Ayton LN"
 year: 2023
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:3fE2CSJIrl8C"
+citations: 23
 journal: "Gene Therapy"
 doi: "10.1038/s41434-022-00364-z"
 pmid: "36183012"

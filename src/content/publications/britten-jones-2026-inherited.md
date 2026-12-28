@@ -12,6 +12,8 @@ authors:
   - "Guymer RH"
   - "Abbott CJ"
 year: 2026
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:BqipwSGYUEgC"
+citations: 2
 journal: "Clinical & Experimental Ophthalmology"
 doi: "10.1111/ceo.70008"
 url: "https://doi.org/10.1111/ceo.70008"

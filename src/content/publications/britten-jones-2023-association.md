@@ -6,6 +6,8 @@ authors:
   - "Anderson AJ"
   - "Downie LE"
 year: 2023
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:MXK_kJrjxJIC"
+citations: 25
 journal: "Eye"
 doi: "10.1038/s41433-022-02259-0"
 pmid: "36163491"

@@ -44,6 +44,8 @@ authors:
   - "Roshandel D"
   - "Chen FK"
 year: 2024
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:hC7cP41nSMkC"
+citations: 35
 journal: "Investigative Ophthalmology & Visual Science"
 doi: "10.1167/iovs.65.5.22"
 pmid: "38743414"

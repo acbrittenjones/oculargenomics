@@ -16,6 +16,8 @@ authors:
   - "Mbuagbaw L"
   - "Tugwell P"
 year: 2025
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:j3f4tGmQtD8C"
+citations: 8
 journal: "Journal of Clinical Epidemiology"
 doi: "10.1016/j.jclinepi.2025.111719"
 url: "https://doi.org/10.1016/j.jclinepi.2025.111719"

@@ -4,6 +4,8 @@ authors:
   - "Zhang AC"
   - "Downie LE"
 year: 2019
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:2osOgNQ5qMEC"
+citations: 26
 journal: "Nutrients"
 doi: "10.3390/nu11040817"
 pmid: "30978959"

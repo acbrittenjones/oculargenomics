@@ -8,6 +8,8 @@ authors:
   - "Stapleton F"
   - "Craig JP"
 year: 2024
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:HDshCWvjkbEC"
+citations: 222
 journal: "Medicina"
 doi: "10.3390/medicina60091458"
 pmid: "39336499"

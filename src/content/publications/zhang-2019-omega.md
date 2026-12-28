@@ -10,6 +10,8 @@ authors:
   - "Busija L"
   - "Downie LE"
 year: 2019
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:qjMakFHDy7sC"
+citations: 33
 journal: "Nutrition Reviews"
 doi: "10.1093/nutrit/nuz054"
 url: "https://doi.org/10.1093/nutrit/nuz054"

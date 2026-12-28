@@ -6,6 +6,8 @@ authors:
   - "Craig JP"
   - "Downie LE"
 year: 2020
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:zYLM7Y9cAGgC"
+citations: 72
 journal: "Nutrients"
 doi: "10.3390/nu12041179"
 pmid: "32331489"

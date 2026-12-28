@@ -8,6 +8,7 @@ authors:
   - "Britten-Jones AC"
   - "Downie LE"
 year: 2026
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:M05iB0D1s5AC"
 journal: "BMJ Open"
 doi: "10.1136/bmjopen-2025-109299"
 pmid: "42236094"

@@ -9,6 +9,8 @@ authors:
   - "Dawkins R"
   - "Cham K"
 year: 2024
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:qUcmZB5y_30C"
+citations: 3
 journal: "Journal of Multidisciplinary Healthcare"
 doi: "10.2147/jmdh.s454428"
 pmid: "38680875"

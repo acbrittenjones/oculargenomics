@@ -6,6 +6,8 @@ authors:
   - "Edwards TL"
   - "Ayton LN"
 year: 2025
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:hMod-77fHWUC"
+citations: 7
 journal: "Genes"
 doi: "10.3390/genes16080888"
 pmid: "40869936"

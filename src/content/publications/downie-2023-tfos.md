@@ -13,6 +13,8 @@ authors:
   - "Singh S"
   - "Craig JP"
 year: 2023
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:YOwf2qJgpHMC"
+citations: 15
 journal: "The Ocular Surface"
 doi: "10.1016/j.jtos.2023.04.009"
 pmid: "37054912"

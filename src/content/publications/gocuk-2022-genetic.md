@@ -11,6 +11,8 @@ authors:
   - "Ayton LN"
   - "Mack HG"
 year: 2022
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:0EnyYjriUFMC"
+citations: 27
 journal: "Clinical Ophthalmology"
 doi: "10.2147/opth.s353787"
 pmid: "35444405"

@@ -13,6 +13,8 @@ authors:
   - "Edwards TL"
   - "Ayton LN"
 year: 2025
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:RHpTSmoSYBkC"
+citations: 5
 journal: "Ophthalmology Science"
 doi: "10.1016/j.xops.2024.100649"
 pmid: "39811267"

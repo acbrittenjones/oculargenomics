@@ -11,6 +11,8 @@ authors:
   - "Busija L"
   - "Downie LE"
 year: 2020
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:IjCSPb-OGe4C"
+citations: 154
 journal: "Cochrane Database of Systematic Reviews"
 doi: "10.1002/14651858.cd013559"
 pmid: "32182637"

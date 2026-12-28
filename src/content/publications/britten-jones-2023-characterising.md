@@ -9,6 +9,8 @@ authors:
   - "Ayton LN"
   - "Mack HG"
 year: 2023
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:aqlVkmm33-oC"
+citations: 2
 journal: "Annals of Medicine"
 doi: "10.1080/07853890.2023.2250538"
 pmid: "37634060"

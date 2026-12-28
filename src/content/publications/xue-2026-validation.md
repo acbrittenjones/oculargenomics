@@ -10,6 +10,8 @@ authors:
   - "Downie LE"
   - "Craig JP"
 year: 2026
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:35N4QoGY0k4C"
+citations: 1
 journal: "Journal of Clinical Medicine"
 doi: "10.3390/jcm15083145"
 pmid: "42074947"

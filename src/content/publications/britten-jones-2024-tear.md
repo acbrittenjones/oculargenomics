@@ -10,6 +10,8 @@ authors:
   - "Chinnery HR"
   - "Downie LE"
 year: 2024
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:mB3voiENLucC"
+citations: 9
 journal: "The Ocular Surface"
 doi: "10.1016/j.jtos.2024.08.011"
 url: "https://doi.org/10.1016/j.jtos.2024.08.011"

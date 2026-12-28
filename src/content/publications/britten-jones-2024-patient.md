@@ -12,6 +12,8 @@ authors:
   - "Edwards TL"
   - "Ayton LN"
 year: 2024
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:L8Ckcad2t8MC"
+citations: 22
 journal: "Scientific Reports"
 doi: "10.1038/s41598-024-56121-2"
 pmid: "38443430"

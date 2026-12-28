@@ -7,6 +7,8 @@ authors:
   - "Ayton LN"
   - "the VENTURE Study Consortium"
 year: 2022
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:5nxA0vEk-isC"
+citations: 29
 journal: "Clinical & Experimental Ophthalmology"
 doi: "10.1111/ceo.14110"
 pmid: "35621151"

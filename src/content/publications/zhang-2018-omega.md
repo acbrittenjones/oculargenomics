@@ -9,6 +9,8 @@ authors:
   - "Busija L"
   - "Downie LE"
 year: 2018
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:9yKSN-GCB0IC"
+citations: 18
 journal: "BMJ Open"
 doi: "10.1136/bmjopen-2017-020804"
 pmid: "29581208"

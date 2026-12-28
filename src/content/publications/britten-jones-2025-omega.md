@@ -10,6 +10,8 @@ authors:
   - "Roberts LJ"
   - "Downie LE"
 year: 2025
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:4TOpqqG69KYC"
+citations: 3
 journal: "Cochrane Database of Systematic Reviews"
 doi: "10.1002/14651858.cd014623.pub2"
 pmid: "40990181"

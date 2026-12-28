@@ -8,6 +8,8 @@ authors:
   - "Edwards TL"
   - "Ayton LN"
 year: 2022
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:KlAtU1dfN6UC"
+citations: 123
 journal: "American Journal of Ophthalmology"
 doi: "10.1016/j.ajo.2022.12.027"
 pmid: "36592879"

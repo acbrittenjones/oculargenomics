@@ -60,6 +60,8 @@ authors:
   - "Chen LJ"
   - "Chan HW"
 year: 2024
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:e5wmG9Sq2KIC"
+citations: 14
 journal: "Asia-Pacific Journal of Ophthalmology"
 doi: "10.1016/j.apjo.2024.100098"
 url: "https://doi.org/10.1016/j.apjo.2024.100098"

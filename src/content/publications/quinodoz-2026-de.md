@@ -190,6 +190,8 @@ authors:
   - "Roosing S"
   - "Rivolta C"
 year: 2026
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:4JMBOYKVnBMC"
+citations: 56
 journal: "Nature Genetics"
 doi: "10.1038/s41588-025-02451-4"
 pmid: "41513982"

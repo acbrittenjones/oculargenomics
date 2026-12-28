@@ -12,6 +12,8 @@ authors:
   - "Ayton LN"
   - "Mack HG"
 year: 2025
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:iH-uZ7U-co4C"
+citations: 8
 journal: "Scientific Reports"
 doi: "10.1038/s41598-025-90516-z"
 pmid: "40074767"

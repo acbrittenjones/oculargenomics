@@ -1,9 +1,46 @@
 {
   "_readme": "Google Scholar metrics for the profile page. Filled in automatically every week by scripts/refresh-citations.mjs (see SETUP.md, step 5). Don't edit by hand.",
-  "authorId": "",
-  "updated": "",
-  "citations": null,
-  "hIndex": null,
-  "i10Index": null,
-  "citationsByYear": []
+  "authorId": "efxuwI0AAAAJ",
+  "updated": "2026-12-28",
+  "citations": 1772,
+  "hIndex": 23,
+  "i10Index": 35,
+  "citationsByYear": [
+    {
+      "year": 2018,
+      "citations": 5
+    },
+    {
+      "year": 2019,
+      "citations": 11
+    },
+    {
+      "year": 2020,
+      "citations": 27
+    },
+    {
+      "year": 2021,
+      "citations": 65
+    },
+    {
+      "year": 2022,
+      "citations": 143
+    },
+    {
+      "year": 2023,
+      "citations": 205
+    },
+    {
+      "year": 2024,
+      "citations": 259
+    },
+    {
+      "year": 2025,
+      "citations": 410
+    },
+    {
+      "year": 2026,
+      "citations": 569
+    }
+  ]
 }

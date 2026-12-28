@@ -12,6 +12,8 @@ authors:
   - "Tindill N"
   - "Ayton L"
 year: 2021
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:ufrVoPGSRksC"
+citations: 11
 journal: "BMJ Open"
 doi: "10.1136/bmjopen-2020-048361"
 pmid: "34158306"

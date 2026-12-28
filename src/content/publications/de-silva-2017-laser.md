@@ -7,6 +7,8 @@ authors:
   - "Chinnery HR"
   - "Downie LE"
 year: 2017
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:u-x6o8ySG0sC"
+citations: 42
 journal: "BMJ Open"
 doi: "10.1136/bmjopen-2017-018646"
 pmid: "29101151"

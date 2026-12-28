@@ -9,6 +9,8 @@ authors:
   - "MacIsaac RJ"
   - "Downie LE"
 year: 2021
+scholarUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=efxuwI0AAAAJ&pagesize=100&citation_for_view=efxuwI0AAAAJ:WF5omc3nYNoC"
+citations: 54
 journal: "Diabetes"
 doi: "10.2337/db21-0136"
 url: "https://doi.org/10.2337/db21-0136"
