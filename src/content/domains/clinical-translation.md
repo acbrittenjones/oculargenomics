@@ -5,7 +5,7 @@
 order: 3
 title: "Clinical Translation"
 summary: "Using genetic information to improve the diagnosis, care and management of eye diseases."
-description: "We use genetic knowledge to improve clinical care and access to new therapies."
+description: "Applying genetic knowledge to improve clinical care and access to new therapies."
 # Featured figure (optional): shown large beside the description on Our
 # research; click to enlarge. Put the image in src/assets/figures/, then
 # uncomment and fill in. It only appears once rightsConfirmed is true: use

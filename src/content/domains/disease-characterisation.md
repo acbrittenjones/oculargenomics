@@ -7,7 +7,7 @@
 order: 2
 title: "Disease Characterisation"
 summary: "Understanding how inherited eye diseases present and progress, using clinical studies and patient registries."
-description: "We study how inherited retinal diseases vary between people and populations, and how they progress over time."
+description: "Understanding how inherited retinal diseases vary between people and populations, and how they progress over time."
 # Featured figure (optional): shown large beside the description on Our
 # research; click to enlarge. Put the image in src/assets/figures/, then
 # uncomment and fill in. It only appears once rightsConfirmed is true: use

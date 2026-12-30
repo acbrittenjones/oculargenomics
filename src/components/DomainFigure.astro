@@ -2,9 +2,10 @@
 /*
   The featured figure beside a research domain's description on Our research
   (set with `figure:` in src/content/domains/*.md). Click the image to see it
-  full screen; Esc, the close button or a click outside closes it.
+  full screen with its citation; Esc, the close button or a click outside closes it.
 */
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 import type { ImageMetadata } from "astro";
 
 interface Props {
@@ -20,6 +21,11 @@ interface Props {
 }
 const { id, figure } = Astro.props;
 const dialogId = `fig-${id}`;
+
+// For the citation under the enlarged image: the paper's full title, looked up
+// in src/content/publications/ by the DOI in `url`.
+const doi = figure.url?.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").toLowerCase();
+const paper = doi ? (await getCollection("publications")).find((p) => p.data.doi?.toLowerCase() === doi) : undefined;
 ---
 
 <figure class="domain-figure">
@@ -64,13 +70,27 @@ const dialogId = `fig-${id}`;
     <button
       type="button"
       data-close
-      class="absolute top-2 right-2 rounded-full bg-white/90 px-3 py-1 text-sm font-medium text-slate-700 shadow hover:text-primary-700"
+      class="mb-2 ml-auto block rounded-full px-3 py-1 text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:text-primary-700"
       aria-label="Close"
     >
       Close &times;
     </button>
-    <Image src={figure.image} alt={figure.alt} widths={[1200, 2000]} sizes="95vw" class="h-auto max-h-[82vh] w-auto max-w-full rounded-lg" />
+    <Image src={figure.image} alt={figure.alt} widths={[1200, 2000]} sizes="95vw" class="h-auto max-h-[70vh] w-auto max-w-full rounded-lg" />
     <p class="mt-3 max-w-3xl text-sm text-slate-600">{figure.caption}</p>
+    {
+      (figure.credit || figure.url) && (
+        <p class="mt-3 max-w-3xl border-t border-slate-200 pt-3 text-sm text-slate-700">
+          <span class="font-semibold text-slate-900">Citation: </span>
+          {paper && <>{paper.data.title.replace(/\.$/, "")}. </>}
+          {figure.credit && <>{figure.credit}. </>}
+          {figure.url && (
+            <a href={figure.url} target="_blank" rel="noopener noreferrer" class="font-medium break-words text-primary-700 underline underline-offset-2">
+              {figure.url}
+            </a>
+          )}
+        </p>
+      )
+    }
   </div>
 </dialog>
 

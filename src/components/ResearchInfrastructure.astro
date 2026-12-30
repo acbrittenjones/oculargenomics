@@ -34,24 +34,28 @@ const items = (await getInfrastructure()).map((c, i) => {
 {
   items.length > 0 && (
     <section id="infrastructure" class="scroll-mt-16 bg-primary-900 text-white">
-      <div class="container-page py-20 sm:py-24">
-        <h2 class="font-serif text-4xl text-white sm:text-5xl">Key research infrastructure</h2>
-        {text && <p class="mt-4 max-w-2xl text-lg text-primary-100">{text}</p>}
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
+      <div class="container-page py-12">
+        <h2 class="font-serif text-3xl text-white sm:text-4xl">Key research infrastructure</h2>
+        {text && <p class="mt-2 max-w-2xl text-primary-100">{text}</p>}
+        <div class="mt-7 grid gap-6 md:grid-cols-2">
           {items.map((c) => {
             const Tag = c.href ? "a" : "div";
             return (
               <Tag
                 id={c.id}
                 href={c.href && withBase(c.href)}
-                class="group flex scroll-mt-24 flex-col rounded-2xl bg-white p-7 text-slate-600 transition sm:p-9 [a&]:hover:-translate-y-1 [a&]:hover:shadow-2xl"
+                class="group flex scroll-mt-24 flex-col rounded-2xl bg-white p-7 text-slate-600 transition [a&]:hover:-translate-y-1 [a&]:hover:shadow-2xl"
               >
-                <span class="block h-20 w-20">
-                  <ResearchIcon kind={c.kind} />
-                </span>
-                <h3 class="mt-6 font-serif text-3xl text-primary-800">{c.title}</h3>
-                {c.label && <p class="mt-1 text-sm font-medium text-accent-600">{c.label}</p>}
-                <p class="mt-4 text-lg">{c.text}</p>
+                <div class="flex items-center gap-4">
+                  <span class="block h-14 w-14 shrink-0">
+                    <ResearchIcon kind={c.kind} />
+                  </span>
+                  <div>
+                    <h3 class="font-serif text-2xl text-primary-800">{c.title}</h3>
+                    {c.label && <p class="mt-0.5 text-sm font-medium text-accent-600">{c.label}</p>}
+                  </div>
+                </div>
+                <p class="mt-4">{c.text}</p>
                 {c.collaborators && <p class="mt-2 text-sm text-slate-500">{c.collaborators}</p>}
                 {c.numbers.length > 0 && (
                   <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-3">
@@ -64,7 +68,7 @@ const items = (await getInfrastructure()).map((c, i) => {
                   </dl>
                 )}
                 {c.href && (
-                  <span class="mt-auto pt-8">
+                  <span class="mt-auto pt-6">
                     <span class="inline-flex items-center gap-2 rounded-full bg-primary-700 px-5 py-2.5 text-sm font-medium text-white transition-colors group-hover:bg-accent-600">
                       Go to {c.title}
                       <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>

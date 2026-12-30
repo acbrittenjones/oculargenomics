@@ -13,32 +13,30 @@ export const partner = {
   heading: "Partner with us",
   intro:
     "We work with industry, research groups, clinicians and patient organisations, and are " +
-    "involved in a number of industry studies in inherited retinal disease.",
-  // Three things partners can use. (What we research is covered elsewhere.)
+    "involved in a number of industry studies in inherited retinal disease (IRD).",
+  // Two resources, then our research. VENTURE is a patient registry only, not
+  // an open resource, so avoid wording that offers its data to partners.
   offers: [
     {
       icon: "registry",
-      title: "VENTURE registry",
-      text: "Our inherited retinal disease patient registry, with genetic and clinical information followed over time.",
+      title: "VENTURE: patient registry",
+      text: "Our inherited retinal disease patient registry, mapping the local landscape of IRD and connecting patients with research and clinical trials.",
       href: "/venture",
       linkText: "About VENTURE",
     },
     {
       icon: "cases",
-      title: "GenoVision",
-      text: "Biosamples and data from people whose inherited retinal disease has no genetic diagnosis yet.",
+      title: "GenoVision: unsolved IRDs",
+      text: "Biosamples, sequencing, and clinical data from people without a genetic diagnosis, to discover new genetic causes of inherited retinal diseases.",
       href: "/studies#genovision",
       linkText: "About GenoVision",
     },
     {
-      icon: "translation",
-      title: "Clinical trial expertise",
-      text: "Experience in outcome measures, trial endpoints, and what patients and clinicians think of new therapies.",
-      href: "/research#clinical-translation",
-      linkText: "See our research",
+      icon: "characterisation",
+      title: "Clinical research",
+      text: "Natural history studies, outcome measures, and patient perspectives, building readiness for new IRD therapies.",
+      href: "/research",
+      linkText: "Explore our research",
     },
   ] satisfies { icon: IconKind; title: string; text: string; href: string; linkText: string }[],
-  // The button at the end of the section (emails site.email from src/data/site.ts).
-  cta: "Discuss a partnership",
-  emailSubject: "Partnership enquiry",
 };

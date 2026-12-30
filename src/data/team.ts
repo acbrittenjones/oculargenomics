@@ -4,8 +4,8 @@
 //
 // `section` puts several groups under one shared heading (e.g. "Team"), each
 // with its own subheading. Leave it out for a group that stands on its own.
-// `row` puts groups side by side (e.g. Research team lead next to Program
-// co-leads) when they share the same row name and are next to each other.
+// `row` puts groups side by side (e.g. Research team lead next to
+// Collaborative co-leads) when they share the same row name and are next to each other.
 // (The Research leadership strip on the Home page is set in src/data/leadership.ts.)
 // `lead: true` marks senior groups: their papers count as PI-led /
 // collaboration, never Mentee-led (see authorshipMatcher in src/lib/content.ts).
@@ -19,10 +19,11 @@ export interface TeamGroup {
 
 export const TEAM_GROUPS = [
   { name: "Research team lead", row: "leadership", lead: true },
-  { name: "Clinical programme co-leads", row: "leadership", lead: true },
+  { name: "Collaborative co-leads", row: "leadership", lead: true },
   { name: "Research coordinators", section: "Team" },
   { name: "PhD candidates", section: "Team" },
   { name: "Masters students", section: "Team" },
+  { name: "Postdoctoral collaborators", lead: true },
   { name: "Key institutional collaborators", lead: true },
   { name: "Alumni" },
 ] as const satisfies readonly TeamGroup[];

@@ -1,0 +1,268 @@
+---
+/*
+  Collaborator map at the bottom of Our team. Edit the people and places in
+  src/data/network.ts. The main map is Australia and New Zealand; places
+  further away get a small map of their own in the corner. Names stay folded
+  away until someone clicks a dot or a place in the list.
+
+  The country shapes are Natural Earth data (public domain), from the
+  world-atlas package, saved in src/data/map/land-110m.json and drawn into the
+  page at build time, so nothing is loaded from another website.
+*/
+import { network } from "../data/network";
+import { landRings, miller } from "../lib/landMap";
+
+const { heading, intro, places, published } = network;
+
+// Map units: 10 per degree of longitude (Miller projection).
+const WEST = 108;
+const TOP = miller(-7);
+const W = 750;
+const H = Math.round(TOP - miller(-48.5));
+const x = (lon: number) => (lon - WEST) * 10;
+const y = (lat: number) => TOP - miller(lat);
+
+// Small maps for places further away: boxes along the top, from the right.
+const BOX = 140;
+const spots = places.map((p) => {
+  const people = p.institutions.reduce((sum, i) => sum + (i.people?.length ?? 0) + (i.group ? 1 : 0), 0);
+  if (!p.inset) return { ...p, people, px: x(p.lon), py: y(p.lat), box: undefined };
+  const nth = places.filter((q) => q.inset).indexOf(p);
+  const zoom = p.inset.zoom;
+  const box = { x: W - BOX - 1 - nth * (BOX + 14), y: 1, zoom, dx: 0, dy: 0 };
+  // How far to slide the (zoomed) world map so this place's centre lands in the box.
+  box.dx = box.x + BOX / 2 - x(p.inset.lon) * zoom;
+  box.dy = box.y + BOX / 2 - y(p.inset.lat) * zoom;
+  return { ...p, people, px: x(p.lon) * zoom + box.dx, py: y(p.lat) * zoom + box.dy, box };
+});
+
+// One SVG path for all the land.
+const land = landRings
+  .filter((r) => r.some(([, lat]) => lat > -58)) // leave out Antarctica
+  .map((r) => "M" + r.map(([lon, lat]) => `${x(lon).toFixed(1)},${y(Math.max(-85, Math.min(85, lat))).toFixed(1)}`).join("L") + "Z")
+  .join("");
+
+const home = spots.find((p) => p.home) ?? spots[0];
+const lines = spots
+  .filter((p) => p !== home)
+  .map((p) => {
+    const lift = Math.hypot(p.px - home.px, p.py - home.py) * 0.2;
+    const middle = `${(home.px + p.px) / 2},${(home.py + p.py) / 2 - lift}`;
+    return { name: p.name, d: `M${home.px},${home.py}Q${middle} ${p.px},${p.py}` };
+  });
+---
+
+<section class="network bg-primary-900 text-white" data-network>
+  <div class="container-page py-16">
+    {
+      !published && (
+        <p class="mb-6 inline-block rounded-md bg-amber-100 px-3 py-1.5 text-xs font-medium text-amber-800">
+          Preview only: hidden on the live site until the list is confirmed (src/data/network.ts).
+        </p>
+      )
+    }
+    <h2 class="font-serif text-3xl text-white sm:text-4xl">{heading}</h2>
+    <p class="mt-3 max-w-2xl text-lg text-primary-100">{intro}</p>
+
+    <div class="mt-8 grid items-start gap-x-10 gap-y-8 lg:grid-cols-3">
+      <div class="relative lg:col-span-2">
+        <svg viewBox={`0 0 ${W} ${H}`} class="block h-auto w-full" aria-hidden="true">
+          <path id="network-land" d={land} fill-rule="evenodd" class="fill-primary-300/30"></path>
+          {
+            spots.map(
+              ({ box }, i) =>
+                box && (
+                  <g>
+                    <clipPath id={`network-box-${i}`}>
+                      <rect x={box.x} y={box.y} width={BOX} height={BOX} rx="8" />
+                    </clipPath>
+                    <rect x={box.x} y={box.y} width={BOX} height={BOX} rx="8" class="fill-primary-900" />
+                    <g clip-path={`url(#network-box-${i})`}>
+                      <use href="#network-land" transform={`translate(${box.dx} ${box.dy}) scale(${box.zoom})`} />
+                    </g>
+                    <rect x={box.x} y={box.y} width={BOX} height={BOX} rx="8" class="fill-none stroke-white/40" />
+                  </g>
+                ),
+            )
+          }
+          {lines.map((l) => <path d={l.d} data-line={l.name} class="line" />)}
+        </svg>
+        {
+          spots.map((p) => {
+            const size = 22 + Math.min(p.people, 12) * 1.3;
+            return (
+              <button
+                type="button"
+                class:list={["dot", `dot-${p.label}`]}
+                style={`left:${(p.px / W) * 100}%;top:${(p.py / H) * 100}%;width:${size}px;height:${size}px`}
+                data-place={p.name}
+                aria-expanded="false"
+                aria-label={`${p.name}: ${p.people} ${p.people === 1 ? "collaborator" : "collaborators"}`}
+              >
+                {p.people}
+                {!p.box && <span class="dot-label">{p.name}</span>}
+              </button>
+            );
+          })
+        }
+        {/* Names of the small maps, under each box. */}
+        {
+          spots.map(
+            ({ box, name }) =>
+              box && (
+                <span class="absolute mt-1.5 text-[0.8125rem] leading-none font-medium" style={`top:${((box.y + BOX) / H) * 100}%;right:${((W - box.x - BOX) / W) * 100}%`} aria-hidden="true">
+                  {name}
+                </span>
+              ),
+          )
+        }
+      </div>
+
+      <div class="border-b border-white/20">
+        {
+          spots.map((p) => (
+            <details class="place" name="network-place" data-place-list={p.name}>
+              <summary>
+                <span class="font-serif text-lg">{p.name}</span>
+                <span class="chevron" aria-hidden="true" />
+              </summary>
+              <dl class="space-y-2.5 px-3 pb-4 text-sm">
+                {p.institutions.map((inst) => (
+                  <div>
+                    <dt class="text-primary-200">{inst.name}</dt>
+                    {inst.group && <dd class="mt-0.5 leading-relaxed">{inst.group}</dd>}
+                    {inst.people && <dd class="mt-0.5 leading-relaxed">{inst.people.join(", ")}</dd>}
+                  </div>
+                ))}
+              </dl>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .line {
+    fill: none;
+    stroke: var(--color-accent-300);
+    stroke-width: 1.2;
+    opacity: 0.5;
+    vector-effect: non-scaling-stroke;
+    transition: opacity 0.2s;
+  }
+  .line.active {
+    opacity: 1;
+    stroke-width: 2.5;
+  }
+  .dot {
+    position: absolute;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--color-accent-200);
+    color: var(--color-primary-900);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  .dot.active {
+    background: white;
+    box-shadow: 0 0 0 5px rgb(217 143 176 / 0.6);
+  }
+  .dot:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+  .dot-label {
+    position: absolute;
+    color: white;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .dot-left .dot-label,
+  .dot-right .dot-label {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .dot-left .dot-label {
+    right: calc(100% + 6px);
+  }
+  .dot-right .dot-label {
+    left: calc(100% + 6px);
+  }
+  .dot-bottom .dot-label {
+    top: calc(100% + 5px);
+    left: 50%;
+    translate: -50% 0;
+  }
+  .place {
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    transition: background-color 0.2s;
+  }
+  .place.active {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .place summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .place summary::-webkit-details-marker {
+    display: none;
+  }
+  .place summary:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -2px;
+  }
+  .chevron {
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-right: 2px solid var(--color-accent-200);
+    border-bottom: 2px solid var(--color-accent-200);
+    rotate: 45deg;
+    transition: rotate 0.2s;
+  }
+  .place[open] .chevron {
+    rotate: 225deg;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-network]").forEach((root) => {
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-place]")];
+    const lists = [...root.querySelectorAll<HTMLDetailsElement>("[data-place-list]")];
+    const lines = root.querySelectorAll<SVGPathElement>("[data-line]");
+
+    // Highlight one place on the map and in the list.
+    const light = (place?: string) => {
+      dots.forEach((d) => d.classList.toggle("active", d.dataset.place === place));
+      lines.forEach((l) => l.classList.toggle("active", l.dataset.line === place));
+      lists.forEach((l) => l.classList.toggle("active", l.dataset.placeList === place));
+    };
+    const reset = () => light(lists.find((l) => l.open)?.dataset.placeList);
+
+    lists.forEach((list) => {
+      const dot = dots.find((d) => d.dataset.place === list.dataset.placeList)!;
+      for (const el of [list, dot]) {
+        el.addEventListener("mouseenter", () => light(list.dataset.placeList));
+        el.addEventListener("mouseleave", reset);
+      }
+      // A dot opens or closes its place; only one place is open at a time.
+      dot.addEventListener("click", () => {
+        const open = !list.open;
+        lists.forEach((l) => (l.open = open && l === list));
+      });
+      list.addEventListener("toggle", () => {
+        dot.setAttribute("aria-expanded", String(list.open));
+        reset();
+      });
+    });
+  });
+</script>

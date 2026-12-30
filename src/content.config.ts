@@ -34,6 +34,17 @@ const people = defineCollection({
       // One title: title: "Senior Research Fellow"
       // Several (one line each on the team card): title: ["Optometrist", "Head, Clinic"]
       title: z.union([z.string(), z.array(z.string())]).optional(),
+      // Leadership roles, in the plum section of the profile page.
+      roles: z
+        .array(
+          z.object({
+            title: z.string(),
+            place: z.string(),
+            years: z.string().optional(),
+            href: z.string().optional(),
+          }),
+        )
+        .default([]),
       // Career timeline on the profile page, newest first.
       timeline: z
         .array(
@@ -43,7 +54,6 @@ const people = defineCollection({
             place: z.string().optional(),
             // Optional line underneath, e.g. the fellowship that came with a position.
             note: z.string().optional(),
-            type: z.enum(["Position", "Fellowship", "Qualification"]),
           }),
         )
         .default([]),

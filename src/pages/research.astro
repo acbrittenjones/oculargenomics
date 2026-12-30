@@ -4,7 +4,6 @@ import ResearchIcon, { type IconKind } from "../components/ResearchIcon.astro";
 import ResearchInfrastructure from "../components/ResearchInfrastructure.astro";
 import DomainFigure from "../components/DomainFigure.astro";
 import { getDomains } from "../lib/content";
-import { withBase } from "../lib/paths";
 import Linkify from "../components/Linkify.astro";
 
 // A quick-glance showcase, not a publication list. Everything on this page is
@@ -47,8 +46,10 @@ const intro = [
 // research infrastructure.
 const sectionText = {
   domains:
-    "Our research aims to find the genetic causes of inherited eye diseases, better understand " +
-    "how different IRDs progress, and help bring new therapies to people living with IRD.",
+    "Our research spans the full pathway, from finding the genetic causes of inherited eye diseases " +
+    "and understanding how they progress, to helping bring new therapies to people living with IRD.",
+  // Shown on the line below, as a link to the infrastructure section.
+  domainsLink: "Key infrastructure: VENTURE IRD registry and GenoVision databank",
   infrastructure: "Our projects are supported by key research infrastructure that we co-lead.",
 };
 
@@ -61,10 +62,10 @@ const label = "font-sans text-sm font-semibold text-slate-900";
 >
   <!-- Header -->
   <header class="bg-primary-900 text-white">
-    <div class="container-page pt-16 pb-36 sm:pt-20 sm:pb-40">
-      <h1 class="text-5xl font-semibold text-white sm:text-6xl">Our research</h1>
+    <div class="container-page pt-10 pb-28 sm:pt-12 sm:pb-32">
+      <h1 class="text-4xl font-semibold text-white sm:text-5xl">Our research</h1>
       {intro.map((para, i) => (
-        <p class:list={["max-w-3xl text-lg text-primary-100 [&_a:hover]:text-white", i === 0 ? "mt-6" : "mt-3"]}>
+        <p class:list={["max-w-3xl text-lg text-primary-100 [&_a:hover]:text-white", i === 0 ? "mt-4" : "mt-2"]}>
           <Linkify text={para} />
         </p>
       ))}
@@ -72,14 +73,20 @@ const label = "font-sans text-sm font-semibold text-slate-900";
   </header>
 
   <!-- The three research domains, overlapping the header: each jumps to its section -->
-  <div class="container-page relative -mt-24 pb-20 sm:-mt-28">
-    <nav class="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-200 sm:p-10" aria-label="Research domains">
+  <div class="container-page relative -mt-20 pb-14 sm:-mt-24">
+    <nav class="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-200 sm:px-10 sm:py-8" aria-label="Research domains">
       <h2 class="font-serif text-3xl text-primary-800">Research domains</h2>
-      <p class="mt-3 max-w-3xl text-slate-600">{sectionText.domains}</p>
-      <ol class="mt-8 grid gap-4 md:grid-cols-3 md:gap-8">
+      <p class="mt-3 max-w-3xl text-slate-600">
+        {sectionText.domains}
+      </p>
+      <p class="mt-2">
+        <a href="#infrastructure" class="font-medium text-primary-700 underline decoration-accent-300 underline-offset-4 hover:text-accent-600">{sectionText.domainsLink}</a>
+      </p>
+      {/* One line runs through all three: they are steps on the same pathway. */}
+      <ol class="pathway mt-7 grid md:grid-cols-3">
         {domains.map((d) => (
           <li>
-            <a href={`#${d.id}`} class="group flex h-full items-center gap-4 border-t-2 border-accent-500 pt-5">
+            <a href={`#${d.id}`} class="group flex h-full items-center gap-4">
               <span class="block h-16 w-16 shrink-0">
                 <ResearchIcon kind={d.icon} />
               </span>
@@ -97,14 +104,27 @@ const label = "font-sans text-sm font-semibold text-slate-900";
     domains.map((d) => (
       <section id={d.id} class="scroll-mt-16">
         <div class="bg-accent-700 text-white">
-          <div class="container-page flex flex-col gap-6 py-12 sm:flex-row sm:items-center sm:gap-10 sm:py-16">
-            <span class="block h-24 w-24 shrink-0 rounded-full bg-white p-4 sm:h-32 sm:w-32 sm:p-6">
-              <ResearchIcon kind={d.icon} />
-            </span>
+          <div class="container-page flex flex-col-reverse gap-5 py-7 md:flex-row md:items-center md:justify-between md:gap-12">
             <div>
-              <h2 class="font-serif text-4xl text-white sm:text-5xl">{d.data.title}</h2>
-              <p class="mt-4 max-w-2xl text-lg text-accent-100">{d.data.description}</p>
+              <h2 class="font-serif text-3xl text-white sm:text-4xl">{d.data.title}</h2>
+              <p class="mt-2 max-w-2xl text-accent-100">{d.data.description}</p>
             </div>
+            {/* Where this domain sits on the pathway; the other two are links. */}
+            <ol class="steps flex shrink-0 items-center">
+              {domains.map((s) => (
+                <li>
+                  <a
+                    href={`#${s.id}`}
+                    title={s.data.title}
+                    aria-label={s.data.title}
+                    aria-current={s === d ? "step" : undefined}
+                    class:list={["block rounded-full bg-white", s === d ? "h-13 w-13 p-2" : "other h-9 w-9 p-1.5"]}
+                  >
+                    <ResearchIcon kind={s.icon} />
+                  </a>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
 
@@ -159,26 +179,90 @@ const label = "font-sans text-sm font-semibold text-slate-900";
   }
 
   <ResearchInfrastructure text={sectionText.infrastructure} />
-
-  <!-- Where to next -->
-  <section class="container-page flex flex-col gap-8 py-16 sm:flex-row sm:items-center sm:justify-between">
-    <div class="max-w-xl">
-      <h2 class="font-serif text-3xl text-primary-800">Work with us</h2>
-      <p class="mt-3 text-slate-600">We partner with industry and research groups on inherited retinal disease.</p>
-    </div>
-    <div class="flex shrink-0 flex-wrap gap-3">
-      <a
-        href={withBase("/#partner")}
-        class="rounded-full bg-primary-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-800"
-      >
-        Partner with us
-      </a>
-      <a
-        href={withBase("/publications")}
-        class="rounded-full border border-primary-300 px-5 py-2.5 text-sm font-medium text-primary-700 transition-colors hover:border-accent-500 hover:text-accent-600"
-      >
-        All publications
-      </a>
-    </div>
-  </section>
 </BaseLayout>
+
+<style>
+  /* Research domains card: a line with a dot for each domain and an arrow at
+     the end. It runs down the side on phones and across the top on wider screens. */
+  .pathway li {
+    position: relative;
+    padding: 0.75rem 0 0.75rem 1.75rem;
+  }
+  .pathway li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 2px;
+    background: var(--color-accent-500);
+  }
+  .pathway li:first-child::before {
+    top: 50%;
+  }
+  .pathway li::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 6px);
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-accent-500);
+    box-shadow: 0 0 0 4px white;
+  }
+  .pathway li:last-child::before {
+    bottom: 50%;
+  }
+  @media (min-width: 768px) {
+    .pathway li {
+      padding: 1.75rem 2rem 0 0;
+    }
+    .pathway li::before,
+    .pathway li:first-child::before,
+    .pathway li:last-child::before {
+      top: 5px;
+      bottom: auto;
+      left: 0;
+      width: 100%;
+      height: 2px;
+    }
+    .pathway li::after {
+      top: 0;
+    }
+    .pathway li:last-child {
+      padding-right: 0;
+    }
+    .pathway li:last-child a::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid var(--color-accent-500);
+      border-right: 2px solid var(--color-accent-500);
+      transform: rotate(45deg);
+    }
+  }
+
+  /* Plum bands: the three icons joined by a line, the current one larger. */
+  .steps li {
+    display: flex;
+    align-items: center;
+  }
+  .steps li:not(:first-child)::before {
+    content: "";
+    width: 1.25rem;
+    height: 2px;
+    background: var(--color-accent-300);
+  }
+  .steps .other {
+    background: var(--color-accent-200);
+    transition: background-color 0.2s;
+  }
+  .steps .other:hover,
+  .steps .other:focus-visible {
+    background: white;
+  }
+</style>

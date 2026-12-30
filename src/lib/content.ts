@@ -204,7 +204,7 @@ export function publicationsForPerson(person: Person, pubs: Publication[]) {
 }
 
 // Everyone in src/content/people/ counts as a "mentee" for the publication
-// badges EXCEPT members of the lead groups (Research team lead, Clinical programme co-leads, Key institutional collaborators;
+// badges EXCEPT members of the lead groups (Research team lead, Collaborative co-leads, Postdoctoral collaborators, Key institutional collaborators;
 // see LEAD_GROUPS in src/data/team.ts) and anyone listed here by slug
 // (= their markdown filename without ".md").
 // The PI's slug (filename of src/content/people/c-britten-jones.md).

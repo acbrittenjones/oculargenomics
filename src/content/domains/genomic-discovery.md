@@ -13,7 +13,7 @@ title: "Genomic Discovery"
 # One line under the icon on the Home page.
 summary: "Identifying new genetic causes of inherited retinal diseases."
 # A few sentences at the top of this domain's block on the Our research page.
-description: "We look for the genetic cause of inherited retinal disease in people and families who need a diagnosis, using short- and long-read sequencing."
+description: "Investigating the genetic causes of inherited retinal disease using short- and long-read sequencing."
 # Featured figure (optional): shown large beside the description on Our
 # research; click to enlarge. Put the image in src/assets/figures/, then
 # uncomment and fill in. It only appears once rightsConfirmed is true: use

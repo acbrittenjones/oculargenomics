@@ -28,8 +28,9 @@ In VS Code, press **Cmd + Shift + F** (search all files) and search for:
 | Home and Our research: the three research domains, themes, methods, key studies | `src/content/domains/*.md` (one per domain) |
 | Our research: intro paragraphs | `src/pages/research.astro` (near the top, `const intro = [ … ]`) |
 | Our research: VENTURE and GenoVision cards | `src/content/infrastructure/*.md` |
-| VENTURE page | `src/content/infrastructure/venture.md` |
 | VENTURE and GenoVision numbers | `src/data/headline-numbers.json` |
+| VENTURE page | `src/data/venture.ts` (number of people: `src/data/headline-numbers.json`) |
+| Our team: collaborator map ("Key collaboration networks") | `src/data/network.ts` |
 | Our team: people, roles, bios | `src/content/people/*.md` (one per person) |
 | Our team: group names and order | `src/data/team.ts` |
 | Current studies | `src/content/studies/*.md` (one per study) |
@@ -58,7 +59,7 @@ methods:
 - Keep the spaces at the start of lines exactly as they are. The spacing tells the site what belongs to what.
 - Keep the `---` lines at the top and bottom.
 - A person's bio is the plain text **below** the second `---` in their file.
-- Your profile page also shows `timeline:` (positions, fellowships, qualifications), `highlights:` (the
+- Your profile page also shows `roles:` (the plum "Key leadership roles" section), `timeline:` (positions, fellowships, qualifications), `highlights:` (the
   lists below it) and `links:` (the buttons with icons), all in the same file. The Google Scholar
   numbers fill in by themselves once set up (see SETUP.md, step 5).
 

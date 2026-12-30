@@ -8,7 +8,7 @@ label: "Inherited retinal diseases"
 # photo: ../../assets/conditions/inherited-retinal-diseases.jpg
 # photoAlt: "Describe the image"
 icon: retina
-description: "Genetic conditions that affect the light-sensing cells of the retina, causing vision loss that often begins in childhood or early adulthood and progresses over time."
+description: "Monogenic conditions causing progressive vision loss, where each case is caused by variants in a single gene."
 # 2-3 example conditions (chosen from your papers; edit freely).
 examples:
   - "Retinitis pigmentosa"

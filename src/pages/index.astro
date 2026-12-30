@@ -135,20 +135,22 @@ const moreLink =
 
   <!-- 3. Partner with us: what partners can use (edit src/data/partner.ts) -->
   <section id="partner" class="scroll-mt-16 bg-accent-700 text-white">
-    <div class="container-page py-16 sm:py-20">
-      <h2 class="font-serif text-3xl text-white sm:text-4xl">{partner.heading}</h2>
-      <p class="mt-4 max-w-2xl text-lg text-accent-100">{partner.intro}</p>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+    <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+      <h2 class="font-serif text-2xl text-white">{partner.heading}</h2>
+      <p class="mt-2 max-w-2xl text-accent-100">{partner.intro}</p>
+      <div class="mt-7 grid gap-6 lg:grid-cols-3">
         {partner.offers.map((o) => (
           <a
             href={withBase(o.href)}
-            class="group flex flex-col rounded-xl bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-lg"
+            class="group flex flex-col rounded-xl bg-white p-7 transition hover:-translate-y-0.5 hover:shadow-lg"
           >
-            <span class="block h-14 w-14">
-              <ResearchIcon kind={o.icon} />
+            <span class="flex items-center gap-3">
+              <span class="block h-9 w-9 shrink-0">
+                <ResearchIcon kind={o.icon} />
+              </span>
+              <span class="font-serif text-xl leading-snug text-primary-800">{o.title}</span>
             </span>
-            <span class="mt-4 font-serif text-xl text-primary-800">{o.title}</span>
-            <span class="mt-2 mb-5 text-sm text-slate-600">{o.text}</span>
+            <span class="mt-4 mb-5 text-[0.9375rem] leading-relaxed text-slate-600">{o.text}</span>
             <span class="mt-auto text-sm font-medium text-accent-600">
               {o.linkText}
               <span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
@@ -156,15 +158,6 @@ const moreLink =
           </a>
         ))}
       </div>
-      {site.email && (
-        <a
-          href={`mailto:${site.email}?subject=${encodeURIComponent(partner.emailSubject)}`}
-          class="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-accent-700 transition-colors hover:bg-accent-100"
-        >
-          {partner.cta}
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      )}
     </div>
   </section>
 

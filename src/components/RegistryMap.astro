@@ -1,0 +1,82 @@
+---
+/*
+  Australia, with New Zealand as a small inset, and one circle per place.
+  Circle size shows relative reach only: no counts. State borders are
+  simplified lines. Sizes come from src/data/venture.ts.
+*/
+import { landRings, miller } from "../lib/landMap";
+
+const CENTRES = {
+  WA: [121.8, -26],
+  NT: [133.5, -19.5],
+  SA: [135, -29.3],
+  Qld: [144.6, -22.8],
+  NSW: [146.8, -31.8],
+  Vic: [144.2, -37],
+  Tas: [146.6, -42.1],
+  NZ: [172.6, -41.4],
+};
+type Place = keyof typeof CENTRES;
+interface Props {
+  places: Partial<Record<Place, number>>;
+}
+const { places } = Astro.props;
+
+const TOP = miller(-9.8);
+const x = (lon: number) => (lon - 112) * 10;
+const y = (lat: number) => TOP - miller(lat);
+const W = 510;
+const H = Math.round(y(-44.8));
+
+const path = (points: number[][]) => "M" + points.map(([lon, lat]) => `${x(lon).toFixed(1)},${y(lat).toFixed(1)}`).join("L");
+const land = (west: number, east: number, north: number, south: number) =>
+  landRings
+    .filter((r) => r.every(([lon, lat]) => lon > west && lon < east && lat < north && lat > south))
+    .map((r) => path(r) + "Z")
+    .join("");
+const australia = land(112, 155, -10, -45);
+const newZealand = land(166, 179, -34, -48);
+const borders = [
+  [[129, -10], [129, -36]],
+  [[129, -26], [141, -26]],
+  [[138, -10], [138, -26]],
+  [[141, -26], [141, -40]],
+  [[141, -29], [149, -29], [151.5, -28.7], [155, -28.1]],
+  [[141, -34], [143.3, -34.8], [145, -35.9], [148, -36.1], [148.2, -36.8], [150.5, -37.7]],
+].map(path).join("");
+
+// The New Zealand inset: bottom right, drawn smaller.
+const box = { w: 100, h: 126, zoom: 0.66 };
+const boxX = W - box.w - 1;
+const boxY = H - box.h - 1;
+const dx = boxX + box.w / 2 - x(172.6) * box.zoom;
+const dy = boxY + box.h / 2 - ((y(-34.4) + y(-46.6)) / 2) * box.zoom;
+
+const circles = (Object.keys(places) as Place[]).map((name) => {
+  const [lon, lat] = CENTRES[name];
+  const inset = name === "NZ";
+  return { name, r: places[name], px: inset ? x(lon) * box.zoom + dx : x(lon), py: inset ? y(lat) * box.zoom + dy : y(lat) };
+});
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} class="block h-auto w-full" role="img" aria-label={`Map of Australia and New Zealand with circles showing where participants live, from most to fewest: ${circles.map((c) => c.name).join(", ")}`}>
+  <clipPath id="australia-land"><path d={australia} /></clipPath>
+  <path d={australia} class="fill-primary-100" />
+  <path d={borders} clip-path="url(#australia-land)" class="fill-none stroke-white" stroke-width="1.5" />
+  {
+    places.NZ && (
+      <g>
+        <rect x={boxX} y={boxY} width={box.w} height={box.h} rx="8" class="fill-none stroke-primary-200" />
+        <path d={newZealand} transform={`translate(${dx} ${dy}) scale(${box.zoom})`} class="fill-primary-100" />
+      </g>
+    )
+  }
+  {
+    circles.map((c) => (
+      <g>
+        <circle cx={c.px} cy={c.py} r={c.r} class="fill-accent-500 stroke-white" stroke-width="1.5" />
+        <text x={c.px} y={c.py} text-anchor="middle" dominant-baseline="central" class="fill-white font-semibold" font-size="12">{c.name}</text>
+      </g>
+    ))
+  }
+</svg>

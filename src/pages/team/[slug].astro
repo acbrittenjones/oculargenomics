@@ -13,6 +13,7 @@ import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../components/BaseLayout.astro";
 import YearChart from "../../components/YearChart.astro";
+import ProfileList from "../../components/ProfileList.astro";
 import { LINK_ICONS, type ProfileLinkType } from "../../data/link-icons";
 import scholarMetrics from "../../data/scholar-metrics.json";
 import { authorshipMatcher, getPublications, hasProfile, PI_SLUG, publicationsForPerson, type Person, titleLines } from "../../lib/content";
@@ -39,16 +40,9 @@ const linkButtons = (
   ] as { type: ProfileLinkType; label: string; href?: string }[]
 ).filter((l) => l.href);
 
-// Only shown for the person whose Scholar profile the numbers belong to. Until
-// they exist, the local preview shows where they will go; the live site doesn't.
+// Only shown for the person whose Scholar profile the numbers belong to.
 const scholarId = d.links.scholar && new URL(d.links.scholar).searchParams.get("user");
 const hasMetrics = scholarMetrics.citations !== null && !!scholarId && scholarMetrics.authorId === scholarId;
-const previewMetrics = !hasMetrics && import.meta.env.DEV && d.featured;
-const metrics = [
-  { label: "Citations", value: scholarMetrics.citations },
-  { label: "h-index", value: scholarMetrics.hIndex },
-  { label: "i10-index", value: scholarMetrics.i10Index },
-] as { label: string; value: number | null }[];
 const plum = "#93356a"; // accent-500
 const blue = "#5b7bc4";
 const yearRange = (years: number[]) => {
@@ -85,6 +79,16 @@ const citeData =
         values: [byYear.find((c) => c.year === year)?.citations ?? 0],
       }))
     : [];
+const metrics = [
+  { label: "publications", value: pubs.length },
+  ...(hasMetrics
+    ? [
+        { label: "citations", value: scholarMetrics.citations },
+        { label: "h-index", value: scholarMetrics.hIndex },
+        { label: "i10-index", value: scholarMetrics.i10Index },
+      ]
+    : []),
+] as { label: string; value: number }[];
 const metricsDate =
   hasMetrics &&
   new Date(scholarMetrics.updated).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -163,110 +167,95 @@ const moreLink =
   </section>
 
   {
-    d.timeline.length > 0 && (
-      <section class="container-page py-16">
-        <h2 class="font-serif text-3xl text-primary-800">Career timeline</h2>
-        {/* Filled dot = position; ring = fellowship or qualification (also named in text). */}
-        <ol class="mt-8 max-w-3xl">
-          {d.timeline.map((t) => (
-            <li class="group/item relative grid gap-x-10 pb-8 pl-8 last:pb-0 sm:grid-cols-[7.5rem_1fr] sm:pl-0">
-              <span
-                class="absolute top-3 bottom-[-0.75rem] left-[5px] w-0.5 bg-primary-100 group-last/item:hidden sm:left-[8.75rem]"
-                aria-hidden="true"
-              />
-              <span
-                class:list={[
-                  "absolute top-1.5 left-0 h-3 w-3 rounded-full border-2 sm:left-[calc(8.75rem-5px)]",
-                  t.type === "Position" ? "border-primary-700 bg-primary-700" : "border-accent-500 bg-white",
-                ]}
-                aria-hidden="true"
-              />
-              <p class="text-sm leading-6 font-semibold text-primary-700 tabular-nums sm:text-right">{t.years}</p>
-              <div class="sm:pl-3">
-                <h3 class="font-serif text-xl leading-6 text-slate-900">{t.title}</h3>
-                <p class="mt-1 text-sm text-slate-600">
-                  {t.type !== "Position" && <span class="font-medium text-accent-600">{t.type}</span>}
-                  {t.type !== "Position" && t.place && " · "}
-                  {t.place}
+    d.roles.length > 0 && (
+      <section class="bg-accent-700 text-white">
+        <div class="container-page py-12">
+          <h2 class="font-serif text-2xl text-white sm:text-3xl">Key leadership roles</h2>
+          <ul class="mt-7 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+            {d.roles.map((r) => (
+              <li class="border-t border-accent-300 pt-4">
+                <h3 class="font-serif text-xl leading-tight text-white">{r.title}</h3>
+                <p class="mt-2 text-sm whitespace-pre-line text-accent-100">
+                  {r.href ? (
+                    <a href={r.href.startsWith("/") ? withBase(r.href) : r.href} class="underline decoration-accent-300 underline-offset-2 hover:text-white">
+                      {r.place}
+                    </a>
+                  ) : (
+                    r.place
+                  )}
                 </p>
-                {t.note && <p class="mt-1 text-sm font-medium text-accent-600">{t.note}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )
-  }
-
-  {
-    d.highlights.length > 0 && (
-      <section class="border-t border-slate-200 bg-slate-50">
-        <div class="container-page grid gap-12 py-16 md:grid-cols-2">
-          {d.highlights.map((h) => (
-            <div>
-              <h2 class="font-serif text-2xl text-primary-800">{h.heading}</h2>
-              <ul class="mt-4 space-y-3 text-sm text-slate-700">
-                {h.items.map((item) => (
-                  <li class="flex gap-2">
-                    <span class="text-accent-500" aria-hidden="true">&bull;</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                {r.years && <p class="mt-2 text-sm text-accent-200">{r.years}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     )
   }
 
   {
-    (pubData.length > 0 || hasMetrics) && (
-      <section class="bg-accent-700 text-white">
-        <div class="container-page py-16">
-          <h2 class="font-serif text-3xl text-white sm:text-4xl">Research metrics</h2>
-          {previewMetrics && (
-            <p class="mt-5 inline-block rounded-md bg-amber-100 px-3 py-1.5 text-xs font-medium text-amber-800">
-              Preview only: the citation numbers and graph are hidden on the live site until Google Scholar is connected
-              (SETUP.md, step 5).
-            </p>
-          )}
-          {(hasMetrics || previewMetrics) && (
-            <dl class="mt-8 grid max-w-2xl grid-cols-3 gap-6">
-              {metrics.map((m) => (
-                <div class="flex flex-col-reverse justify-end">
-                  <dt class="mt-1 text-sm text-accent-100">{m.label}</dt>
-                  <dd class="font-serif text-4xl text-white">{hasMetrics ? m.value?.toLocaleString("en-AU") : "–"}</dd>
-                </div>
+    (d.timeline.length > 0 || d.highlights.length > 0) && (
+      <section class="container-page grid gap-x-16 gap-y-14 py-16 lg:grid-cols-2">
+        {d.timeline.length > 0 && (
+          <div>
+            <h2 class="font-serif text-2xl text-primary-800">Career</h2>
+            {/* Dark dot = current (no end year); ring = past. */}
+            <ol class="mt-6">
+              {d.timeline.map((t) => (
+                <li class="group/item relative pb-7 pl-8 last:pb-0">
+                  <span class="absolute top-3 bottom-[-0.75rem] left-[5px] w-0.5 bg-primary-100 group-last/item:hidden" aria-hidden="true" />
+                  <span
+                    class:list={[
+                      "absolute top-1.5 left-0 h-3 w-3 rounded-full border-2",
+                      /(–|-|present)$/i.test(t.years.trim()) ? "border-primary-700 bg-primary-700" : "border-accent-500 bg-white",
+                    ]}
+                    aria-hidden="true"
+                  />
+                  <p class="text-sm leading-6 font-semibold text-primary-700 tabular-nums">{t.years}</p>
+                  <h3 class="font-serif text-xl leading-6 text-slate-900">{t.title}</h3>
+                  {t.place && <p class="mt-1 text-sm text-slate-600">{t.place}</p>}
+                  {t.note && <p class="mt-1 text-sm font-medium text-accent-600">{t.note}</p>}
+                </li>
               ))}
-            </dl>
-          )}
-          <div class="mt-10 grid items-start gap-6 lg:grid-cols-2">
-            {pubData.length > 0 && (
-              <YearChart
-                title="Publications per year"
-                note={`${pubs.length} publications in total`}
-                series={pubSeries}
-                data={pubData}
-              />
-            )}
+            </ol>
+          </div>
+        )}
+        <div class="space-y-12">
+          {d.highlights.map((h) => <ProfileList {...h} />)}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    pubData.length > 0 && (
+      <section class="border-t border-slate-200 bg-slate-50">
+        <div class="container-page py-10">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
+            <div class="flex flex-wrap items-baseline gap-x-8 gap-y-2">
+              <h2 class="font-serif text-xl text-primary-800">Publications and citations</h2>
+              <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
+                {metrics.map((m) => (
+                  <li>
+                    <span class="font-semibold text-slate-900">{m.value.toLocaleString("en-AU")}</span> {m.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a href={withBase("/publications")} class={moreLink}>
+              All publications
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="mt-8 grid gap-x-16 gap-y-10 lg:grid-cols-2">
+            <YearChart title="Publications per year" series={pubSeries} data={pubData} />
             {citeData.length > 0 && (
-              <YearChart
-                title="Citations per year"
-                note="From Google Scholar"
-                series={[{ name: "Citations", color: plum }]}
-                data={citeData}
-              />
-            )}
-            {previewMetrics && (
-              <div class="flex min-h-72 items-center justify-center self-stretch rounded-2xl border-2 border-dashed border-accent-200/60 p-8 text-center text-accent-100">
-                Citations per year will appear here
-              </div>
+              <YearChart title="Citations per year" series={[{ name: "Citations", color: plum }]} data={citeData} />
             )}
           </div>
           {hasMetrics && (
-            <p class="mt-6 text-sm text-accent-100">
-              Citation data from <a href={d.links.scholar} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-white">Google Scholar</a>, {metricsDate}
+            <p class="mt-6 text-xs text-slate-500">
+              Citation data from Google Scholar, {metricsDate}. Publications are those listed on this site.
             </p>
           )}
         </div>
