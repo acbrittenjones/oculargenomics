@@ -11,6 +11,7 @@
     retina            a retina (fundus) with optic disc, vessels and macula
     syndromic         an eye linked to other parts of the body
     polygenic         an eye above many small genetic risk bars
+    perspectives      a person speaking (surveys and patient perspectives)
 */
 import type { IconKind } from "../data/icons";
 export type { IconKind };
@@ -122,6 +123,16 @@ const RUNGS: [number, number][] = [[32, 9], [38, 13], [44, 9], [60, 9], [72, 9]]
         {[[20, 12], [29, 20], [38, 9], [47, 26], [56, 15], [65, 22], [74, 11], [83, 17]].map(([x, h], i) => (
           <line class:list={[i % 3 === 1 ? "variant" : "row"]} x1={x} y1="86" x2={x} y2={86 - h} />
         ))}
+      </svg>
+    )}
+    {kind === "perspectives" && (
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path class="board" d="M12 88 C12 69 22 62 35 62 C48 62 58 69 58 88 Z" />
+        <circle class="board" cx="35" cy="44" r="13" />
+        <path class="glass" d="M54 12 H86 Q90 12 90 16 V36 Q90 40 86 40 H68 L58 49 V40 H54 Q50 40 50 36 V16 Q50 12 54 12 Z" />
+        <circle class="pt" style="--i:0" cx="60" cy="26" r="3" />
+        <circle class="pt" style="--i:1" cx="70" cy="26" r="3" />
+        <circle class="pt" style="--i:2" cx="80" cy="26" r="3" />
       </svg>
     )}
 </span>

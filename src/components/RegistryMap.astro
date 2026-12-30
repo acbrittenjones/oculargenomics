@@ -11,9 +11,9 @@ const CENTRES = {
   NT: [133.5, -19.5],
   SA: [135, -29.3],
   Qld: [144.6, -22.8],
-  NSW: [146.8, -31.8],
-  Vic: [144.2, -37],
-  Tas: [146.6, -42.1],
+  NSW: [147.9, -30.9],
+  Vic: [144.2, -36.6],
+  Tas: [146.7, -42.3],
   NZ: [172.6, -41.4],
 };
 type Place = keyof typeof CENTRES;
@@ -59,7 +59,7 @@ const circles = (Object.keys(places) as Place[]).map((name) => {
 });
 ---
 
-<svg viewBox={`0 0 ${W} ${H}`} class="block h-auto w-full" role="img" aria-label={`Map of Australia and New Zealand with circles showing where participants live, from most to fewest: ${circles.map((c) => c.name).join(", ")}`}>
+<svg viewBox={`0 0 ${W} ${H}`} class="block h-auto w-full" role="img" aria-label={`Map of Australia and New Zealand with circles showing where participants live, mostly ${circles.reduce((a, b) => (b.r! > a.r! ? b : a)).name}: ${circles.map((c) => c.name).join(", ")}`}>
   <clipPath id="australia-land"><path d={australia} /></clipPath>
   <path d={australia} class="fill-primary-100" />
   <path d={borders} clip-path="url(#australia-land)" class="fill-none stroke-white" stroke-width="1.5" />
@@ -75,7 +75,7 @@ const circles = (Object.keys(places) as Place[]).map((name) => {
     circles.map((c) => (
       <g>
         <circle cx={c.px} cy={c.py} r={c.r} class="fill-accent-500 stroke-white" stroke-width="1.5" />
-        <text x={c.px} y={c.py} text-anchor="middle" dominant-baseline="central" class="fill-white font-semibold" font-size="12">{c.name}</text>
+        <text x={c.px} y={c.py} text-anchor="middle" dominant-baseline="central" class="fill-white font-semibold" font-size={(c.r ?? 0) > 30 ? 16 : 12}>{c.name}</text>
       </g>
     ))
   }

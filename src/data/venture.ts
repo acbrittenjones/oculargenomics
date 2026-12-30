@@ -5,47 +5,48 @@
 //
 // Keep the promise clear: VENTURE is a patient register first. Natural history
 // studies and trials are things it can support, not services it offers.
+import type { IconKind } from "./icons";
+
 export const venture = {
   eyebrow: "Inherited retinal disease (IRD) patient registry",
   // Organisation names link automatically (src/data/org-links.ts).
   tagline:
     "A collaboration between our teams at the University of Melbourne and the Centre for Eye Research Australia.",
 
+  // The introduction under the banner, one line per paragraph.
+  fullName: "Victorian Evolution of inherited retinal diseases NaTUral history REgistry",
+  intro: [
+    "was started in 2020 by Professor Lauren Ayton and Dr Thomas Edwards, as a collaboration between the University of Melbourne and the Centre for Eye Research Australia.",
+    "Our goal is to identify people with IRD in the community, learn more about IRD, and support access to research and clinical trials. Our team and most of our research are based in Victoria, and we include participants from across Australia and New Zealand.",
+  ],
+
   // 1. ---------------------------------------------------------------- To date
   dataHeading: "The registry to date",
   totalAsOf: "December 2026",
-  // The sentence ends with a link to the paper (must be in the publications).
-  firstData: { text: "Data on the first 150 participants were published in", doi: "10.1111/ceo.14110" },
+  // Each sentence ends with its citation, linked to the paper. Journal and
+  // year come from the publications, found by DOI.
+  citations: [
+    { text: "The initial protocol and data on the first 150 participants were published in", authors: "Britten-Jones et al.", doi: "10.1111/ceo.14110" },
+    { text: "Outcomes from a sponsored genetic testing pilot in additional participants were published in", authors: "Britten-Jones et al.", doi: "10.3390/genes16080888" },
+  ],
 
   // The detailed figures. To hide them from the live site while you update
   // them, set published: false (they still show in the preview, npm run dev).
   snapshot: {
     published: true,
-    since: "Running since 2020",
     stats: [
       // 58 of the first 150 (39%), 2022 paper.
-      { value: "~40%", label: "joined with a genetic diagnosis" },
+      { value: "~40%", label: "join with a genetic diagnosis" },
       // 84 of 140, 2025 Genes paper.
-      { value: "60%", label: "diagnostic yield from genetic testing after joining" },
+      { value: "~60%", label: "current diagnostic yield of genetic testing" },
       // 38 different genes across the 2022 and 2025 papers.
       { value: "38+", label: "IRD genes represented" },
     ],
-    // Estimated percent of people with a genetic diagnosis. Those who joined
-    // with one use the 2022 paper (Figure 3, "another source", 53 people);
-    // those tested after joining use the 2025 paper (Figure 2, 84 people);
-    // combined using the 39% and 60% above.
-    genesHeading: "Top 3 genetic causes",
-    genes: [
-      { gene: "RPGR", percent: 25 },
-      { gene: "USH2A", percent: 15 },
-      { gene: "ABCA4", percent: 9 },
-    ],
-    genesNote: "Estimated share of participants with a genetic diagnosis.",
     conditionsHeading: "Conditions covered",
     conditions: [
-      "Retinitis pigmentosa (rod-cone dystrophy)",
+      "Retinitis pigmentosa",
       "Usher syndrome",
-      "Stargardt disease and other macular dystrophies",
+      "Stargardt and other macular dystrophies",
       "Cone and cone-rod dystrophies",
       "Bietti crystalline dystrophy",
       "Choroideremia",
@@ -54,35 +55,29 @@ export const venture = {
       "Achromatopsia",
       "Congenital stationary night blindness",
     ],
-    mapHeading: "Where participants live",
-    // Circle sizes, not counts: only the order matters. List from most to
-    // fewest, and delete a place to remove it. SA and NT can be added too.
-    places: { Vic: 34, Qld: 18, NSW: 17, Tas: 16, WA: 15, NZ: 14 },
-    mapNote: "Larger circles mean more participants.",
-    sourceNote: "Figures are estimates based on this paper and",
-    sourceDoi: "10.3390/genes16080888",
+    // Circle sizes, not counts. Delete a place to remove it; NT can be added.
+    places: { Vic: 38, Qld: 18, NSW: 17, Tas: 16, WA: 15, SA: 15, NZ: 14 },
   },
 
   // 2. ---------------------------------------------------------- How it works
-  howHeading: "How it works",
+  howHeading: "Joining the registry",
   steps: [
-    { title: "Join", text: "People with a suspected or confirmed IRD contact us directly, or are referred by their eye care provider or genetic counsellor." },
-    { title: "Consent", text: "Each person gives informed consent, and chooses whether to hear about research and treatments." },
-    { title: "Record", text: "Their condition and genetic diagnosis, where known, are added to a secure database." },
-    { title: "Connect", text: "When a relevant study or trial opens, we can identify people by condition or gene and let them know." },
+    { title: "Refer", text: "People are referred by their eye care or genetic care provider, or can contact our team directly." },
+    { title: "Consent", text: "We provide information about the registry, so people can decide whether to consent to joining." },
+    { title: "Register", text: "We register people by phone and record relevant information, including IRD and genetic diagnosis if known, in a secure database. With their permission, we can request further details from their health care providers." },
+    { title: "Connect", text: "We use the information available to us to connect people with relevant research studies and clinical trials as they open." },
   ],
-  alsoSupports: "The registry can also support natural history studies and recruitment for clinical trials.",
 
   // 3. --------------------------------------------------------------- Studies
-  studiesHeading: "Studies we have supported",
-  // Papers whose methods say they used VENTURE. Title, journal and year come
-  // from the publications, found by DOI.
-  papers: [
-    { doi: "10.3390/genes16080888", topic: "Genetic testing", finding: "Of 140 people having their first genetic test, 60% received a probable genetic diagnosis." },
-    { doi: "10.1016/j.xops.2024.100649", topic: "Disease progression", finding: "Over 10 years, many people with rod-cone dystrophy did not have a significant decline in visual acuity, which matters when choosing trial outcome measures." },
-    { doi: "10.1038/s41598-024-56121-2", topic: "Patient experience", finding: "For over 80% of 135 survey respondents, knowing their gene empowered them to learn more about their condition and explore trial opportunities." },
-  ],
-  alsoInvited: "Participants have also been invited to join studies on views of gene therapy, X-linked IRDs in female carriers, and the support needs of families living with IRDs.",
+  studiesHeading: "Research VENTURE has supported",
+  // The types of research supported, one tile each. `number` is optional and
+  // shows large in the tile. Icon names are in src/data/icons.ts.
+  supports: [
+    { icon: "translation", title: "Clinical trials", number: "6+", detail: "trials supported" },
+    { icon: "characterisation", title: "Natural history studies", number: "4+", detail: "industry studies supported" },
+    { icon: "perspectives", title: "Surveys and patient perspectives", detail: "Including experiences of genetic testing and views on gene therapy" },
+    { icon: "discovery", title: "Genetic research", detail: "Including genetic testing for people without a genetic diagnosis" },
+  ] as { icon: IconKind; title: string; number?: string; detail: string }[],
 
   // ---------------------------------------------------------- Team and contact
   // Names and photos come from src/content/people/<slug>.md.

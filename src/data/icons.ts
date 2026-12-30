@@ -9,5 +9,6 @@ export const ICON_KINDS = [
   "retina",
   "syndromic",
   "polygenic",
+  "perspectives",
 ] as const;
 export type IconKind = (typeof ICON_KINDS)[number];
